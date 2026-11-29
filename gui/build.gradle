@@ -49,6 +49,13 @@ javafx {
     version = '27.0.1.1'
 }
 
+configurations.matching { it.name.endsWith('PmdAuxClasspath') }.configureEach {
+    attributes {
+        attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, javafx.platform.osFamily))
+        attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, javafx.platform.arch))
+    }
+}
+
 test {
     if (project.hasProperty("skipGuiTests")) {
         exclude 'io/github/vocabhunter/gui/main/GuiTest*'
