@@ -4,7 +4,7 @@
 
 plugins {
     id 'application'
-    id 'org.openjfx.javafxplugin' version '0.0.14'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 application {
@@ -46,7 +46,7 @@ javafx {
     modules = [
         'javafx.controls', 'javafx.fxml'
     ]
-    version = '17.0.21'
+    version = '27.0.1.1'
 }
 
 test {
