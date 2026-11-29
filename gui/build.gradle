@@ -38,8 +38,6 @@ dependencies {
 
     testImplementation 'org.testfx:testfx-junit5:4.0.16-alpha'
     testImplementation 'ch.qos.logback:logback-classic:1.4.8'
-
-    testRuntimeOnly 'org.testfx:openjfx-monocle:17.0.10'
 }
 
 javafx {
