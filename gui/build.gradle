@@ -36,7 +36,8 @@ dependencies {
 
     testImplementation project(':test-utils')
 
-    testImplementation 'org.testfx:testfx-junit5:4.0.16-alpha'
+    testImplementation 'org.testfx:testfx-junit5:4.0.18'
+    testImplementation 'org.hamcrest:hamcrest:3.0'
     testImplementation 'ch.qos.logback:logback-classic:1.4.8'
 }
 
