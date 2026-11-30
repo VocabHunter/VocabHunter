@@ -20,6 +20,7 @@ call "jpackage" ^
     --app-version "%VERSION%" ^
     --file-associations "%FILE_ASSOCIATIONS%" ^
     --icon "%APP_ICON%" ^
+    --java-options "--enable-native-access=javafx.graphics" ^
     --win-dir-chooser ^
     --win-menu ^
     --win-menu-group VocabHunter ^

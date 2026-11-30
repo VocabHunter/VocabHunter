@@ -25,5 +25,6 @@ jpackage \
   --app-version "${VERSION}" \
   --file-associations "${FILE_ASSOCIATIONS}" \
   --icon "$APP_ICON" \
+  --java-options "--enable-native-access=javafx.graphics" \
   $EXTRA_BUNDLER_ARGUMENTS \
   --main-class io.github.vocabhunter.gui.main.VocabHunterGuiExecutable
