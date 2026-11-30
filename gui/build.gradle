@@ -4,7 +4,7 @@
 
 plugins {
     id 'application'
-    id 'org.openjfx.javafxplugin' version '0.0.14'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 application {
@@ -36,20 +36,31 @@ dependencies {
 
     testImplementation project(':test-utils')
 
-    testImplementation 'org.testfx:testfx-junit5:4.0.16-alpha'
+    testImplementation 'org.testfx:testfx-junit5:4.0.18'
+    testImplementation 'org.hamcrest:hamcrest:3.0'
     testImplementation 'ch.qos.logback:logback-classic:1.4.8'
-
-    testRuntimeOnly 'org.testfx:openjfx-monocle:17.0.10'
 }
 
 javafx {
     modules = [
         'javafx.controls', 'javafx.fxml'
     ]
-    version = '17.0.21'
+    version = '27.0.1.1'
+}
+
+configurations.matching { it.name.endsWith('PmdAuxClasspath') }.configureEach {
+    attributes {
+        attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, javafx.platform.osFamily))
+        attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, javafx.platform.arch))
+    }
+}
+
+run {
+    jvmArgs '--enable-native-access=javafx.graphics'
 }
 
 test {
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
     if (project.hasProperty("skipGuiTests")) {
         exclude 'io/github/vocabhunter/gui/main/GuiTest*'
     }
