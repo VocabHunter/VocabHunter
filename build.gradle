@@ -27,6 +27,7 @@ sonar {
     properties {
         property 'sonar.host.url', 'https://sonarcloud.io'
         property 'sonar.organization', 'vocabhunter'
+        property 'sonar.exclusions', '**/*.css'
     }
 }
 
