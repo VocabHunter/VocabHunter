@@ -33,4 +33,4 @@ javafx = { id = "org.openjfx.javafxplugin", version = "0.1.0" }
 release = { id = "net.researchgate.release", version = "3.2.0" }
 sonarqube = { id = "org.sonarqube", version = "7.6.0.18749" }
 spotbugs = { id = "com.github.spotbugs", version = "6.5.15" }
-versions = { id = "com.github.ben-manes.versions", version = "0.67.0" }
+versions = { id = "io.github.ben-manes.versions", version = "0.67.0" }

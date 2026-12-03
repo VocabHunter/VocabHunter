@@ -36,6 +36,13 @@ wrapper {
     distributionType = Wrapper.DistributionType.ALL
 }
 
+def preRelease = ~/(?i).*[.+-](alpha|beta|rc|cr|m|milestone|ea|preview|snapshot)[.+-]?\d*([.+-].*)?/
+
+tasks.named('dependencyUpdates') {
+    gradleReleaseChannel = 'current'
+    rejectVersionIf { it.candidate.version ==~ preRelease }
+}
+
 subprojects {
 
     apply plugin: 'java'
