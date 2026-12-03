@@ -4,7 +4,7 @@
 
 plugins {
     id 'application'
-    id 'org.openjfx.javafxplugin' version '0.1.0'
+    alias(libs.plugins.javafx)
 }
 
 application {
@@ -26,26 +26,26 @@ processResources {
 
 dependencies {
     implementation project(':core')
-    implementation ('com.gluonhq:ignite-guice:1.2.2') {
+    implementation(libs.ignite.guice) {
         exclude group: 'com.google.inject', module: 'guice'
     }
-    implementation 'org.controlsfx:controlsfx:11.1.2'
+    implementation libs.controlsfx
 
     // This is required for the conditional logic in the logback setup
-    runtimeOnly 'org.codehaus.janino:janino:3.1.9'
+    runtimeOnly libs.janino
 
     testImplementation project(':test-utils')
 
-    testImplementation 'org.testfx:testfx-junit5:4.0.18'
-    testImplementation 'org.hamcrest:hamcrest:3.0'
-    testImplementation 'ch.qos.logback:logback-classic:1.4.8'
+    testImplementation libs.testfx.junit5
+    testImplementation libs.hamcrest
+    testImplementation libs.logback.classic
 }
 
 javafx {
     modules = [
         'javafx.controls', 'javafx.fxml'
     ]
-    version = '27.0.1.1'
+    version = libs.versions.javafx.get()
 }
 
 configurations.matching { it.name.endsWith('PmdAuxClasspath') }.configureEach {

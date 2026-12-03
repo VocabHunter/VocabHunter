@@ -4,8 +4,8 @@
 
 dependencies {
     implementation project(':core')
-    implementation 'com.github.spotbugs:spotbugs-annotations:4.7.3'
-    implementation 'org.junit.jupiter:junit-jupiter:5.13.4'
-    implementation 'org.apache.commons:commons-lang3:3.12.0'
-    implementation 'commons-io:commons-io:2.13.0'
+    implementation libs.spotbugs.annotations
+    implementation libs.junit.jupiter
+    implementation libs.commons.lang3
+    implementation libs.commons.io
 }
