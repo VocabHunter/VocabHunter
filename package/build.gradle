@@ -12,7 +12,8 @@ ext {
     mainJar = project(':gui').jar.outputs.files[0].name
     bundlePath = layout.buildDirectory.dir('bundle').get().asFile
     fileAssociations = layout.buildDirectory.file('resources/main/file-associations.properties').get().asFile
-    modules = 'javafx.controls,javafx.fxml,java.naming,java.sql'
+    modules = 'javafx.controls,javafx.fxml,java.naming,java.sql,jdk.charsets'
+    testToolModules = 'java.instrument,jdk.attach'
     extraBundlerArguments = []
     if (operatingSystem.isMacOsX()) {
         packageType = 'dmg'
@@ -59,6 +60,22 @@ def recreateIconWindowsSession = tasks.register('recreateIconWindowsSession', Ex
 tasks.register('recreateIcons') {
     description = 'Regenerate all the application bundle icons'
     dependsOn recreateIconMacApp, recreateIconMacSession, recreateIconWindowsApp, recreateIconWindowsSession
+}
+
+tasks.register('installerRuntime', Exec) {
+    description = 'Builds a Java runtime from the installer module list and the modules the test tools need'
+    dependsOn ':gui:copyJavafxModules'
+    def runtimeDirectory = layout.buildDirectory.dir('installer-runtime').get().asFile
+    def runtimeModules = "${modules},${testToolModules}"
+    doFirst {
+        runtimeDirectory.deleteDir()
+    }
+    inputs.dir(javafxModulePath)
+    inputs.property('modules', runtimeModules)
+    outputs.dir(runtimeDirectory)
+    executable = javaToolchains.launcherFor(java.toolchain).get()
+        .metadata.installationPath.file("bin/${operatingSystem.getExecutableName('jlink')}").asFile
+    args '--module-path', javafxModulePath, '--add-modules', runtimeModules, '--output', runtimeDirectory
 }
 
 processResources {

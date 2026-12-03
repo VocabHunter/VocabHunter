@@ -21,6 +21,7 @@
         <exclude name="LooseCoupling"/>
         <exclude name="EnumComparison"/>
         <exclude name="PreserveStackTrace"/>
+        <exclude name="ControlFlowInTest"/>
     </rule>
 
     <rule ref="category/java/bestpractices.xml/GuardLogStatement">
