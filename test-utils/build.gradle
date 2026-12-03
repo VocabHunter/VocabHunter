@@ -2,9 +2,14 @@
  * Open Source Software published under the Apache Licence, Version 2.0.
  */
 
+plugins {
+    id 'java-library'
+}
+
 dependencies {
+    api libs.spotbugs.annotations
+
     implementation project(':core')
-    implementation libs.spotbugs.annotations
     implementation libs.junit.jupiter
     implementation libs.commons.lang3
     implementation libs.commons.io
