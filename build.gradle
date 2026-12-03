@@ -62,7 +62,7 @@ subprojects {
         runtimeOnly 'ch.qos.logback:logback-classic:1.4.8'
     }
 
-    test {
+    tasks.withType(Test).configureEach {
         useJUnitPlatform()
     }
 
@@ -105,5 +105,27 @@ subprojects {
 
     [compileJava, compileTestJava].each { task ->
         task.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Werror"
+    }
+}
+
+def installerRuntime = project(':package').layout.buildDirectory.dir('installer-runtime')
+def installerJava = installerRuntime.map { it.file("bin/${operatingSystem.getExecutableName('java')}") }
+
+configure([project(':core'), project(':gui')]) {
+    tasks.register('installerTest', Test) {
+        description = 'Runs the tests on a Java runtime built from the installer module list'
+        group = 'verification'
+        dependsOn ':package:installerRuntime'
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        inputs.dir(installerRuntime)
+            .withPropertyName('installerRuntime')
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+        javaLauncher.set(null)
+        executable = installerJava.get().asFile
+        jvmArgs '--enable-native-access=javafx.graphics'
+        jacoco {
+            enabled = false
+        }
     }
 }

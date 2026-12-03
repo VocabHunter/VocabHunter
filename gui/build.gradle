@@ -59,7 +59,7 @@ run {
     jvmArgs '--enable-native-access=javafx.graphics'
 }
 
-test {
+tasks.withType(Test).configureEach {
     jvmArgs '--enable-native-access=ALL-UNNAMED'
     if (project.hasProperty("skipGuiTests")) {
         exclude 'io/github/vocabhunter/gui/main/GuiTest*'
