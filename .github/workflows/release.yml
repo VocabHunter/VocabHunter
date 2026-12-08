@@ -106,7 +106,13 @@ jobs:
           echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
           echo "IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
 
-      - run: ./gradlew :package:createBundle -Pversion="$VERSION"
+      - name: Build the installer
+        if: runner.os != 'macOS'
+        run: ./gradlew :package:createBundle -Pversion="$VERSION"
+
+      - name: Build and sign the installer
+        if: runner.os == 'macOS'
+        run: ./gradlew :package:createBundle -Pversion="$VERSION" -PmacSigningIdentity="$IDENTITY" -PmacSigningKeychain="$KEYCHAIN"
 
       - name: Notarise the installer
         if: runner.os == 'macOS'
@@ -123,7 +129,17 @@ jobs:
           DMG=${DMGS[0]}
           echo "DMG=$DMG" >> "$GITHUB_ENV"
 
-          codesign --sign "$IDENTITY" --keychain "$KEYCHAIN" --timestamp "$DMG"
+          for attempt in 1 2 3; do
+            if codesign --sign "$IDENTITY" --keychain "$KEYCHAIN" --timestamp --force "$DMG"; then
+              break
+            fi
+            if [[ $attempt == 3 ]]; then
+              echo "::error::Signing the dmg failed three times"
+              exit 1
+            fi
+            echo "Signing the dmg failed, so it is tried again"
+            sleep 10
+          done
 
           NOTARY_KEY="$RUNNER_TEMP/notary.p8"
           (umask 077 && echo "$NOTARY_API_KEY_P8" > "$NOTARY_KEY")
