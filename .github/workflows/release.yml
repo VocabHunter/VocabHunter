@@ -64,7 +64,96 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
-      - run: ./gradlew :package:createBundle -Pversion="$VERSION" -Punsigned
+      - name: Load the signing certificate
+        if: runner.os == 'macOS'
+        env:
+          MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          G2_CERTIFICATE_SHA256: f16cd3c54c7f83cea4bf1a3e6a0819c8aaa8e4a1528fd144715f350643d2df3a
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD=$(openssl rand -base64 24)
+          echo "::add-mask::$KEYCHAIN_PASSWORD"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+
+          CERTIFICATE="$RUNNER_TEMP/certificate.p12"
+          echo "$MACOS_CERTIFICATE_P12_BASE64" | base64 --decode > "$CERTIFICATE"
+          security import "$CERTIFICATE" -k "$KEYCHAIN" -f pkcs12 -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$CERTIFICATE"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN"
+
+          count_identities() {
+            security find-identity -v -p codesigning "$KEYCHAIN" | grep -c 'Developer ID Application' || true
+          }
+          if [[ $(count_identities) == 0 ]]; then
+            echo "The runner lacks Apple's Developer ID G2 certificate, so it is added"
+            G2_CERTIFICATE="$RUNNER_TEMP/DeveloperIDG2CA.cer"
+            curl -sSfLo "$G2_CERTIFICATE" https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
+            echo "$G2_CERTIFICATE_SHA256  $G2_CERTIFICATE" | shasum -a 256 --check
+            security import "$G2_CERTIFICATE" -k "$KEYCHAIN"
+          else
+            echo "The runner has Apple's Developer ID G2 certificate"
+          fi
+          if [[ $(count_identities) != 1 ]]; then
+            security find-identity -v -p codesigning "$KEYCHAIN"
+            echo "::error::The keychain must hold exactly one valid Developer ID Application identity"
+            exit 1
+          fi
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | awk '/Developer ID Application/ { print $2 }')
+          echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          echo "IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+
+      - run: ./gradlew :package:createBundle -Pversion="$VERSION"
+
+      - name: Notarise the installer
+        if: runner.os == 'macOS'
+        env:
+          NOTARY_API_KEY_P8: ${{ secrets.NOTARY_API_KEY_P8 }}
+          NOTARY_API_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          NOTARY_API_ISSUER_ID: ${{ secrets.NOTARY_API_ISSUER_ID }}
+        run: |
+          DMGS=(package/build/bundle/*.dmg)
+          if [[ ${#DMGS[@]} != 1 || ! -f ${DMGS[0]} ]]; then
+            echo "::error::Expected one dmg in package/build/bundle"
+            exit 1
+          fi
+          DMG=${DMGS[0]}
+          echo "DMG=$DMG" >> "$GITHUB_ENV"
+
+          codesign --sign "$IDENTITY" --keychain "$KEYCHAIN" --timestamp "$DMG"
+
+          NOTARY_KEY="$RUNNER_TEMP/notary.p8"
+          (umask 077 && echo "$NOTARY_API_KEY_P8" > "$NOTARY_KEY")
+          NOTARY_ARGUMENTS=(--key "$NOTARY_KEY" --key-id "$NOTARY_API_KEY_ID" --issuer "$NOTARY_API_ISSUER_ID")
+          RESULT="$RUNNER_TEMP/notary-result.json"
+          xcrun notarytool submit "$DMG" "${NOTARY_ARGUMENTS[@]}" --wait --timeout 1h --output-format json > "$RESULT" || true
+          cat "$RESULT"
+          SUBMISSION=$(jq -r '.id // empty' "$RESULT")
+          STATUS=$(jq -r '.status // empty' "$RESULT")
+          if [[ -n $SUBMISSION ]]; then
+            xcrun notarytool log "$SUBMISSION" "${NOTARY_ARGUMENTS[@]}"
+          fi
+          if [[ $STATUS != Accepted ]]; then
+            echo "::error::Notarisation ended with status '$STATUS'"
+            exit 1
+          fi
+          xcrun stapler staple "$DMG"
+
+      - name: Check the signature
+        if: runner.os == 'macOS'
+        run: |
+          xcrun stapler validate "$DMG"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
+          MOUNT=$(mktemp -d)
+          hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$MOUNT" -quiet
+          APP=$(find "$MOUNT" -maxdepth 1 -name '*.app')
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign --display --verbose=2 "$APP"
+          spctl --assess --type execute --verbose=2 "$APP"
+          hdiutil detach "$MOUNT" -quiet
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -72,3 +161,11 @@ jobs:
           path: package/build/bundle/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Remove the signing keychain and key
+        if: always() && runner.os == 'macOS'
+        run: |
+          rm -f "$RUNNER_TEMP/notary.p8" "$RUNNER_TEMP/certificate.p12"
+          if [[ -f $RUNNER_TEMP/signing.keychain-db ]]; then
+            security delete-keychain "$RUNNER_TEMP/signing.keychain-db"
+          fi
