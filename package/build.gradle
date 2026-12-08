@@ -20,7 +20,16 @@ ext {
         appIcon = file('icons/mac/VocabHunter.icns')
         sessionIcon = file('icons/mac/VocabHunterSession.icns')
         if (!project.hasProperty("unsigned")) {
-            extraBundlerArguments = ['--mac-sign']
+            def signingArguments = ['--mac-sign']
+            def signingIdentity = project.findProperty('macSigningIdentity')
+            def signingKeychain = project.findProperty('macSigningKeychain')
+            if (signingIdentity) {
+                signingArguments << "--mac-app-image-sign-identity ${signingIdentity}"
+            }
+            if (signingKeychain) {
+                signingArguments << "--mac-signing-keychain ${signingKeychain}"
+            }
+            extraBundlerArguments = [signingArguments.join(' ')]
         }
     } else if (operatingSystem.isLinux()) {
         packageType = 'deb'
