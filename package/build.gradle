@@ -4,6 +4,35 @@
 
 def operatingSystem = rootProject.operatingSystem
 
+def developerIdentity(signingKeychain) {
+    def command = ['security', 'find-identity', '-v', '-p', 'codesigning']
+    if (signingKeychain) {
+        command << signingKeychain
+    }
+    return providers.exec { commandLine command }
+        .standardOutput.asText
+        .map { listing -> singleDeveloperIdentity(listing) }
+}
+
+static String singleDeveloperIdentity(String listing) {
+    def identities = (listing =~ /\) ([0-9A-F]{40}) "Developer ID Application: /).collect { match -> match[1] }.unique()
+    if (identities.isEmpty()) {
+        throw new GradleException('No valid Developer ID Application certificate was found. Install one, or pass -Punsigned to build without it.')
+    }
+    if (identities.size() > 1) {
+        throw new GradleException("${identities.size()} valid Developer ID Application certificates were found. Choose one with -PmacSigningIdentity=<SHA-1 hash>.")
+    }
+    return identities.first()
+}
+
+static String macSigningArguments(identity, signingKeychain) {
+    def arguments = ['--mac-sign', "--mac-app-image-sign-identity ${identity}"]
+    if (signingKeychain) {
+        arguments << "--mac-signing-keychain ${signingKeychain}"
+    }
+    return arguments.join(' ')
+}
+
 ext {
     publishedVersion = project.version
     bundlerScript = file('bin/build-package.sh')
@@ -14,28 +43,22 @@ ext {
     fileAssociations = layout.buildDirectory.file('resources/main/file-associations.properties').get().asFile
     modules = 'javafx.controls,javafx.fxml,java.naming,java.sql,jdk.charsets'
     testToolModules = 'java.instrument,jdk.attach'
-    extraBundlerArguments = []
+    extraBundlerArguments = providers.provider { [] }
     if (operatingSystem.isMacOsX()) {
         packageType = 'dmg'
         appIcon = file('icons/mac/VocabHunter.icns')
         sessionIcon = file('icons/mac/VocabHunterSession.icns')
-        if (!project.hasProperty("unsigned")) {
-            def signingArguments = ['--mac-sign']
-            def signingIdentity = project.findProperty('macSigningIdentity')
+        if (!project.hasProperty('unsigned')) {
             def signingKeychain = project.findProperty('macSigningKeychain')
-            if (signingIdentity) {
-                signingArguments << "--mac-app-image-sign-identity ${signingIdentity}"
-            }
-            if (signingKeychain) {
-                signingArguments << "--mac-signing-keychain ${signingKeychain}"
-            }
-            extraBundlerArguments = [signingArguments.join(' ')]
+            extraBundlerArguments = providers.gradleProperty('macSigningIdentity')
+                .orElse(developerIdentity(signingKeychain))
+                .map { identity -> [macSigningArguments(identity, signingKeychain)] }
         }
     } else if (operatingSystem.isLinux()) {
         packageType = 'deb'
         appIcon = file('icons/App1024.png')
         sessionIcon = file('icons/Doc1024.png')
-        extraBundlerArguments = ['--linux-app-release 1']
+        extraBundlerArguments = providers.provider { ['--linux-app-release 1'] }
     } else if (operatingSystem.isWindows()) {
         packageType = 'exe'
         appIcon = file('icons/windows/VocabHunter.ico')
@@ -96,9 +119,11 @@ tasks.register('createBundle', Exec) {
     description = 'Build the installable bundle'
     dependsOn processResources, ':gui:copyDependencies', ':gui:copyJavafxModules'
     def bundleDirectory = bundlePath
+    def bundlerArguments = extraBundlerArguments
     doFirst {
         bundleDirectory.deleteDir()
     }
+    inputs.property('extraBundlerArguments', bundlerArguments)
     inputs.dir("bin")
     inputs.dir("icons")
     inputs.file(fileAssociations)
@@ -128,7 +153,9 @@ tasks.register('createBundle', Exec) {
             publishedVersion,
             fileAssociations,
             appIcon,
-            modules,
-            *extraBundlerArguments]
+            modules]
+        doFirst {
+            args(bundlerArguments.get())
+        }
     }
 }
