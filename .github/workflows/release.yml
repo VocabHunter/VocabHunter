@@ -91,7 +91,7 @@ jobs:
           if [[ $(count_identities) == 0 ]]; then
             echo "The runner lacks Apple's Developer ID G2 certificate, so it is added"
             G2_CERTIFICATE="$RUNNER_TEMP/DeveloperIDG2CA.cer"
-            curl -sSfLo "$G2_CERTIFICATE" https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
+            curl --proto '=https' -sSfLo "$G2_CERTIFICATE" https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
             echo "$G2_CERTIFICATE_SHA256  $G2_CERTIFICATE" | shasum -a 256 --check
             security import "$G2_CERTIFICATE" -k "$KEYCHAIN"
           else
