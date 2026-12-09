@@ -15,7 +15,6 @@ guice = { module = "com.google.inject:guice", version = "7.0.0" }
 hamcrest = { module = "org.hamcrest:hamcrest", version = "3.0" }
 ignite-guice = { module = "com.gluonhq:ignite-guice", version = "1.2.2" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version = "2.23.0" }
-janino = { module = "org.codehaus.janino:janino", version = "3.1.12" }
 jcommander = { module = "com.beust:jcommander", version = "1.82" }
 jul-to-slf4j = { module = "org.slf4j:jul-to-slf4j", version.ref = "slf4j" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version = "5.14.5" }

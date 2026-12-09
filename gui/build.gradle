@@ -31,9 +31,6 @@ dependencies {
     }
     implementation libs.controlsfx
 
-    // This is required for the conditional logic in the logback setup
-    runtimeOnly libs.janino
-
     testImplementation project(':test-utils')
 
     testImplementation libs.testfx.junit5
