@@ -7,13 +7,19 @@
 
     <property name="log_path" value="${user.home}/.VocabHunter/logs"/>
 
-    <if condition='property("os.name").contains("OS X")'>
+    <condition class="ch.qos.logback.core.boolex.ExpressionPropertyCondition">
+        <expression>propertyContains("os.name", "OS X")</expression>
+    </condition>
+    <if>
         <then>
             <property name="log_path" value="${user.home}/Library/VocabHunter/logs"/>
         </then>
     </if>
 
-    <if condition='property("os.name").contains("Windows")'>
+    <condition class="ch.qos.logback.core.boolex.ExpressionPropertyCondition">
+        <expression>propertyContains("os.name", "Windows")</expression>
+    </condition>
+    <if>
         <then>
             <property name="log_path" value="${APPDATA}/VocabHunter/logs"/>
         </then>
