@@ -177,6 +177,7 @@ jobs:
         run: |
           DEB=$(find package/build/bundle -maxdepth 1 -name '*.deb')
           PACKAGE=$(dpkg-deb --field "$DEB" Package)
+          sudo mkdir -p /etc/xdg/menus /usr/share/applications /usr/share/desktop-directories
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb "./$DEB"
           LAUNCHER=$(dpkg --listfiles "$PACKAGE" | grep "/bin/$APP_NAME$")
