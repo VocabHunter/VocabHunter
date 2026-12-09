@@ -13,6 +13,7 @@ permissions:
 
 env:
   VERSION: ${{ inputs.version }}
+  APP_NAME: VocabHunter
 
 jobs:
   installer-test:
@@ -170,6 +171,113 @@ jobs:
           codesign --display --verbose=2 "$APP"
           spctl --assess --type execute --verbose=2 "$APP"
           hdiutil detach "$MOUNT" -quiet
+
+      - name: Install the app
+        if: runner.os == 'Linux'
+        run: |
+          DEB=$(find package/build/bundle -maxdepth 1 -name '*.deb')
+          PACKAGE=$(dpkg-deb --field "$DEB" Package)
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb "./$DEB"
+          LAUNCHER=$(dpkg --listfiles "$PACKAGE" | grep "/bin/$APP_NAME$")
+          echo "PACKAGE=$PACKAGE" >> "$GITHUB_ENV"
+          echo "LAUNCHER=$LAUNCHER" >> "$GITHUB_ENV"
+          echo "LOG_FILE=$HOME/.$APP_NAME/logs/system.log" >> "$GITHUB_ENV"
+
+      - name: Install the app
+        if: runner.os == 'macOS'
+        run: |
+          MOUNT=$(mktemp -d)
+          hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$MOUNT" -quiet
+          cp -R "$MOUNT/$APP_NAME.app" /Applications/
+          hdiutil detach "$MOUNT" -quiet
+          echo "LAUNCHER=/Applications/$APP_NAME.app/Contents/MacOS/$APP_NAME" >> "$GITHUB_ENV"
+          echo "LOG_FILE=$HOME/Library/$APP_NAME/logs/system.log" >> "$GITHUB_ENV"
+
+      - name: Install the app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $installer = Get-ChildItem package/build/bundle/*.exe
+          $install = Start-Process -FilePath $installer.FullName -ArgumentList '/qn' -Wait -PassThru
+          $launcher = "$env:ProgramFiles\$env:APP_NAME\$env:APP_NAME.exe"
+          if ($install.ExitCode -ne 0 -or -not (Test-Path $launcher)) {
+            Write-Output "::error::The installer ended with code $($install.ExitCode) and the launcher is not at $launcher"
+            exit 1
+          }
+          "LAUNCHER=$launcher" >> $env:GITHUB_ENV
+          "LOG_FILE=$env:APPDATA\$env:APP_NAME\logs\system.log" >> $env:GITHUB_ENV
+
+      - name: Start the app and check it
+        timeout-minutes: 5
+        run: |
+          if [[ $RUNNER_OS == Windows ]]; then
+            LAUNCHER=$(cygpath --unix "$LAUNCHER")
+            LOG_FILE=$(cygpath --unix "$LOG_FILE")
+          fi
+          if [[ $RUNNER_OS == Linux ]]; then
+            Xvfb :99 &
+            export DISPLAY=:99
+          fi
+
+          fail() {
+            echo "::error::$1"
+            cat "$LOG_FILE" || true
+            exit 1
+          }
+
+          "$LAUNCHER" &
+          APP_PID=$!
+          for second in $(seq 120); do
+            if grep -q 'User interface started' "$LOG_FILE" 2> /dev/null; then
+              break
+            fi
+            if ! kill -0 "$APP_PID" 2> /dev/null; then
+              fail "The app stopped before its window opened"
+            fi
+            if [[ $second == 120 ]]; then
+              fail "The app's window did not open within 120 seconds"
+            fi
+            sleep 1
+          done
+
+          sleep 20
+          if ! kill -0 "$APP_PID" 2> /dev/null; then
+            fail "The app stopped within 20 seconds of opening its window"
+          fi
+          if grep -q '\] ERROR ' "$LOG_FILE"; then
+            fail "The app's log holds an error"
+          fi
+          cat "$LOG_FILE"
+          kill "$APP_PID"
+          wait "$APP_PID" || true
+
+      - name: Uninstall the app
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get remove -y -q "$PACKAGE"
+          if [[ -e $LAUNCHER ]]; then
+            echo "::error::The launcher is still at $LAUNCHER"
+            exit 1
+          fi
+
+      - name: Uninstall the app
+        if: runner.os == 'macOS'
+        run: rm -rf "/Applications/$APP_NAME.app"
+
+      - name: Uninstall the app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $product = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+            Where-Object DisplayName -eq $env:APP_NAME
+          $uninstall = Start-Process -FilePath msiexec -ArgumentList '/x', $product.PSChildName, '/qn' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path $env:LAUNCHER)) {
+            Write-Output "::error::The uninstaller ended with code $($uninstall.ExitCode) and the launcher is at $env:LAUNCHER"
+            exit 1
+          }
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
