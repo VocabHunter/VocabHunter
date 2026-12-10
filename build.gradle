@@ -10,7 +10,6 @@ import org.gradle.internal.os.OperatingSystem
 plugins {
     id "base"
     alias(libs.plugins.versions)
-    alias(libs.plugins.release)
     alias(libs.plugins.sonarqube)
     alias(libs.plugins.spotbugs) apply false
 }
