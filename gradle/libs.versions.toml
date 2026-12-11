@@ -5,7 +5,7 @@ javafx = "27.0.1.1"
 pmd = "7.30.0"
 slf4j = "2.0.20"
 spotbugs = "4.10.5"
-tika = "2.9.4"
+tika = "4.2.0"
 
 [libraries]
 commons-io = { module = "commons-io:commons-io", version = "2.22.0" }
