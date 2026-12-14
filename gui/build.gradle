@@ -31,7 +31,7 @@ dependencies {
     }
     implementation libs.controlsfx
 
-    testImplementation project(':test-utils')
+    testImplementation testFixtures(project(':core'))
 
     testImplementation libs.testfx.junit5
     testImplementation libs.hamcrest
