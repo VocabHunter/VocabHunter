@@ -108,8 +108,8 @@ subprojects {
         }
     }
 
-    [compileJava, compileTestJava].each { task ->
-        task.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Werror"
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Werror"
     }
 }
 

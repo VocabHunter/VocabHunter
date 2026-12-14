@@ -4,6 +4,7 @@
 
 plugins {
     id 'java-library'
+    id 'java-test-fixtures'
 }
 
 dependencies {
@@ -18,5 +19,14 @@ dependencies {
     implementation libs.tika.parsers
     implementation libs.spotbugs.annotations
 
-    testImplementation project(':test-utils')
+    testFixturesApi libs.spotbugs.annotations
+    testFixturesImplementation libs.junit.jupiter
+    testFixturesImplementation libs.commons.io
+}
+
+sonar {
+    properties {
+        properties['sonar.tests'] += sourceSets.testFixtures.java.srcDirs
+        properties['sonar.java.test.binaries'] += sourceSets.testFixtures.output.classesDirs.files
+    }
 }
