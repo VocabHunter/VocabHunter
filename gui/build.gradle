@@ -33,7 +33,7 @@ dependencies {
 
     testImplementation testFixtures(project(':core'))
 
-    testImplementation libs.testfx.junit5
+    testImplementation libs.testfx.core
     testImplementation libs.hamcrest
     testImplementation libs.logback.classic
 }
@@ -62,7 +62,8 @@ tasks.withType(Test).configureEach {
         exclude 'io/github/vocabhunter/gui/main/GuiTest*'
     }
     if (!project.hasProperty("noHeadless")) {
-        jvmArgs "-Dheadless=true"
+        systemProperty 'glass.platform', 'Headless'
+        systemProperty 'prism.order', 'sw'
     }
 }
 
