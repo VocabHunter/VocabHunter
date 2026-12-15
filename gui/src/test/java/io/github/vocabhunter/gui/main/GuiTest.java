@@ -33,15 +33,13 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
 import org.testfx.api.FxRobot;
-import org.testfx.framework.junit5.ApplicationExtension;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -61,8 +59,7 @@ import static org.testfx.api.FxToolkit.registerPrimaryStage;
 import static org.testfx.api.FxToolkit.setupApplication;
 
 @ExtendWith(MockitoExtension.class)
-@ExtendWith(ApplicationExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@Timeout(value = 5, unit = TimeUnit.MINUTES)
 public class GuiTest implements GuiTestValidator {
     private static final int CLIPBOARD_WAIT_MILLIS = 500;
 
@@ -88,13 +85,6 @@ public class GuiTest implements GuiTestValidator {
 
     @BeforeAll
     public static void setupSpec() throws Exception {
-        if (Boolean.getBoolean("headless")) {
-            System.setProperty("testfx.robot", "glass");
-            System.setProperty("glass.platform", "Headless");
-            System.setProperty("prism.order", "sw");
-            System.setProperty("prism.text", "t2k");
-            System.setProperty("java.awt.headless", "true");
-        }
         registerPrimaryStage();
     }
 
@@ -144,7 +134,7 @@ public class GuiTest implements GuiTestValidator {
         when(fileDialogueFactory.create(eq(dialogueType), any(Stage.class))).thenReturn(fileDialogue);
         when(fileDialogue.isFileSelected()).thenReturn(true);
         when(fileDialogue.getSelectedFile()).thenReturn(file);
-        when(fileDialogue.getFileFormatType()).thenReturn(fileType);
+        lenient().when(fileDialogue.getFileFormatType()).thenReturn(fileType);
     }
 
     @AfterEach
@@ -153,8 +143,8 @@ public class GuiTest implements GuiTestValidator {
     }
 
     @Test
-    public void testWalkThrough(final FxRobot robot) {
-        GuiTestSteps steps = new GuiTestSteps(robot, this, manager);
+    public void testWalkThrough() {
+        GuiTestSteps steps = new GuiTestSteps(new FxRobot(), this, manager);
 
         steps.part1OpenApplication();
         steps.part2BasicWalkThrough();

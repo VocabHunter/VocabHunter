@@ -128,7 +128,8 @@ configure([project(':core'), project(':gui')]) {
             .withPathSensitivity(PathSensitivity.RELATIVE)
         javaLauncher.set(null)
         executable = installerJava.get().asFile
-        jvmArgs '--enable-native-access=javafx.graphics'
+        jvmArgs '--enable-native-access=javafx.graphics',
+            '--add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED'
         jacoco {
             enabled = false
         }
