@@ -26,14 +26,9 @@ import io.github.vocabhunter.gui.services.WebPageTool;
 import io.github.vocabhunter.gui.settings.SettingsManager;
 import io.github.vocabhunter.gui.settings.SettingsManagerImpl;
 import io.github.vocabhunter.test.core.TestFileManager;
-import javafx.application.Platform;
 import javafx.scene.input.Clipboard;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Timeout;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
@@ -46,11 +41,11 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_HEIGHT;
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_WIDTH;
+import static io.github.vocabhunter.gui.main.GuiWaitTool.readFx;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -61,8 +56,6 @@ import static org.testfx.api.FxToolkit.setupApplication;
 @ExtendWith(MockitoExtension.class)
 @Timeout(value = 5, unit = TimeUnit.MINUTES)
 public class GuiTest implements GuiTestValidator {
-    private static final int CLIPBOARD_WAIT_MILLIS = 500;
-
     private TestFileManager manager;
 
     @Mock
@@ -168,9 +161,7 @@ public class GuiTest implements GuiTestValidator {
 
     @Override
     public void validateClipboardContent(final String expectedText) {
-        String actualText = CompletableFuture.supplyAsync(this::collectCurrentClipboardText, Platform::runLater)
-            .orTimeout(CLIPBOARD_WAIT_MILLIS, TimeUnit.MILLISECONDS)
-            .join();
+        String actualText = readFx(this::collectCurrentClipboardText);
 
         assertEquals(expectedText, actualText, "Validate clipboard content");
     }
