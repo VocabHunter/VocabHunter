@@ -4,7 +4,7 @@
 
 package io.github.vocabhunter.gui.controller;
 
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 import io.github.vocabhunter.gui.dialogues.FileDialogue;
 import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
@@ -87,11 +87,11 @@ public class SettingsController {
         buttonCancel.setOnAction(e -> exit(false));
 
         FilterSettings settings = model.getFilterSettings();
-        initialiseField(fieldMinimumLetters, settings::getMinimumLetters);
-        initialiseField(fieldMinimumOccurrences, settings::getMinimumOccurrences);
-        initialiseField(fieldInitialCapital, settings::isAllowInitialCapitals);
+        initialiseField(fieldMinimumLetters, settings::minimumLetters);
+        initialiseField(fieldMinimumOccurrences, settings::minimumOccurrences);
+        initialiseField(fieldInitialCapital, settings::allowInitialCapitals);
 
-        List<FilterFileModel> filterFiles = settings.getFilterFiles().stream()
+        List<FilterFileModel> filterFiles = settings.filterFiles().stream()
             .map(translator::toModel)
             .toList();
 
@@ -157,10 +157,10 @@ public class SettingsController {
     private void exit(final boolean isSaveRequested) {
         if (isSaveRequested) {
             FilterSettings old = model.getFilterSettings();
-            int minimumLetters = getAsInteger(fieldMinimumLetters::getText, old.getMinimumLetters());
-            int minimumOccurrences = getAsInteger(fieldMinimumOccurrences::getText, old.getMinimumOccurrences());
+            int minimumLetters = getAsInteger(fieldMinimumLetters::getText, old.minimumLetters());
+            int minimumOccurrences = getAsInteger(fieldMinimumOccurrences::getText, old.minimumOccurrences());
             boolean allowInitialCapitals = fieldInitialCapital.isSelected();
-            List<BaseListedFile> filterFiles = filterFilesModel.getFiles().stream()
+            List<ListedFile> filterFiles = filterFilesModel.getFiles().stream()
                 .map(translator::fromModel)
                 .toList();
 

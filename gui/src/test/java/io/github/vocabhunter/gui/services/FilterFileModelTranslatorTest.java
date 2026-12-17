@@ -4,9 +4,9 @@
 
 package io.github.vocabhunter.gui.services;
 
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
 import io.github.vocabhunter.analysis.settings.DocumentListedFile;
 import io.github.vocabhunter.analysis.settings.ExcelListedFile;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 import io.github.vocabhunter.analysis.settings.SessionListedFile;
 import io.github.vocabhunter.gui.model.FilterFileMode;
 import io.github.vocabhunter.gui.model.FilterFileModel;
@@ -57,7 +57,7 @@ public class FilterFileModelTranslatorTest {
         validateToModel(file, FilterFileMode.DOCUMENT, COLUMNS_DOCUMENT);
     }
 
-    private void validateToModel(final BaseListedFile file, final FilterFileMode mode, final Set<Integer> columns) {
+    private void validateToModel(final ListedFile file, final FilterFileMode mode, final Set<Integer> columns) {
         FilterFileModel model = target.toModel(file);
 
         assertEquals(FILE, model.getFile());
@@ -93,8 +93,8 @@ public class FilterFileModelTranslatorTest {
         validateFromModel(model, new DocumentListedFile(FILE));
     }
 
-    private void validateFromModel(final FilterFileModel model, final BaseListedFile expected) {
-        BaseListedFile actual = target.fromModel(model);
+    private void validateFromModel(final FilterFileModel model, final ListedFile expected) {
+        ListedFile actual = target.fromModel(model);
 
         assertEquals(expected, actual);
     }

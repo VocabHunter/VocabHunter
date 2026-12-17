@@ -28,6 +28,6 @@ public final class WordModelTool {
     }
 
     private static WordModel wordModel(final int n, final SessionWord word) {
-        return new WordModel(n, word.getWordIdentifier(), word.getLineNos(), word.getUseCount(), word.getState(), toGuiNote(word.getNote()));
+        return new WordModel(n, word.wordIdentifier(), word.getLineNos(), word.useCount(), word.state(), toGuiNote(word.getNote()));
     }
 }

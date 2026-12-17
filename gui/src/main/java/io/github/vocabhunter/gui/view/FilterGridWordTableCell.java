@@ -24,7 +24,7 @@ public class FilterGridWordTableCell extends TableCell<GridLine, GridCell> {
             setGraphic(null);
             StateClassTool.clearExcludedClass(this);
         } else {
-            setText(cell.getContent());
+            setText(cell.content());
             StateClassTool.updatedExcludedClass(this, !isIncluded(cell));
         }
     }

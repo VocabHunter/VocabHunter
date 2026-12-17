@@ -17,6 +17,7 @@ import io.github.vocabhunter.gui.model.FilterSessionWord;
 import io.github.vocabhunter.gui.view.FilterSessionStateTableCell;
 import io.github.vocabhunter.gui.view.FilterSessionWordTableCell;
 import jakarta.inject.Inject;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.RadioButton;
@@ -32,7 +33,7 @@ import java.util.List;
 
 public class FilterSessionController extends AbstractFilterController<FilterSessionModel> {
     private static final Callback<CellDataFeatures<FilterSessionWord, FilterSessionWord>, ObservableValue<FilterSessionWord>> WORD_SELF_FACTORY
-        = x -> x.getValue().selfProperty();
+        = x -> new ReadOnlyObjectWrapper<>(x.getValue());
 
     private final I18nManager i18nManager;
 

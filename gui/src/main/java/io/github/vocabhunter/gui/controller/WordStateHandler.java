@@ -83,7 +83,7 @@ public class WordStateHandler {
 
     public void copyCurrentWord() {
         ClipboardContent content = new ClipboardContent();
-        String currentWord = sessionModel.getCurrentWord().getWordIdentifier();
+        String currentWord = sessionModel.getCurrentWord().wordIdentifier();
         content.putString(currentWord);
 
         Clipboard.getSystemClipboard().setContent(content);

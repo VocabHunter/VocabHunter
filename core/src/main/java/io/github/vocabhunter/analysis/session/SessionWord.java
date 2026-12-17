@@ -5,6 +5,7 @@
 package io.github.vocabhunter.analysis.session;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.vocabhunter.analysis.marked.MarkedWord;
 import io.github.vocabhunter.analysis.marked.WordState;
 import io.github.vocabhunter.analysis.model.WordUse;
@@ -35,13 +36,14 @@ public class SessionWord implements MarkedWord {
     }
 
     public SessionWord(final WordUse use) {
-        wordIdentifier = use.getWordIdentifier();
-        lineNos = List.copyOf(use.getLineNos());
-        useCount = use.getUseCount();
+        wordIdentifier = use.wordIdentifier();
+        lineNos = use.lineNos();
+        useCount = use.useCount();
     }
 
     @Override
-    public String getWordIdentifier() {
+    @JsonProperty
+    public String wordIdentifier() {
         return wordIdentifier;
     }
 
@@ -62,7 +64,8 @@ public class SessionWord implements MarkedWord {
     }
 
     @Override
-    public int getUseCount() {
+    @JsonProperty
+    public int useCount() {
         return useCount;
     }
 
@@ -79,7 +82,8 @@ public class SessionWord implements MarkedWord {
     }
 
     @Override
-    public WordState getState() {
+    @JsonProperty
+    public WordState state() {
         return state;
     }
 

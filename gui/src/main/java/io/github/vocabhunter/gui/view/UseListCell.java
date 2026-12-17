@@ -27,7 +27,7 @@ public class UseListCell extends TextFieldListCell<String> {
             setText(null);
             setGraphic(null);
         } else {
-            String word = currentWord.get().getWordIdentifier();
+            String word = currentWord.get().wordIdentifier();
 
             setGraphic(flow(word, item));
             setText(null);

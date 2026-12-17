@@ -40,17 +40,17 @@ public class WordModel implements MarkedWord, SequencedWord {
     }
 
     @Override
-    public int getSequenceNo() {
+    public int sequenceNo() {
         return sequenceNo;
     }
 
     @Override
-    public String getWordIdentifier() {
+    public String wordIdentifier() {
         return identifier.get();
     }
 
     @Override
-    public WordState getState() {
+    public WordState state() {
         return state.get();
     }
 
@@ -67,7 +67,7 @@ public class WordModel implements MarkedWord, SequencedWord {
     }
 
     @Override
-    public int getUseCount() {
+    public int useCount() {
         return useCount;
     }
 

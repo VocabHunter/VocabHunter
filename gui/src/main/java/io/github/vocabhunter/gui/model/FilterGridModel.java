@@ -47,7 +47,7 @@ public class FilterGridModel extends AbstractFilterModel {
     private void setupValues(final TextGrid grid, final FilterFileMode mode, final Set<Integer> columns) {
         this.grid = grid;
         this.mode = mode;
-        lines.setAll(grid.getLines());
+        lines.setAll(grid.lines());
 
         columnSelections.setAll(buildColumnProperties(columns));
         count.unbind();
@@ -72,7 +72,7 @@ public class FilterGridModel extends AbstractFilterModel {
     private int calculateCount() {
         return columnIndexStream()
             .filter(this::isSelectedColumn)
-            .map(i -> grid.getColumns().get(i).getAcceptedCount())
+            .map(i -> grid.columns().get(i).acceptedCount())
             .sum();
     }
 
@@ -104,6 +104,6 @@ public class FilterGridModel extends AbstractFilterModel {
     }
 
     public int getColumnCount() {
-        return grid.getColumns().size();
+        return grid.columns().size();
     }
 }

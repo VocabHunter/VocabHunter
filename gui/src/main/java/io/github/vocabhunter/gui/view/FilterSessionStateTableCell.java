@@ -42,7 +42,7 @@ public class FilterSessionStateTableCell extends TableCell<FilterSessionWord, Fi
             setTooltip(null);
             StateClassTool.clearStateClasses(this);
         } else {
-            if (item.getState() == WordState.KNOWN) {
+            if (item.state() == WordState.KNOWN) {
                 setGraphic(iconKnown);
                 setTooltip(tooltipKnown);
             } else {

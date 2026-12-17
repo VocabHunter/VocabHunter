@@ -4,11 +4,11 @@
 
 package io.github.vocabhunter.gui.services;
 
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 import io.github.vocabhunter.gui.model.FilterFileModel;
 
 public interface FilterFileModelTranslator {
-    BaseListedFile fromModel(FilterFileModel model);
+    ListedFile fromModel(FilterFileModel model);
 
-    FilterFileModel toModel(BaseListedFile file);
+    FilterFileModel toModel(ListedFile file);
 }

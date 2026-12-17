@@ -5,7 +5,7 @@
 package io.github.vocabhunter.gui.common;
 
 public interface SequencedWord {
-    String getWordIdentifier();
+    String wordIdentifier();
 
-    int getSequenceNo();
+    int sequenceNo();
 }

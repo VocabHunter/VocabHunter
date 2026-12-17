@@ -49,7 +49,7 @@ public class WordListHandler {
     }
 
     public void selectClosestWord(final boolean isEditable, final WordFilter filter) {
-        int oldIndex = sessionModel.getCurrentWord().getSequenceNo();
+        int oldIndex = sessionModel.getCurrentWord().sequenceNo();
         WordModel closestWord = findClosestWord(oldIndex, isEditable, filter);
 
         selectWord(closestWord);

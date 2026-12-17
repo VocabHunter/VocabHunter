@@ -80,7 +80,7 @@ public class EquivalenceTest {
         SessionState state2 = buildSession();
         SessionWord word = state2.getOrderedUses().get(0);
 
-        word.setUseCount(word.getUseCount() + 1);
+        word.setUseCount(word.useCount() + 1);
 
         validateNotEquivalent(state2);
     }

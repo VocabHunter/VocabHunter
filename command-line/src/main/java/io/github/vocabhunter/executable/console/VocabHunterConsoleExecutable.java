@@ -77,9 +77,9 @@ public final class VocabHunterConsoleExecutable {
             WordFilter wordFilter = buildFilter(bean);
             AnalysisResult model = streamer.analyse(file);
 
-            model.getOrderedUses().stream()
+            model.orderedUses().stream()
                     .filter(wordFilter::isShown)
-                    .forEach(w -> display(out, model.getLines(), w, bean.isHideUses()));
+                    .forEach(w -> display(out, model.lines(), w, bean.isHideUses()));
         }
     }
 
@@ -106,10 +106,10 @@ public final class VocabHunterConsoleExecutable {
 
     private static void display(final PrintWriter out, final List<String> lines, final WordUse use, final boolean isHideUses) {
         if (isHideUses) {
-            out.printf("%s (%s)%n", use.getWordIdentifier(), use.getUseCount());
+            out.printf("%s (%s)%n", use.wordIdentifier(), use.useCount());
         } else {
-            out.printf("%n%s (%s):%n", use.getWordIdentifier(), use.getUseCount());
-            use.getLineNos()
+            out.printf("%n%s (%s):%n", use.wordIdentifier(), use.useCount());
+            use.lineNos()
                 .forEach(n -> out.printf(" - %s%n", lines.get(n)));
         }
     }

@@ -4,55 +4,17 @@
 
 package io.github.vocabhunter.analysis.grid;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public final class TextGrid {
-    private final List<GridLine> lines;
-
-    private final List<GridColumn> columns;
-
-    public TextGrid(final List<GridLine> lines, final List<GridColumn> columns) {
-        this.lines = List.copyOf(lines);
-        this.columns = List.copyOf(columns);
-    }
-
-    public List<GridColumn> getColumns() {
-        return columns;
-    }
-
-    public List<GridLine> getLines() {
-        return lines;
-    }
-
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        TextGrid textGrid = (TextGrid) o;
-
-        return new EqualsBuilder()
-            .append(lines, textGrid.lines)
-            .append(columns, textGrid.columns)
-            .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder()
-            .append(lines)
-            .append(columns)
-            .toHashCode();
+public record TextGrid(
+    List<GridLine> lines,
+    List<GridColumn> columns
+) {
+    public TextGrid {
+        lines = List.copyOf(lines);
+        columns = List.copyOf(columns);
     }
 
     @Override
@@ -68,6 +30,6 @@ public final class TextGrid {
     }
 
     private String toString(final int index, final GridColumn column) {
-        return String.format("Column %s (%s accepted)", index + 1, column.getAcceptedCount());
+        return "Column %s (%s accepted)".formatted(index + 1, column.acceptedCount());
     }
 }

@@ -5,7 +5,7 @@
 package io.github.vocabhunter.analysis.model;
 
 public interface AnalysisWord {
-    String getWordIdentifier();
+    String wordIdentifier();
 
-    int getUseCount();
+    int useCount();
 }

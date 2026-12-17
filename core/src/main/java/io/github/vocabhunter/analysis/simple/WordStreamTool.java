@@ -18,7 +18,7 @@ public final class WordStreamTool {
         "^\\P{javaLetter}+|\\P{javaLetter}+$|\\P{javaLetter}*\\p{javaWhitespace}\\P{javaLetter}*|\\P{javaLetter}\\P{javaLetter}+");
 
     public static final Comparator<AnalysisWord> WORD_COMPARATOR
-        = comparing(AnalysisWord::getUseCount).reversed().thenComparing(WordStreamTool::classifier);
+        = comparing(AnalysisWord::useCount).reversed().thenComparing(WordStreamTool::classifier);
 
     private WordStreamTool() {
         // Prevent instantiation - all methods are private
@@ -30,6 +30,6 @@ public final class WordStreamTool {
     }
 
     private static String classifier(final AnalysisWord use) {
-        return CoreTool.toLowerCase(use.getWordIdentifier());
+        return CoreTool.toLowerCase(use.wordIdentifier());
     }
 }

@@ -40,7 +40,7 @@ public class FileStreamer {
         String fullText = readText(file);
         String filename = FileNameTool.filename(file);
         AnalysisResult result = analyser.analyse(fullText, filename);
-        int count = result.getOrderedUses().size();
+        int count = result.orderedUses().size();
         Instant end = Instant.now();
         Duration duration = Duration.between(start, end);
 

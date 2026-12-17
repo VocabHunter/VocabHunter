@@ -70,14 +70,14 @@ public class SimpleAnalyserTest {
     public void testName() {
         AnalysisResult result = analyse();
 
-        assertEquals(NAME, result.getName(), "Name");
+        assertEquals(NAME, result.name(), "Name");
     }
 
     @Test
     public void testEmpty() {
         AnalysisResult result = analyse();
 
-        assertTrue(result.getOrderedUses().isEmpty(), "Uses");
+        assertTrue(result.orderedUses().isEmpty(), "Uses");
     }
 
     @Test
@@ -167,6 +167,6 @@ public class SimpleAnalyserTest {
     private void validate(final AnalysisResult result, final WordUse... expected) {
         List<WordUse> expectedList = List.of(expected);
 
-        assertEquals(expectedList, result.getOrderedUses(), "Uses");
+        assertEquals(expectedList, result.orderedUses(), "Uses");
     }
 }

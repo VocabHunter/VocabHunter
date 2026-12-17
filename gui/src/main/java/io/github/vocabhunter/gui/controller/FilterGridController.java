@@ -97,7 +97,7 @@ public class FilterGridController extends AbstractFilterController<FilterGridMod
     }
 
     private ObservableValue<GridCell> extractValue(final CellDataFeatures<GridLine, GridCell> features, final int index) {
-        List<GridCell> cells = features.getValue().getCells();
+        List<GridCell> cells = features.getValue().cells();
         GridCell cell = getCell(cells, index);
 
         return cellCache.computeIfAbsent(cell, ReadOnlyObjectWrapper::new);

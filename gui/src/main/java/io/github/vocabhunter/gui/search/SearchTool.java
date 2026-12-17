@@ -24,7 +24,7 @@ public final class SearchTool {
     }
 
     private static boolean isMatch(final SequencedWord w, final String searchText) {
-        return normalise(w.getWordIdentifier()).contains(searchText);
+        return normalise(w.wordIdentifier()).contains(searchText);
     }
 
     private static String normalise(final String s) {
@@ -39,12 +39,12 @@ public final class SearchTool {
     }
 
     public static int getPreviousMatchIndex(final List<? extends SequencedWord> matches, final SequencedWord currentWord) {
-        int currentSequenceNo = currentWord.getSequenceNo();
+        int currentSequenceNo = currentWord.sequenceNo();
         int matchCount = matches.size();
 
         return IntStream.range(0, matchCount)
             .map(i -> matchCount - i - 1)
-            .filter(i -> matches.get(i).getSequenceNo() < currentSequenceNo)
+            .filter(i -> matches.get(i).sequenceNo() < currentSequenceNo)
             .findFirst()
             .orElse(-1);
     }

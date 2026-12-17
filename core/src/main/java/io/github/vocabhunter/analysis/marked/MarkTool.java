@@ -32,7 +32,7 @@ public final class MarkTool<T extends MarkedWord> {
             .collect(toList());
 
         Map<WordState, Map<Boolean, Long>> groups = words.stream()
-            .collect(groupingBy(T::getState, groupingBy(filter::isShown, counting())));
+            .collect(groupingBy(T::state, groupingBy(filter::isShown, counting())));
 
         known = extractValues(groups, WordState.KNOWN);
         unknown = extractValues(groups, WordState.UNKNOWN);
@@ -83,6 +83,6 @@ public final class MarkTool<T extends MarkedWord> {
     }
 
     public static <W extends MarkedWord> boolean isShown(final WordFilter filter, final W w) {
-        return !w.getState().equals(WordState.UNSEEN) || filter.isShown(w);
+        return !w.state().equals(WordState.UNSEEN) || filter.isShown(w);
     }
 }

@@ -20,6 +20,6 @@ public class GridWordsExtractorImpl implements GridWordsExtractor {
         return lines.stream()
             .map(l -> l.getCell(index))
             .filter(GridCell::isIncluded)
-            .map(GridCell::getContent);
+            .map(GridCell::content);
     }
 }

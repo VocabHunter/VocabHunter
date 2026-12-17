@@ -28,7 +28,7 @@ public final class SessionSerialiser {
     public static List<String> readWords(final Path file, final Predicate<MarkedWord> filter) {
         return readSessionState(file).getOrderedUses().stream()
             .filter(filter)
-            .map(MarkedWord::getWordIdentifier)
+            .map(MarkedWord::wordIdentifier)
             .toList();
     }
 
@@ -84,13 +84,13 @@ public final class SessionSerialiser {
 
     private static SessionWord upgradeVersion1And2(final SessionWord original) {
         SessionWord word = new SessionWord();
-        String identifier = original.getWordIdentifier();
+        String identifier = original.wordIdentifier();
         List<String> uses = original.getUses();
 
         word.setWordIdentifier(identifier(identifier, uses));
         word.setUses(uses);
         word.setUseCount(countWords(identifier, uses));
-        word.setState(original.getState());
+        word.setState(original.state());
 
         return word;
     }
@@ -116,9 +116,9 @@ public final class SessionSerialiser {
             .toList();
         SessionWord word = new SessionWord();
 
-        word.setWordIdentifier(original.getWordIdentifier());
-        word.setState(original.getState());
-        word.setUseCount(original.getUseCount());
+        word.setWordIdentifier(original.wordIdentifier());
+        word.setState(original.state());
+        word.setUseCount(original.useCount());
         word.setLineNos(lineNos);
 
         return word;

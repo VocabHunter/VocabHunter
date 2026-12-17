@@ -4,11 +4,10 @@
 
 package io.github.vocabhunter.analysis.grid;
 
-import io.github.vocabhunter.analysis.core.VocabHunterException;
 import io.github.vocabhunter.analysis.session.SessionWordsTool;
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
 import io.github.vocabhunter.analysis.settings.DocumentListedFile;
 import io.github.vocabhunter.analysis.settings.ExcelListedFile;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 import io.github.vocabhunter.analysis.settings.SessionListedFile;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,7 +22,6 @@ import java.util.Set;
 
 import static io.github.vocabhunter.test.analysis.grid.GridTestTool.acceptedCell;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -54,9 +52,6 @@ public class FilterFileWordsExtractorTest {
 
     @Mock
     private TextGridManager textGridManager;
-
-    @Mock
-    private BaseListedFile unsupportedFile;
 
     @InjectMocks
     private FilterFileWordsExtractorImpl target;
@@ -91,12 +86,7 @@ public class FilterFileWordsExtractorTest {
         validate(FILE_DOCUMENT);
     }
 
-    @Test
-    public void testUnknownType() {
-        assertThrows(VocabHunterException.class, () -> target.extract(unsupportedFile));
-    }
-
-    private void validate(final BaseListedFile listedFile) {
+    private void validate(final ListedFile listedFile) {
         List<String> result = target.extract(listedFile);
 
         assertEquals(WORDS, result);

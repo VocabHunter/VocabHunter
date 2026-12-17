@@ -12,7 +12,7 @@ import java.util.List;
 public final class FileList {
     private int formatVersion = FileListVersion.LATEST_VERSION;
 
-    private List<BaseListedFile> filterFiles = List.of();
+    private List<ListedFile> filterFiles = List.of();
 
     public int getFormatVersion() {
         return formatVersion;
@@ -22,11 +22,11 @@ public final class FileList {
         this.formatVersion = formatVersion;
     }
 
-    public List<BaseListedFile> getFilterFiles() {
+    public List<ListedFile> getFilterFiles() {
         return List.copyOf(filterFiles);
     }
 
-    public void setFilterFiles(final List<BaseListedFile> filterFiles) {
+    public void setFilterFiles(final List<ListedFile> filterFiles) {
         this.filterFiles = List.copyOf(filterFiles);
     }
 }

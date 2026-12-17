@@ -55,7 +55,7 @@ public class WordNoteController {
     }
 
     private String titleText() {
-        return i18nManager.text(NOTE_TITLE, sessionModel.getCurrentWord().getWordIdentifier());
+        return i18nManager.text(NOTE_TITLE, sessionModel.getCurrentWord().wordIdentifier());
     }
 
     private void exit(final boolean isSaveRequested) {

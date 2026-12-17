@@ -4,8 +4,8 @@
 
 package io.github.vocabhunter.gui.controller;
 
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
 import io.github.vocabhunter.analysis.settings.FileListManager;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 import io.github.vocabhunter.gui.model.FilterSettings;
 import io.github.vocabhunter.gui.model.MainModel;
 import io.github.vocabhunter.gui.services.FilterService;
@@ -37,7 +37,7 @@ public class FilterHandler {
         int minimumLetters = settingsManager.getFilterMinimumLetters();
         int minimumOccurrences = settingsManager.getFilterMinimumOccurrences();
         boolean allowInitialCapitals = settingsManager.isAllowInitialCapitals();
-        List<BaseListedFile> filterFiles = fileListManager.getFilterFiles();
+        List<ListedFile> filterFiles = fileListManager.getFilterFiles();
         FilterSettings settings = new FilterSettings(minimumLetters, minimumOccurrences, allowInitialCapitals, filterFiles);
 
         filterService.setFilterSettings(settings);
@@ -45,9 +45,9 @@ public class FilterHandler {
     }
 
     private void updateFilterSettings(final FilterSettings settings) {
-        settingsManager.setFilterMinimumLetters(settings.getMinimumLetters());
-        settingsManager.setFilterMinimumOccurrences(settings.getMinimumOccurrences());
-        settingsManager.setAllowInitialCapitals(settings.isAllowInitialCapitals());
-        fileListManager.setFilterFiles(settings.getFilterFiles());
+        settingsManager.setFilterMinimumLetters(settings.minimumLetters());
+        settingsManager.setFilterMinimumOccurrences(settings.minimumOccurrences());
+        settingsManager.setAllowInitialCapitals(settings.allowInitialCapitals());
+        fileListManager.setFilterFiles(settings.filterFiles());
     }
 }

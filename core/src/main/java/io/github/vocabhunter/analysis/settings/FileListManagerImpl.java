@@ -22,14 +22,14 @@ public class FileListManagerImpl extends BaseSettingsManager<FileList> implement
     }
 
     @Override
-    public List<BaseListedFile> getFilterFiles() {
+    public List<ListedFile> getFilterFiles() {
         FileList bean = readSettings();
 
         return bean.getFilterFiles();
     }
 
     @Override
-    public void setFilterFiles(final List<BaseListedFile> files) {
+    public void setFilterFiles(final List<ListedFile> files) {
         FileList bean = readSettings();
 
         bean.setFilterFiles(files);

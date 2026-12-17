@@ -104,14 +104,14 @@ public class FilterGridModelTest {
 
         assertAll(
             () -> {
-                int columnCount = grid.getColumns().size();
+                int columnCount = grid.columns().size();
 
                 assertAll(
                     () -> assertEquals(columnCount, target.getColumnCount(), "Column count"),
                     () -> validateColumnSelections(target, columns, columnCount)
                 );
             },
-            () -> assertEquals(grid.getLines(), target.getLines(), "Lines"),
+            () -> assertEquals(grid.lines(), target.getLines(), "Lines"),
             () -> assertEquals(mode, target.getMode(), "Mode"),
             () -> assertEquals(columns, target.getColumns(), "Columns"),
             () -> validateCommon(target, file, filename, count, isError)

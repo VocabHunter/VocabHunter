@@ -32,12 +32,12 @@ public class SessionState {
     }
 
     public SessionState(final AnalysisResult model) {
-        this.name = model.getName();
+        this.name = model.name();
 
-        orderedUses = model.getOrderedUses().stream()
+        orderedUses = model.orderedUses().stream()
             .map(SessionWord::new)
             .toList();
-        lines = List.copyOf(model.getLines());
+        lines = model.lines();
     }
 
     public int getFormatVersion() {

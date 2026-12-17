@@ -4,10 +4,10 @@
 
 package io.github.vocabhunter.analysis.grid;
 
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 
 import java.util.List;
 
 public interface FilterFileWordsExtractor {
-    List<String> extract(BaseListedFile file);
+    List<String> extract(ListedFile file);
 }
