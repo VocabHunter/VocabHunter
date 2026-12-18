@@ -7,5 +7,5 @@ package io.github.vocabhunter.analysis.marked;
 import io.github.vocabhunter.analysis.model.AnalysisWord;
 
 public interface MarkedWord extends AnalysisWord {
-    WordState getState();
+    WordState state();
 }

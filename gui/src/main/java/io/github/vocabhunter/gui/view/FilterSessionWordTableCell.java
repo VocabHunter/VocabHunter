@@ -24,12 +24,12 @@ public class FilterSessionWordTableCell extends TableCell<FilterSessionWord, Fil
             setGraphic(null);
             StateClassTool.clearExtendedStateClasses(this);
         } else {
-            setText(item.getWordIdentifier());
-            StateClassTool.updateExtendedStateClasses(this, item.getState(), isExcluded(item));
+            setText(item.wordIdentifier());
+            StateClassTool.updateExtendedStateClasses(this, item.state(), isExcluded(item));
         }
     }
 
     private boolean isExcluded(final FilterSessionWord item) {
-        return item.getState() == WordState.UNKNOWN && !includeUnknown.get();
+        return item.state() == WordState.UNKNOWN && !includeUnknown.get();
     }
 }

@@ -4,7 +4,13 @@
 
 package io.github.vocabhunter.gui.common;
 
-public record Placement(boolean positioned, double width, double height, double x, double y) {
+public record Placement(
+    boolean positioned,
+    double width,
+    double height,
+    double x,
+    double y
+) {
     public Placement(final double width, final double height, final double x, final double y) {
         this(true, width, height, x, y);
     }

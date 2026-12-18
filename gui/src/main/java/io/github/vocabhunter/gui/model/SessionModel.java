@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.TreeSet;
 
 public final class SessionModel {
-    private static final Comparator<WordModel> WORD_COMPARATOR = Comparator.comparing(WordModel::getSequenceNo);
+    private static final Comparator<WordModel> WORD_COMPARATOR = Comparator.comparing(WordModel::sequenceNo);
 
     private final List<String> lines;
 
@@ -64,7 +64,7 @@ public final class SessionModel {
         this.position = position;
         allWords = List.copyOf(words);
         selectedWords.addAll(words.stream()
-            .filter(w -> w.getState().equals(WordState.UNKNOWN))
+            .filter(w -> w.state().equals(WordState.UNKNOWN))
             .toList());
 
         updateWordList(true, new MarkTool<>(words));
@@ -89,7 +89,7 @@ public final class SessionModel {
 
         useList.clear();
         useList.addAll(uses);
-        useCount.set(word.getUseCount());
+        useCount.set(word.useCount());
     }
 
     public void updateWordList(final boolean isEditable, final MarkTool<WordModel> markTool) {

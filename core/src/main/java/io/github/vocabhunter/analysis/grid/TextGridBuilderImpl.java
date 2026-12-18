@@ -27,14 +27,14 @@ public class TextGridBuilderImpl implements TextGridBuilder {
         List<GridLine> normalised = lines.stream()
             .map(this::normalise)
             .toList();
-        int last = CoreTool.findLast(normalised, l -> !l.getCells().isEmpty())
+        int last = CoreTool.findLast(normalised, l -> !l.cells().isEmpty())
             .orElse(-1) + 1;
 
         return normalised.subList(0, last);
     }
 
     private GridLine normalise(final GridLine input) {
-        List<GridCell> cells = input.getCells();
+        List<GridCell> cells = input.cells();
         int fullCount = cells.size();
         int newCount = CoreTool.findLast(cells, c -> !c.isEmpty())
             .orElse(-1) + 1;
@@ -50,7 +50,7 @@ public class TextGridBuilderImpl implements TextGridBuilder {
         Map<Integer, Integer> counts = new TreeMap<>();
 
         for (GridLine line : lines) {
-            List<GridCell> cells = line.getCells();
+            List<GridCell> cells = line.cells();
 
             IntStream.range(0, cells.size()).forEach(i -> addToCounts(counts, i, cells.get(i)));
         }

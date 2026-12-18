@@ -65,7 +65,7 @@ public class WordFilterTest {
     private void validate(final WordFilter filter, final String... expected) {
         List<String> actual = WORDS.stream()
             .filter(filter::isShown)
-            .map(AnalysisWord::getWordIdentifier)
+            .map(AnalysisWord::wordIdentifier)
             .toList();
 
         assertEquals(List.of(expected), actual, "Filtered words");

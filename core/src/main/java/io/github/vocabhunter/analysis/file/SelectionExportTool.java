@@ -27,7 +27,7 @@ public final class SelectionExportTool {
     public static void exportSelection(final SessionState state, final Path file, final boolean isNoteIncluded) {
         try {
             List<String> words = state.getOrderedUses().stream()
-                .filter(sessionWord -> sessionWord.getState().equals(WordState.UNKNOWN))
+                .filter(sessionWord -> sessionWord.state().equals(WordState.UNKNOWN))
                 .flatMap(w -> wordLines(w, isNoteIncluded))
                 .toList();
 
@@ -39,7 +39,7 @@ public final class SelectionExportTool {
 
     private static Stream<String> wordLines(final SessionWord word, final boolean isNoteIncluded) {
         String note = word.getNote();
-        String wordIdentifier = word.getWordIdentifier();
+        String wordIdentifier = word.wordIdentifier();
 
         if (isNoteIncluded && StringUtils.isNotBlank(note)) {
             String[] noteLines = SPLITTER.split(note.trim(), -1);

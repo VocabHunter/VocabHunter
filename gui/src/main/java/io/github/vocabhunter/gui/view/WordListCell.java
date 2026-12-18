@@ -17,8 +17,8 @@ public class WordListCell extends TextFieldListCell<WordModel> {
             setGraphic(null);
             StateClassTool.clearStateClasses(this);
         } else {
-            setText(item.getWordIdentifier());
-            StateClassTool.updateStateClasses(this, item.getState());
+            setText(item.wordIdentifier());
+            StateClassTool.updateStateClasses(this, item.state());
         }
     }
 }

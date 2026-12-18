@@ -4,6 +4,8 @@
 
 package io.github.vocabhunter.analysis.session;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.vocabhunter.analysis.core.VocabHunterException;
 import io.github.vocabhunter.analysis.marked.WordState;
 import io.github.vocabhunter.test.core.TestFileManager;
@@ -19,6 +21,31 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SessionSerialiserTest {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    private static final String STATE_1_JSON = """
+        {
+          "formatVersion": 5,
+          "name": "State 1",
+          "orderedUses": [
+            {
+              "wordIdentifier": "Word1",
+              "lineNos": [0, 1],
+              "useCount": 3,
+              "state": "KNOWN",
+              "note": "My Note"
+            },
+            {
+              "wordIdentifier": "Word2",
+              "lineNos": [2, 3],
+              "useCount": 2,
+              "state": "UNSEEN"
+            }
+          ],
+          "lines": ["Use 1", "Use 2", "Use 3", "Use 4"]
+        }
+        """;
+
     private TestFileManager files;
 
     private Path file;
@@ -71,6 +98,17 @@ public class SessionSerialiserTest {
         assertNotEquals(state2, read, "Different state");
     }
 
+    @Test
+    public void testSavedFormat() throws Exception {
+        JsonNode expected = MAPPER.readTree(STATE_1_JSON);
+
+        SessionSerialiser.write(file, state1);
+
+        JsonNode actual = MAPPER.readTree(file.toFile());
+
+        assertEquals(expected, actual, "Saved format");
+    }
+
     private SessionState writeAndReadBackState1() {
         SessionSerialiser.write(file, state1);
 
@@ -79,8 +117,8 @@ public class SessionSerialiserTest {
 
     private SessionState state(final String name) {
         SessionState bean = new SessionState();
-        SessionWord word1 = word("Word1", WordState.UNSEEN, "My Note", 0, 1);
-        SessionWord word2 = word("Word2", WordState.UNSEEN, null, 2, 3);
+        SessionWord word1 = word("Word1", WordState.KNOWN, 3, "My Note", 0, 1);
+        SessionWord word2 = word("Word2", WordState.UNSEEN, 2, null, 2, 3);
 
         bean.setName(name);
         bean.setOrderedUses(List.of(word1, word2));
@@ -89,11 +127,12 @@ public class SessionSerialiserTest {
         return bean;
     }
 
-    private SessionWord word(final String word, final WordState state, final String note, final Integer... lineNos) {
+    private SessionWord word(final String word, final WordState state, final int useCount, final String note, final Integer... lineNos) {
         SessionWord bean = new SessionWord();
 
         bean.setWordIdentifier(word);
         bean.setState(state);
+        bean.setUseCount(useCount);
         bean.setNote(note);
         bean.setLineNos(List.of(lineNos));
 

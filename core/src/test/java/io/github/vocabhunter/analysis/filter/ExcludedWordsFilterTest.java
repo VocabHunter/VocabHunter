@@ -118,7 +118,7 @@ public class ExcludedWordsFilterTest {
             .toList();
         List<String> actual = ANALYSIS_WORDS.stream()
             .filter(filter::isShown)
-            .map(AnalysisWord::getWordIdentifier)
+            .map(AnalysisWord::wordIdentifier)
             .toList();
 
         assertEquals(expected, actual, "Filtered words");

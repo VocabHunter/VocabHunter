@@ -90,9 +90,9 @@ public class FormatHandlingTest {
         List<? extends MarkedWord> actualWords = SessionSerialiser.readMarkedWords(file);
 
         assertAll(
-            () -> validateMarkedWords(expectedWords, actualWords, MarkedWord::getWordIdentifier),
-            () -> validateMarkedWords(expectedWords, actualWords, MarkedWord::getState),
-            () -> validateMarkedWords(expectedWords, actualWords, MarkedWord::getUseCount)
+            () -> validateMarkedWords(expectedWords, actualWords, MarkedWord::wordIdentifier),
+            () -> validateMarkedWords(expectedWords, actualWords, MarkedWord::state),
+            () -> validateMarkedWords(expectedWords, actualWords, MarkedWord::useCount)
         );
     }
 

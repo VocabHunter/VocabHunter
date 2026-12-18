@@ -15,6 +15,6 @@ public final class MinimumOccurrencesFilter implements WordFilter {
 
     @Override
     public boolean isShown(final AnalysisWord word) {
-        return word.getUseCount() >= minimum;
+        return word.useCount() >= minimum;
     }
 }

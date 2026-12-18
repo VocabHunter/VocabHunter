@@ -39,7 +39,7 @@ public class ExcludedWordsFilter implements WordFilter {
     @Override
     public boolean isShown(final AnalysisWord word) {
         Set<String> exclusions = exclusions();
-        String identifier = CoreTool.toLowerCase(word.getWordIdentifier());
+        String identifier = CoreTool.toLowerCase(word.wordIdentifier());
 
         return !exclusions.contains(identifier);
     }

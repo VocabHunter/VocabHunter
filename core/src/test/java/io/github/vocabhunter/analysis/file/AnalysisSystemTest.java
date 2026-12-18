@@ -50,7 +50,7 @@ public class AnalysisSystemTest {
 
     private void validate(final String identifier, final int useCount, final int lineCount) {
         List<SessionWord> found = words.stream()
-            .filter(w -> w.getWordIdentifier().equalsIgnoreCase(identifier))
+            .filter(w -> w.wordIdentifier().equalsIgnoreCase(identifier))
             .toList();
 
         assertAll(
@@ -59,8 +59,8 @@ public class AnalysisSystemTest {
                 SessionWord word = found.get(0);
 
                 assertAll(
-                    () -> assertEquals(identifier, word.getWordIdentifier(), "Word"),
-                    () -> assertEquals(useCount, word.getUseCount(), "Use count"),
+                    () -> assertEquals(identifier, word.wordIdentifier(), "Word"),
+                    () -> assertEquals(useCount, word.useCount(), "Use count"),
                     () -> validateLines(word.getLineNos(), lineCount)
                 );
             }

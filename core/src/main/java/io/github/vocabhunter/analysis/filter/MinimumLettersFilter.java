@@ -15,7 +15,7 @@ public final class MinimumLettersFilter implements WordFilter {
 
     @Override
     public boolean isShown(final AnalysisWord word) {
-        return word.getWordIdentifier().chars()
+        return word.wordIdentifier().chars()
             .filter(Character::isLetter)
             .count() >= minimum;
     }

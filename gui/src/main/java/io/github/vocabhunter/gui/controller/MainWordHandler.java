@@ -15,8 +15,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 
-import static javafx.beans.binding.Bindings.selectString;
-
 public class MainWordHandler {
     private final I18nManager i18nManager;
 
@@ -45,7 +43,7 @@ public class MainWordHandler {
         SimpleObjectProperty<WordModel> currentWordProperty = sessionModel.currentWordProperty();
 
         currentWordProperty.addListener((o, old, word) -> processWordUpdate(word));
-        mainWord.textProperty().bind(selectString(currentWordProperty, "wordIdentifier"));
+        mainWord.textProperty().bind(currentWordProperty.map(WordModel::wordIdentifier));
         currentWordProperty.addListener(o -> updateMainWordStateClasses());
         wordStateProperty.addListener((o, old, state) -> updateMainWordStateClasses());
         useCountLabel.textProperty().bind(i18nManager.textBinding(I18nKey.SESSION_WORD_USES, sessionModel.useCountProperty()));
@@ -59,6 +57,6 @@ public class MainWordHandler {
     }
 
     private void updateMainWordStateClasses() {
-        StateClassTool.updateStateClasses(mainWordPane, sessionModel.getCurrentWord().getState());
+        StateClassTool.updateStateClasses(mainWordPane, sessionModel.getCurrentWord().state());
     }
 }

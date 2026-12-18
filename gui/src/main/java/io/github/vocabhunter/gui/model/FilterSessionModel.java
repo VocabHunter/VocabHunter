@@ -40,13 +40,13 @@ public class FilterSessionModel extends AbstractFilterModel {
 
     private void setupValues(final List<? extends MarkedWord> words) {
         Map<WordState, Long> counts = words.stream()
-            .collect(Collectors.groupingBy(MarkedWord::getState, Collectors.counting()));
+            .collect(Collectors.groupingBy(MarkedWord::state, Collectors.counting()));
 
         knownCount.set(counts.getOrDefault(WordState.KNOWN, 0L));
         seenCount.set(counts.getOrDefault(WordState.UNKNOWN, 0L) + knownCount.get());
         seenWords.clear();
         words.stream()
-            .filter(w -> w.getState() != WordState.UNSEEN)
+            .filter(w -> w.state() != WordState.UNSEEN)
             .map(FilterSessionWord::new)
             .forEach(seenWords::add);
     }

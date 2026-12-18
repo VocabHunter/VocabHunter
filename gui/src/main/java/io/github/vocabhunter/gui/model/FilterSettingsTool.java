@@ -9,7 +9,7 @@ import io.github.vocabhunter.analysis.core.ThreadPoolTool;
 import io.github.vocabhunter.analysis.filter.FilterBuilder;
 import io.github.vocabhunter.analysis.filter.WordFilter;
 import io.github.vocabhunter.analysis.grid.FilterFileWordsExtractor;
-import io.github.vocabhunter.analysis.settings.BaseListedFile;
+import io.github.vocabhunter.analysis.settings.ListedFile;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
@@ -29,20 +29,20 @@ public class FilterSettingsTool {
         FilterBuilder builder = new FilterBuilder();
 
         builder.executor(executor);
-        builder = builder.minimumLetters(settings.getMinimumLetters())
-            .minimumOccurrences(settings.getMinimumOccurrences());
+        builder = builder.minimumLetters(settings.minimumLetters())
+            .minimumOccurrences(settings.minimumOccurrences());
 
-        if (!settings.isAllowInitialCapitals()) {
+        if (!settings.allowInitialCapitals()) {
             builder = builder.excludeInitialCapital();
         }
-        for (BaseListedFile file : settings.getFilterFiles()) {
+        for (ListedFile file : settings.filterFiles()) {
             builder = addFilter(builder, file);
         }
 
         return builder.build();
     }
 
-    private FilterBuilder addFilter(final FilterBuilder builder, final BaseListedFile file) {
+    private FilterBuilder addFilter(final FilterBuilder builder, final ListedFile file) {
         return builder.addExcludedWordsSupplier(() -> extractor.extract(file));
     }
 

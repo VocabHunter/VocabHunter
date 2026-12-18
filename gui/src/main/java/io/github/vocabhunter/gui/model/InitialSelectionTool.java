@@ -40,6 +40,6 @@ public final class InitialSelectionTool {
     }
 
     private static boolean isSeen(final List<WordModel> words, final int index) {
-        return !words.get(index).getState().equals(WordState.UNSEEN);
+        return !words.get(index).state().equals(WordState.UNSEEN);
     }
 }

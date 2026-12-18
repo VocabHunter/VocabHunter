@@ -60,7 +60,7 @@ public class InitialSelectionToolTest {
         List<WordModel> words = words(states);
         WordModel result = InitialSelectionTool.nextWord(words);
 
-        assertEquals(expectedIndex, result.getSequenceNo(), "Selected word index");
+        assertEquals(expectedIndex, result.sequenceNo(), "Selected word index");
     }
 
     private List<WordModel> words(final WordState... states) {

@@ -44,7 +44,7 @@ public class SessionWordsToolTest {
         MarkTool<? extends MarkedWord> markTool = new MarkTool<>(filter, words);
         List<? extends MarkedWord> shownWords = markTool.getShownWords();
         List<String> actual = shownWords.stream()
-            .map(MarkedWord::getWordIdentifier)
+            .map(MarkedWord::wordIdentifier)
             .toList();
 
         assertEquals(expected, actual, "Filtered words");
