@@ -31,14 +31,14 @@ public class FilterFileModelTranslatorImpl implements FilterFileModelTranslator 
     @Override
     public FilterFileModel toModel(final ListedFile listedFile) {
         return switch (listedFile) {
-            case SessionListedFile file -> new FilterFileModel(file.file(), sessionMode(file), Set.of());
-            case ExcelListedFile file -> new FilterFileModel(file.file(), FilterFileMode.EXCEL, file.columns());
-            case DocumentListedFile file -> new FilterFileModel(file.file(), FilterFileMode.DOCUMENT, Set.of(0));
+            case SessionListedFile(Path file, boolean includeUnknown) -> new FilterFileModel(file, sessionMode(includeUnknown), Set.of());
+            case ExcelListedFile(Path file, Set<Integer> columns) -> new FilterFileModel(file, FilterFileMode.EXCEL, columns);
+            case DocumentListedFile(Path file) -> new FilterFileModel(file, FilterFileMode.DOCUMENT, Set.of(0));
         };
     }
 
-    private FilterFileMode sessionMode(final SessionListedFile file) {
-        if (file.includeUnknown()) {
+    private FilterFileMode sessionMode(final boolean includeUnknown) {
+        if (includeUnknown) {
             return FilterFileMode.SESSION_SEEN;
         } else {
             return FilterFileMode.SESSION_KNOWN;

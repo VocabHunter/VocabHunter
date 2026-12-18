@@ -87,13 +87,13 @@ public class FileListManagerTest {
 
     @Test
     public void testAdd() {
-        List<ListedFile> files = List.of(file1, file2, file3);
+        List<ListedFile> expected = List.of(file1, file2, file3);
 
-        target.setFilterFiles(files);
+        target.setFilterFiles(expected);
 
         List<ListedFile> actual = target.getFilterFiles();
 
-        assertEquals(files, actual, "Files");
+        assertEquals(expected, actual, "Files");
     }
 
     @Test
