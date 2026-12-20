@@ -66,7 +66,9 @@ public class SessionSerialiserTest {
 
     @Test
     public void testNonexistentFile() {
-        assertThrows(VocabHunterException.class, () -> SessionSerialiser.read(Path.of("does-not-exist.json")));
+        Path missingFile = Path.of("does-not-exist.json");
+
+        assertThrows(VocabHunterException.class, () -> SessionSerialiser.read(missingFile));
     }
 
     @Test
