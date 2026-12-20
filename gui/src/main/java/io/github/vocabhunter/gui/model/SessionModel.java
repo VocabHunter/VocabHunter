@@ -12,7 +12,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.ObservableSet;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
@@ -57,7 +56,7 @@ public final class SessionModel {
     public SessionModel(
         final String documentName, final List<String> lines, final List<WordModel> words, final FilterSettings filterSettings,
         final ProgressModel progress, final PositionModel position, final WindowSettings windowSettings) {
-        this.lines = new ArrayList<>(lines);
+        this.lines = List.copyOf(lines);
         this.documentName = new SimpleStringProperty(documentName);
         this.filterSettings = new SimpleObjectProperty<>(filterSettings);
         this.progress = progress;

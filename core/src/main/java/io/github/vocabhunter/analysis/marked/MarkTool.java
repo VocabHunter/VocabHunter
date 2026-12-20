@@ -29,7 +29,7 @@ public final class MarkTool<T extends MarkedWord> {
     public MarkTool(final WordFilter filter, final List<T> words) {
         shownWords = words.stream()
             .filter(w -> isShown(filter, w))
-            .collect(toList());
+            .toList();
 
         Map<WordState, Map<Boolean, Long>> groups = words.stream()
             .collect(groupingBy(T::state, groupingBy(filter::isShown, counting())));
