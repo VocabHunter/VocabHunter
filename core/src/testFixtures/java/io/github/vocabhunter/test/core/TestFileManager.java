@@ -11,7 +11,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
 public class TestFileManager {
@@ -24,7 +23,7 @@ public class TestFileManager {
 
     public Path addCopy(final String name) throws URISyntaxException, IOException {
         URL resource = TestFileManager.class.getResource("/" + name);
-        Path original = Paths.get(resource.toURI());
+        Path original = Path.of(resource.toURI());
         Path copy = addFile(name);
 
         Files.copy(original, copy, StandardCopyOption.REPLACE_EXISTING);

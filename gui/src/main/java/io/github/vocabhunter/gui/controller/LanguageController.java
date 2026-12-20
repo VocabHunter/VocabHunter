@@ -57,7 +57,7 @@ public class LanguageController {
         titleTransition.setFromValue(1);
         titleTransition.setToValue(1);
         titleTransition.setNode(labelTitle);
-        titleTransition.setOnFinished(e -> Platform.runLater(this::animationNextStep));
+        titleTransition.setOnFinished(_ -> Platform.runLater(this::animationNextStep));
         applyTitleText();
         titleTransition.play();
     }

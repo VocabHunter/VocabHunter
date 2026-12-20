@@ -47,16 +47,16 @@ public abstract class AbstractFilterController<T extends AbstractFilterModel> {
 
         fieldFile.textProperty().bind(model.filenameProperty());
 
-        buttonChangeFile.setOnAction(e -> changeFile(stage, factory, model));
-        buttonAddFilterFile.setOnAction(e -> exit(stage, model, onSave, parentModel, true));
-        buttonCancel.setOnAction(e -> exit(stage, model, onSave, parentModel, false));
+        buttonChangeFile.setOnAction(_ -> changeFile(stage, factory, model));
+        buttonAddFilterFile.setOnAction(_ -> exit(stage, model, onSave, parentModel, true));
+        buttonCancel.setOnAction(_ -> exit(stage, model, onSave, parentModel, false));
 
         labelTotalWords.textProperty().bind(i18nManager.textBinding(FILTER_WORDS_COUNT, model.wordCountProperty()));
 
         buttonAddFilterFile.disableProperty().bind(model.errorProperty());
 
         ErrorClassTool.updateClass(labelTotalWords, model.isError());
-        model.errorProperty().addListener((o, n, v) -> ErrorClassTool.updateClass(labelTotalWords, v));
+        model.errorProperty().addListener((_, _, v) -> ErrorClassTool.updateClass(labelTotalWords, v));
 
         initialiseInternal(parentModel, model);
     }

@@ -179,23 +179,23 @@ public class MainController {
 
         handler(buttonSetupFilters, menuSetupFilters, () -> processSetupFilters(stage));
 
-        menuWebsite.setOnAction(e -> webPageTool.showWebPage(I18nKey.LINK_MAIN));
-        menuHowTo.setOnAction(e -> webPageTool.showWebPage(I18nKey.LINK_HELP));
-        menuIssue.setOnAction(e -> webPageTool.showWebPage(I18nKey.LINK_ISSUE));
-        menuAbout.setOnAction(e -> processAbout(stage));
+        menuWebsite.setOnAction(_ -> webPageTool.showWebPage(I18nKey.LINK_MAIN));
+        menuHowTo.setOnAction(_ -> webPageTool.showWebPage(I18nKey.LINK_HELP));
+        menuIssue.setOnAction(_ -> webPageTool.showWebPage(I18nKey.LINK_ISSUE));
+        menuAbout.setOnAction(_ -> processAbout(stage));
 
         prepareFilterEnable();
         prepareStatusInformation();
 
         menuBar.setUseSystemMenuBar(environmentManager.useSystemMenuBar());
 
-        menuCopy.setOnAction(e -> copyWord());
+        menuCopy.setOnAction(_ -> copyWord());
         menuCopy.disableProperty().bind(not(model.sessionOpenProperty()));
 
-        menuFind.setOnAction(e -> openFind());
+        menuFind.setOnAction(_ -> openFind());
         menuFind.disableProperty().bind(not(model.sessionOpenProperty()));
 
-        menuExit.setOnAction(e -> stage.fireEvent(new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST)));
+        menuExit.setOnAction(_ -> stage.fireEvent(new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST)));
         menuExit.setVisible(environmentManager.isExitOptionShown());
     }
 
@@ -213,11 +213,11 @@ public class MainController {
     }
 
     private void handler(final MenuItem menuItem, final Runnable action) {
-        menuItem.setOnAction(e -> action.run());
+        menuItem.setOnAction(_ -> action.run());
     }
 
     private void handler(final Button button, final MenuItem menuItem, final Runnable action) {
-        EventHandler<ActionEvent> handler = e -> action.run();
+        EventHandler<ActionEvent> handler = _ -> action.run();
 
         button.setOnAction(handler);
         menuItem.setOnAction(handler);

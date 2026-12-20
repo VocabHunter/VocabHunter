@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+import java.util.stream.Collector;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -24,6 +25,14 @@ import static java.util.stream.Collectors.groupingBy;
 public class SimpleAnalyser implements Analyser {
     private static final Pattern SPACE_PATTERN = Pattern.compile("[\\t\\n\\x0B\\f\\r]\\s*|\\s\\s+");
 
+    private static final Collector<AnalysisRecord, MutableWordUse, WordUse> WORD_USE_COLLECTOR = Collector.of(
+        MutableWordUse::new,
+        MutableWordUse::accumulate,
+        MutableWordUse::combine,
+        MutableWordUse::toWordUse,
+        Collector.Characteristics.UNORDERED
+    );
+
     @Override
     public AnalysisResult analyse(final String text, final String name) {
         List<String> lines = splitToList(text);
@@ -31,7 +40,7 @@ public class SimpleAnalyser implements Analyser {
             .parallel()
             .boxed()
             .flatMap(i -> lineRecords(lines, i))
-            .collect(groupingBy(AnalysisRecord::normalised, new AnalysisCollector()));
+            .collect(groupingBy(AnalysisRecord::normalised, WORD_USE_COLLECTOR));
         List<WordUse> uses = map.values().stream()
             .sorted(WordStreamTool.WORD_COMPARATOR)
             .toList();

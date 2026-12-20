@@ -68,7 +68,7 @@ public class EquivalenceTest {
     @Test
     public void testDifferentWordIdentifier() {
         SessionState state2 = buildSession();
-        SessionWord word = state2.getOrderedUses().get(0);
+        SessionWord word = state2.getOrderedUses().getFirst();
 
         word.setWordIdentifier("Unexpected");
 
@@ -78,7 +78,7 @@ public class EquivalenceTest {
     @Test
     public void testDifferentUseCount() {
         SessionState state2 = buildSession();
-        SessionWord word = state2.getOrderedUses().get(0);
+        SessionWord word = state2.getOrderedUses().getFirst();
 
         word.setUseCount(word.useCount() + 1);
 
@@ -88,7 +88,7 @@ public class EquivalenceTest {
     @Test
     public void testDifferentWordState() {
         SessionState state2 = buildSession();
-        SessionWord word = state2.getOrderedUses().get(0);
+        SessionWord word = state2.getOrderedUses().getFirst();
 
         word.setState(WordState.UNSEEN);
 
@@ -98,7 +98,7 @@ public class EquivalenceTest {
     @Test
     public void testExtraLineNo() {
         SessionState state2 = buildSession();
-        SessionWord word = state2.getOrderedUses().get(0);
+        SessionWord word = state2.getOrderedUses().getFirst();
         List<Integer> lineNos = new ArrayList<>(word.getLineNos());
 
         lineNos.add(0);
@@ -110,7 +110,7 @@ public class EquivalenceTest {
     @Test
     public void testMissingLineNo() {
         SessionState state2 = buildSession();
-        SessionWord word = state2.getOrderedUses().get(0);
+        SessionWord word = state2.getOrderedUses().getFirst();
         List<Integer> lineNos = word.getLineNos();
 
         lineNos = lineNos.subList(0, lineNos.size() - 1);
@@ -122,7 +122,7 @@ public class EquivalenceTest {
     @Test
     public void testLineNoOrder() {
         SessionState state2 = buildSession();
-        SessionWord word = state2.getOrderedUses().get(0);
+        SessionWord word = state2.getOrderedUses().getFirst();
         List<Integer> lineNos = new ArrayList<>(word.getLineNos());
 
         Collections.reverse(lineNos);

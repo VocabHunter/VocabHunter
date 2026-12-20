@@ -9,8 +9,9 @@ import io.github.vocabhunter.gui.common.EventHandlerTool;
 import io.github.vocabhunter.gui.model.SessionModel;
 import io.github.vocabhunter.gui.model.WordModel;
 import javafx.beans.binding.BooleanBinding;
-import javafx.beans.binding.ObjectBinding;
+import javafx.beans.binding.BooleanExpression;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Button;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
@@ -21,8 +22,6 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
-import static javafx.beans.binding.Bindings.notEqual;
-
 public class WordStateHandler {
     private final Map<KeyCode, Runnable> keyHandlers = buildKeyHandlerMap();
 
@@ -31,20 +30,21 @@ public class WordStateHandler {
     private Runnable nextWordSelector;
 
     public void initialise(final Button buttonUnseen, final Button buttonKnown, final Button buttonUnknown, final SessionModel sessionModel,
-                            final ObjectBinding<WordState> wordStateProperty, final Runnable nextWordSelector) {
+                            final ObservableValue<WordState> wordStateProperty, final Runnable nextWordSelector) {
         this.sessionModel = sessionModel;
         this.nextWordSelector = nextWordSelector;
 
         SimpleBooleanProperty editableProperty = sessionModel.editableProperty();
-        BooleanBinding resettableProperty = editableProperty.and(notEqual(WordState.UNSEEN, wordStateProperty));
+        BooleanExpression unseenProperty = BooleanExpression.booleanExpression(wordStateProperty.map(WordState.UNSEEN::equals));
+        BooleanBinding resettableProperty = editableProperty.and(unseenProperty.not());
 
         buttonUnseen.visibleProperty().bind(resettableProperty);
         buttonKnown.visibleProperty().bind(editableProperty);
         buttonUnknown.visibleProperty().bind(editableProperty);
 
-        buttonUnseen.setOnAction(e -> processResponse(WordState.UNSEEN, false));
-        buttonKnown.setOnAction(e -> processResponse(WordState.KNOWN, true));
-        buttonUnknown.setOnAction(e -> processResponse(WordState.UNKNOWN, true));
+        buttonUnseen.setOnAction(_ -> processResponse(WordState.UNSEEN, false));
+        buttonKnown.setOnAction(_ -> processResponse(WordState.KNOWN, true));
+        buttonUnknown.setOnAction(_ -> processResponse(WordState.UNKNOWN, true));
     }
 
     public void processKeyPress(final KeyEvent event) {

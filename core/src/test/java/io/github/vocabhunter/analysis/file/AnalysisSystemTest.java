@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -31,7 +30,7 @@ public class AnalysisSystemTest {
         TextReader textReader = new TikaTool();
         FileStreamer target = new FileStreamer(textReader, analyser);
         URL resource = FileStreamerTest.class.getResource("/" + INPUT_DOCUMENT);
-        Path file = Paths.get(resource.toURI());
+        Path file = Path.of(resource.toURI());
         EnrichedSessionState enrichedSession = target.createNewSession(file);
         SessionState sessionState = enrichedSession.getState();
 
@@ -56,7 +55,7 @@ public class AnalysisSystemTest {
         assertAll(
             () -> assertEquals(1, found.size(), "List size"),
             () -> {
-                SessionWord word = found.get(0);
+                SessionWord word = found.getFirst();
 
                 assertAll(
                     () -> assertEquals(identifier, word.wordIdentifier(), "Word"),

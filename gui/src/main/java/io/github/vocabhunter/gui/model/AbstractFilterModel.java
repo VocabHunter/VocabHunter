@@ -4,14 +4,12 @@
 
 package io.github.vocabhunter.gui.model;
 
+import io.github.vocabhunter.analysis.session.FileNameTool;
 import javafx.beans.binding.Bindings;
-import javafx.beans.binding.StringBinding;
 import javafx.beans.property.*;
 import javafx.beans.value.ObservableNumberValue;
 
 import java.nio.file.Path;
-
-import static io.github.vocabhunter.analysis.session.FileNameTool.filename;
 
 public abstract class AbstractFilterModel {
     private final SimpleObjectProperty<Path> file = new SimpleObjectProperty<>();
@@ -29,11 +27,8 @@ public abstract class AbstractFilterModel {
     }
 
     protected void bindValues() {
-        ObservableNumberValue count = wordCountProperty();
-        StringBinding filenameText = Bindings.createStringBinding(() -> filename(file.get()), file);
-
-        error.bind(Bindings.equal(count, 0));
-        filename.bind(filenameText);
+        error.bind(Bindings.equal(wordCountProperty(), 0));
+        filename.bind(file.map(FileNameTool::filename));
     }
 
     public abstract ObservableNumberValue wordCountProperty();

@@ -171,7 +171,7 @@ public class FilterGridController extends AbstractFilterController<FilterGridMod
 
         box.selectedProperty().bindBidirectional(property);
         box.setId("checkBoxColumn" + columnNo);
-        box.selectedProperty().addListener((a, b, c) -> tableWords.refresh());
+        box.selectedProperty().addListener((_, _, _) -> tableWords.refresh());
 
         return box;
     }
@@ -187,7 +187,7 @@ public class FilterGridController extends AbstractFilterController<FilterGridMod
 
         column.setSortable(false);
         column.setCellValueFactory(features -> extractValue(features, index));
-        column.setCellFactory(c -> new FilterGridWordTableCell(filterModel.getColumnSelections().get(index)));
+        column.setCellFactory(_ -> new FilterGridWordTableCell(filterModel.getColumnSelections().get(index)));
         if (isScrollableColumnList(filterModel)) {
             column.setPrefWidth(PREFERRED_COLUMN_WIDTH);
         }

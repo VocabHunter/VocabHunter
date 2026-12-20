@@ -60,12 +60,12 @@ public class FilterFileCell extends ListCell<FilterFileModel> {
         iconBox.setAlignment(Pos.CENTER_LEFT);
         iconBox.getStyleClass().add("iconBox");
 
-        buttonEdit.setOnAction(e -> editHandler.accept(lastItem));
+        buttonEdit.setOnAction(_ -> editHandler.accept(lastItem));
         buttonEdit.setId("buttonEdit");
         buttonEdit.setTooltip(new Tooltip(i18nManager.text(FILTER_MAIN_LISTS_BUTTON_EDIT)));
         editIcon.getStyleClass().add("buttonEditIcon");
 
-        buttonRemoveList.setOnAction(e -> removalHandler.accept(lastItem));
+        buttonRemoveList.setOnAction(_ -> removalHandler.accept(lastItem));
         buttonRemoveList.setTooltip(new Tooltip(i18nManager.text(FILTER_MAIN_LISTS_BUTTON_DELETE)));
         removeListIcon.getStyleClass().add("buttonDeleteIcon");
     }

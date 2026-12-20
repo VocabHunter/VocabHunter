@@ -16,12 +16,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
+import java.time.Duration;
 
 @Singleton
 public class VocabHunterGui {
     private static final Logger LOG = LoggerFactory.getLogger(VocabHunterGui.class);
-
-    private static final int NANOS_PER_MILLI = 1_000_000;
 
     private final LanguageHandler languageHandler;
 
@@ -82,8 +81,7 @@ public class VocabHunterGui {
     }
 
     private void logStartup(final long startupTimestampNanos) {
-        long currentTimestampNanos = System.nanoTime();
-        long startupMillis = (currentTimestampNanos - startupTimestampNanos) / NANOS_PER_MILLI;
+        long startupMillis = Duration.ofNanos(System.nanoTime() - startupTimestampNanos).toMillis();
         String startupTimeText = String.format("%,d", startupMillis);
 
         LOG.info("User interface started ({} ms)", startupTimeText);

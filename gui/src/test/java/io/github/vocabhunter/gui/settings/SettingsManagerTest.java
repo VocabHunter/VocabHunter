@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -24,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SettingsManagerTest {
     private static final int UPDATE_INT_VALUE = 12_345;
 
-    private final Path home = Paths.get(System.getProperty("user.home"));
+    private final Path home = Path.of(System.getProperty("user.home"));
 
     private final WindowSettings windowSettings = buildWindowSettings();
 

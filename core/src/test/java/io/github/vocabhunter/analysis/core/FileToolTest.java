@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -60,7 +59,7 @@ public class FileToolTest {
 
     @Test
     public void testEnsureDirectoryExistsWithoutBase() {
-        Path file = Paths.get("file");
+        Path file = Path.of("file");
         FileTool.ensureDirectoryExists(file, ERROR_TEMPLATE);
     }
 

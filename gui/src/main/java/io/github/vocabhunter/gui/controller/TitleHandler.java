@@ -26,7 +26,7 @@ public class TitleHandler {
     }
 
     public void initialise() {
-        ChangeListener<Object> listener = (o, old, v) -> updateTitle();
+        ChangeListener<Object> listener = (_, _, _) -> updateTitle();
 
         model.sessionFileProperty().addListener(listener);
         model.documentNameProperty().addListener(listener);

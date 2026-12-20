@@ -55,7 +55,7 @@ public class Searcher<T extends SequencedWord> {
     private SearchResult<T> updateForMatchWithoutSelection(final List<T> matches, final T currentWord) {
         int matchCount = matches.size();
         int previousIndex = SearchTool.getPreviousMatchIndex(matches, currentWord);
-        T first = matches.get(0);
+        T first = matches.getFirst();
 
         if (previousIndex == -1) {
             return searchResult(false, null, first, first, SEARCH_MATCH_SELECTION_OFF, matchCount);
@@ -84,7 +84,7 @@ public class Searcher<T extends SequencedWord> {
         }
         if (matchIndex == matchCount - 1) {
             next = null;
-            wrap = matches.get(0);
+            wrap = matches.getFirst();
         } else {
             next = matches.get(matchIndex + 1);
             wrap = next;

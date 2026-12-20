@@ -11,7 +11,6 @@ import io.github.vocabhunter.analysis.grid.TextGrid;
 
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -84,6 +83,6 @@ public final class GridTestTool {
     public static Path getFile(final String fileName) throws Exception {
         URL resource = GridTestTool.class.getResource("/" + fileName);
 
-        return Paths.get(resource.toURI());
+        return Path.of(resource.toURI());
     }
 }

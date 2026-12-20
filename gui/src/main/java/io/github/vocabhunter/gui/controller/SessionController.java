@@ -19,7 +19,7 @@ import io.github.vocabhunter.gui.view.UseListCell;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
-import javafx.beans.binding.ObjectBinding;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
@@ -103,7 +103,7 @@ public class SessionController {
 
     private SessionModel sessionModel;
 
-    private ObjectBinding<WordState> wordStateProperty;
+    private ObservableValue<WordState> wordStateProperty;
 
     private WordListHandler wordListHandler;
 
@@ -116,11 +116,11 @@ public class SessionController {
     public void initialise(final GuiTaskHandler guiTaskHandler, final SessionModel sessionModel) {
         this.sessionModel = sessionModel;
 
-        wordStateProperty = Bindings.select(sessionModel.currentWordProperty(), "state");
+        wordStateProperty = sessionModel.currentWordProperty().flatMap(WordModel::stateProperty);
 
         useListView.setItems(sessionModel.getUseList());
-        useListView.setCellFactory(s -> new UseListCell(sessionModel.currentWordProperty()));
-        wordListView.getSelectionModel().selectedItemProperty().addListener((o, old, word) -> updateCurrentWordProperty(word));
+        useListView.setCellFactory(_ -> new UseListCell(sessionModel.currentWordProperty()));
+        wordListView.getSelectionModel().selectedItemProperty().addListener((_, _, word) -> updateCurrentWordProperty(word));
 
         prepareWordListHandler();
         wordStateHandler.initialise(buttonUnseen, buttonKnown, buttonUnknown, sessionModel, wordStateProperty, wordListHandler::selectNextWord);
@@ -133,9 +133,9 @@ public class SessionController {
 
         mainWordHandler.processWordUpdate(sessionModel.getCurrentWord());
 
-        sessionModel.editableProperty().addListener((p, o, v) -> updateWordList());
-        sessionModel.filterSettingsProperty().addListener((p, o, v) -> updateWordListIfFilterEnabled());
-        sessionModel.enableFiltersProperty().addListener((p, o, v) -> updateWordList());
+        sessionModel.editableProperty().addListener((_, _, _) -> updateWordList());
+        sessionModel.filterSettingsProperty().addListener((_, _, _) -> updateWordListIfFilterEnabled());
+        sessionModel.enableFiltersProperty().addListener((_, _, _) -> updateWordList());
 
         sessionActions = new SessionActions(
             combine(searchHandler::processKeyPress, wordStateHandler::processKeyPress, wordNoteHandler::processKeyPress),
@@ -169,8 +169,8 @@ public class SessionController {
     }
 
     private void prepareWindowBindings() {
-        splitUseList.getDividers().get(0).positionProperty().bindBidirectional(sessionModel.splitUsePositionProperty());
-        splitWordList.getDividers().get(0).positionProperty().bindBidirectional(sessionModel.splitWordPositionProperty());
+        splitUseList.getDividers().getFirst().positionProperty().bindBidirectional(sessionModel.splitUsePositionProperty());
+        splitWordList.getDividers().getFirst().positionProperty().bindBidirectional(sessionModel.splitWordPositionProperty());
     }
 
     private void updateWordListIfFilterEnabled() {

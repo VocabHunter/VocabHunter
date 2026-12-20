@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -67,7 +66,9 @@ public class SessionSerialiserTest {
 
     @Test
     public void testNonexistentFile() {
-        assertThrows(VocabHunterException.class, () -> SessionSerialiser.read(Paths.get("does-not-exist.json")));
+        Path missingFile = Path.of("does-not-exist.json");
+
+        assertThrows(VocabHunterException.class, () -> SessionSerialiser.read(missingFile));
     }
 
     @Test

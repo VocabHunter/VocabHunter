@@ -50,8 +50,8 @@ public class WordNoteController {
         labelTitle.setText(titleText());
         textAreaNoteText.setText(sessionModel.getCurrentWord().getNote());
 
-        buttonOk.setOnAction(e -> exit(true));
-        buttonCancel.setOnAction(e -> exit(false));
+        buttonOk.setOnAction(_ -> exit(true));
+        buttonCancel.setOnAction(_ -> exit(false));
     }
 
     private String titleText() {

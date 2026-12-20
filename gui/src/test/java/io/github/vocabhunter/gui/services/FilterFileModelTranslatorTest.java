@@ -13,13 +13,12 @@ import io.github.vocabhunter.gui.model.FilterFileModel;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class FilterFileModelTranslatorTest {
-    private static final Path FILE = Paths.get("test");
+    private static final Path FILE = Path.of("test");
 
     private static final Set<Integer> COLUMNS_EMPTY = Set.of();
 

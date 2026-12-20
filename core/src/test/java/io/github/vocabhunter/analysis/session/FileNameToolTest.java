@@ -10,7 +10,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -42,8 +41,8 @@ public class FileNameToolTest {
     }
 
     private void validate(final String original, final String expected) {
-        Path originalPath = Paths.get(original);
-        Path expectedPath = Paths.get(expected);
+        Path originalPath = Path.of(original);
+        Path expectedPath = Path.of(expected);
 
         Path actual = FileNameTool.ensureSessionFileHasSuffix(originalPath);
         assertEquals(expectedPath, actual, "Path match");
@@ -57,7 +56,7 @@ public class FileNameToolTest {
         "'/home/test.txt',   false"
     })
     public void testIsSessionFile(final String name, final boolean expected) {
-        Path file = Paths.get(name);
+        Path file = Path.of(name);
 
         assertEquals(expected, FileNameTool.isSessionFile(file));
     }

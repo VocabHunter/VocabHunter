@@ -217,7 +217,7 @@ public class GuiFileHandler {
             guiTaskHandler,
             statusManager,
             () -> saveFile(file, sessionState),
-            b -> model.setChangesSaved(true),
+            _ -> model.setChangesSaved(true),
             e -> dialogueTool.errorOnSave(file, e)
         );
 

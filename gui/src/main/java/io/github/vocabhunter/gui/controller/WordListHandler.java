@@ -34,7 +34,7 @@ public class WordListHandler {
 
     public void prepare() {
         wordListView.setItems(sessionModel.getWordList());
-        wordListView.setCellFactory(p -> new WordListCell());
+        wordListView.setCellFactory(_ -> new WordListCell());
         selectWord(sessionModel.getCurrentWord());
     }
 

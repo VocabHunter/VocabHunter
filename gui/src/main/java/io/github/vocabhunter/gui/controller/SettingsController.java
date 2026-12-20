@@ -83,8 +83,8 @@ public class SettingsController {
     public void initialise(final Stage stage) {
         this.stage = stage;
 
-        buttonOk.setOnAction(e -> exit(true));
-        buttonCancel.setOnAction(e -> exit(false));
+        buttonOk.setOnAction(_ -> exit(true));
+        buttonCancel.setOnAction(_ -> exit(false));
 
         FilterSettings settings = model.getFilterSettings();
         initialiseField(fieldMinimumLetters, settings::minimumLetters);
@@ -97,9 +97,9 @@ public class SettingsController {
 
         filterFilesModel = new FilterFileListModel(filterFiles);
         listExcludedFiles.setItems(filterFilesModel.getFiles());
-        buttonAddGridFile.setOnAction(e -> processAddGridFile());
-        buttonAddSessionFile.setOnAction(e -> processAddSessionFile());
-        listExcludedFiles.setCellFactory(p -> new FilterFileCell(i18nManager, filterFilesModel::remove, this::editHandler));
+        buttonAddGridFile.setOnAction(_ -> processAddGridFile());
+        buttonAddSessionFile.setOnAction(_ -> processAddSessionFile());
+        listExcludedFiles.setCellFactory(_ -> new FilterFileCell(i18nManager, filterFilesModel::remove, this::editHandler));
     }
 
     private void editHandler(final FilterFileModel model) {
@@ -174,8 +174,8 @@ public class SettingsController {
         ReadOnlyBooleanProperty focusedProperty = field.focusedProperty();
 
         field.setText(settingGetter.get().toString());
-        textProperty.addListener((o, oldValue, newValue) -> cleanNonNegativeInteger(field::setText, newValue, oldValue));
-        focusedProperty.addListener((o, old, isFocused) -> applyDefaultIfEmpty(field::setText, field::getText, settingGetter));
+        textProperty.addListener((_, oldValue, newValue) -> cleanNonNegativeInteger(field::setText, newValue, oldValue));
+        focusedProperty.addListener((_, _, _) -> applyDefaultIfEmpty(field::setText, field::getText, settingGetter));
     }
 
     private void initialiseField(final CheckBox field, final BooleanSupplier settingGetter) {

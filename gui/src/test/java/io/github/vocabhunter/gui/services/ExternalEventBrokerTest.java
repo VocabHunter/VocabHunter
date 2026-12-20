@@ -7,7 +7,6 @@ package io.github.vocabhunter.gui.services;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -15,9 +14,9 @@ import java.util.function.Consumer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ExternalEventBrokerTest {
-    private static final Path FILE_1 = Paths.get("FILE_1");
+    private static final Path FILE_1 = Path.of("FILE_1");
 
-    private static final Path FILE_2 = Paths.get("FILE_2");
+    private static final Path FILE_2 = Path.of("FILE_2");
 
     private final List<Path> files = new ArrayList<>();
 

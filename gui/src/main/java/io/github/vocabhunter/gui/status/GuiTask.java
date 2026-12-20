@@ -22,7 +22,7 @@ public class GuiTask<T> extends Task<Void> {
     private final Consumer<RuntimeException> errorHandler;
 
     public GuiTask(final GuiTaskHandler guiTaskHandler, final StatusManager statusManager, final Supplier<T> body, final Consumer<RuntimeException> errorHandler) {
-        this(guiTaskHandler, statusManager, body, t -> doNothingFinisher(), errorHandler);
+        this(guiTaskHandler, statusManager, body, _ -> doNothingFinisher(), errorHandler);
     }
 
     public GuiTask(final GuiTaskHandler guiTaskHandler, final StatusManager statusManager, final Supplier<T> body, final Consumer<T> finisher, final Consumer<RuntimeException> errorHandler) {

@@ -16,7 +16,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Set;
 
@@ -26,7 +25,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class FilterFileWordsExtractorTest {
-    private static final Path FILE = Paths.get("test");
+    private static final Path FILE = Path.of("test");
 
     private static final Set<Integer> SPREADSHEET_COLUMNS = Set.of(2, 3);
 

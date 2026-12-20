@@ -10,7 +10,6 @@ import jakarta.inject.Singleton;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -142,7 +141,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<VocabHunterSettings
             return path;
         }
 
-        return Paths.get(System.getProperty("user.home"));
+        return Path.of(System.getProperty("user.home"));
     }
 
     private void setPath(final BiConsumer<VocabHunterSettings, Path> setter, final Path path) {

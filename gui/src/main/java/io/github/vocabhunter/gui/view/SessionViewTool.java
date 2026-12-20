@@ -5,7 +5,6 @@
 package io.github.vocabhunter.gui.view;
 
 import io.github.vocabhunter.gui.i18n.I18nManager;
-import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
@@ -37,11 +36,7 @@ public class SessionViewTool {
             tabMap.put(tabDescription, tab);
             reverseMap.put(tab, tabDescription);
         }
-        selected.bind(Bindings.createObjectBinding(this::getSelectedTab, tabPane.getSelectionModel().selectedItemProperty()));
-    }
-
-    private SessionTab getSelectedTab() {
-        return reverseMap.get(tabPane.getSelectionModel().getSelectedItem());
+        selected.bind(tabPane.getSelectionModel().selectedItemProperty().map(reverseMap::get));
     }
 
     public Node getView() {

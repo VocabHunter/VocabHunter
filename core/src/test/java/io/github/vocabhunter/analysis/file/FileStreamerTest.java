@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -105,7 +104,7 @@ public class FileStreamerTest {
         try {
             URL resource = FileStreamerTest.class.getResource("/" + fileName);
 
-            return Paths.get(resource.toURI());
+            return Path.of(resource.toURI());
         } catch (final URISyntaxException e) {
             throw new VocabHunterException("Filename error", e);
         }

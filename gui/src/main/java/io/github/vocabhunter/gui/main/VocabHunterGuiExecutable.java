@@ -34,7 +34,7 @@ public class VocabHunterGuiExecutable extends Application {
 
     @Override
     public void start(final Stage stage) {
-        Thread.currentThread().setUncaughtExceptionHandler((t, e) -> logError(e));
+        Thread.currentThread().setUncaughtExceptionHandler((_, e) -> logError(e));
         try {
             context.init();
             vocabHunterGui.start(stage, STARTUP_NANOS);

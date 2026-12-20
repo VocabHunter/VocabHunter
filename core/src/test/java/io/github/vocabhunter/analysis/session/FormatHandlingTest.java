@@ -11,7 +11,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -116,6 +115,6 @@ public class FormatHandlingTest {
     }
 
     private Path getResourceFile(final String file) throws Exception {
-        return Paths.get(FormatHandlingTest.class.getResource("/" + file).toURI());
+        return Path.of(FormatHandlingTest.class.getResource("/" + file).toURI());
     }
 }
