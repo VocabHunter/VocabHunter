@@ -9,7 +9,7 @@ import jakarta.inject.Singleton;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ThreadFactory;
 
 @Singleton
 public class ThreadPoolToolImpl implements ThreadPoolTool {
@@ -17,13 +17,9 @@ public class ThreadPoolToolImpl implements ThreadPoolTool {
 
     private static final int FILTER_POOL_SIZE = 4;
 
-    private final AtomicInteger nextGuiThreadId = new AtomicInteger(1);
+    private final ScheduledExecutorService guiThreadPool = Executors.newScheduledThreadPool(GUI_POOL_SIZE, daemonThreadFactory("gui-background-worker-"));
 
-    private final AtomicInteger nextFilterThreadId = new AtomicInteger(1);
-
-    private final ScheduledExecutorService guiThreadPool = Executors.newScheduledThreadPool(GUI_POOL_SIZE, r -> newDaemonThread(r, "gui-background-worker-", nextGuiThreadId));
-
-    private final ExecutorService filterThreadPool = Executors.newFixedThreadPool(FILTER_POOL_SIZE, r -> newDaemonThread(r, "filter-file-reader-", nextFilterThreadId));
+    private final ExecutorService filterThreadPool = Executors.newFixedThreadPool(FILTER_POOL_SIZE, daemonThreadFactory("filter-file-reader-"));
 
     private final DelayedExecutor wrappedFilterThreadPool = new DelayedExecutorImpl(filterThreadPool);
 
@@ -37,13 +33,11 @@ public class ThreadPoolToolImpl implements ThreadPoolTool {
         return wrappedFilterThreadPool;
     }
 
-    private Thread newDaemonThread(final Runnable r, final String prefix, final AtomicInteger nextId) {
-        int threadNumber = nextId.getAndIncrement();
-        Thread thread = new Thread(r, prefix + threadNumber);
-
-        thread.setDaemon(true);
-
-        return thread;
+    private static ThreadFactory daemonThreadFactory(final String prefix) {
+        return Thread.ofPlatform()
+            .daemon()
+            .name(prefix, 1)
+            .factory();
     }
 
     @Override
