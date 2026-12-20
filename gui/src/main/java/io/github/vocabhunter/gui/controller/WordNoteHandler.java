@@ -12,8 +12,7 @@ import io.github.vocabhunter.gui.model.WordModel;
 import io.github.vocabhunter.gui.view.FxmlHandler;
 import io.github.vocabhunter.gui.view.ViewFxml;
 import jakarta.inject.Inject;
-import javafx.beans.binding.StringBinding;
-import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -22,7 +21,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 import static io.github.vocabhunter.gui.i18n.I18nKey.NOTE_WINDOW_TITLE;
-import static javafx.beans.binding.Bindings.selectString;
 
 public class WordNoteHandler {
     private final FxmlHandler fxmlHandler;
@@ -48,11 +46,10 @@ public class WordNoteHandler {
     }
 
     private void bindProperties(final TextArea textAreaNotePreview, final SessionModel sessionModel) {
-        SimpleObjectProperty<WordModel> currentWordProperty = sessionModel.currentWordProperty();
-        StringBinding noteBinding = selectString(currentWordProperty, "note");
+        ObservableValue<String> note = sessionModel.currentWordProperty().flatMap(WordModel::noteProperty).orElse("");
 
-        textAreaNotePreview.textProperty().bind(noteBinding);
-        textAreaNotePreview.visibleProperty().bind(noteBinding.isNotEmpty());
+        textAreaNotePreview.textProperty().bind(note);
+        textAreaNotePreview.visibleProperty().bind(note.map(text -> !text.isEmpty()));
     }
 
     private void show() {

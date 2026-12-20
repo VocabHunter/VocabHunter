@@ -10,8 +10,8 @@ import io.github.vocabhunter.gui.i18n.I18nManager;
 import io.github.vocabhunter.gui.model.SessionModel;
 import io.github.vocabhunter.gui.model.WordModel;
 import io.github.vocabhunter.gui.view.StateClassTool;
-import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 
@@ -26,11 +26,11 @@ public class MainWordHandler {
 
     private final SessionModel sessionModel;
 
-    private final ObjectBinding<WordState> wordStateProperty;
+    private final ObservableValue<WordState> wordStateProperty;
 
     public MainWordHandler(
         final I18nManager i18nManager, final Label mainWord, final Label useCountLabel, final Pane mainWordPane, final SessionModel sessionModel,
-        final ObjectBinding<WordState> wordStateProperty) {
+        final ObservableValue<WordState> wordStateProperty) {
         this.i18nManager = i18nManager;
         this.mainWord = mainWord;
         this.useCountLabel = useCountLabel;

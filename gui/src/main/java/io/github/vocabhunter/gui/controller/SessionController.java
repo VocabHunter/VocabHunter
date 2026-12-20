@@ -19,7 +19,7 @@ import io.github.vocabhunter.gui.view.UseListCell;
 import jakarta.inject.Inject;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
-import javafx.beans.binding.ObjectBinding;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
@@ -103,7 +103,7 @@ public class SessionController {
 
     private SessionModel sessionModel;
 
-    private ObjectBinding<WordState> wordStateProperty;
+    private ObservableValue<WordState> wordStateProperty;
 
     private WordListHandler wordListHandler;
 
@@ -116,7 +116,7 @@ public class SessionController {
     public void initialise(final GuiTaskHandler guiTaskHandler, final SessionModel sessionModel) {
         this.sessionModel = sessionModel;
 
-        wordStateProperty = Bindings.select(sessionModel.currentWordProperty(), "state");
+        wordStateProperty = sessionModel.currentWordProperty().flatMap(WordModel::stateProperty);
 
         useListView.setItems(sessionModel.getUseList());
         useListView.setCellFactory(s -> new UseListCell(sessionModel.currentWordProperty()));
