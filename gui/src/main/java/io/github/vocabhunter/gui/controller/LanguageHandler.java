@@ -16,6 +16,8 @@ import javafx.scene.control.MenuItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Optional;
+
 @Singleton
 public class LanguageHandler {
     private static final Logger LOG = LoggerFactory.getLogger(LanguageHandler.class);
@@ -42,15 +44,10 @@ public class LanguageHandler {
     }
 
     public void initialise() {
-        SupportedLocale locale = settingsManager.getLocale()
-            .orElse(null);
+        Optional<SupportedLocale> savedLocale = settingsManager.getLocale();
 
-        mainModel.setLocale(locale);
-        if (locale == null) {
-            locale = SupportedLocale.DEFAULT_LOCALE;
-        }
-
-        i18nManager.setupLocale(locale);
+        mainModel.setLocale(savedLocale.orElse(null));
+        i18nManager.setupLocale(savedLocale.orElse(SupportedLocale.DEFAULT_LOCALE));
     }
 
     public void initialiseSceneSwitcher(final Runnable sceneSwitcher) {
