@@ -169,8 +169,8 @@ public class SessionController {
     }
 
     private void prepareWindowBindings() {
-        splitUseList.getDividers().get(0).positionProperty().bindBidirectional(sessionModel.splitUsePositionProperty());
-        splitWordList.getDividers().get(0).positionProperty().bindBidirectional(sessionModel.splitWordPositionProperty());
+        splitUseList.getDividers().getFirst().positionProperty().bindBidirectional(sessionModel.splitUsePositionProperty());
+        splitWordList.getDividers().getFirst().positionProperty().bindBidirectional(sessionModel.splitWordPositionProperty());
     }
 
     private void updateWordListIfFilterEnabled() {

@@ -60,7 +60,7 @@ public class CoreGuiModule extends AbstractModule {
         ExternalEventBroker broker = new ExternalEventBrokerImpl();
 
         if (!args.isEmpty()) {
-            broker.openFile(Paths.get(args.get(0)));
+            broker.openFile(Paths.get(args.getFirst()));
         }
 
         return broker;

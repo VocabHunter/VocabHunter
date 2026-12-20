@@ -56,7 +56,7 @@ public class AnalysisSystemTest {
         assertAll(
             () -> assertEquals(1, found.size(), "List size"),
             () -> {
-                SessionWord word = found.get(0);
+                SessionWord word = found.getFirst();
 
                 assertAll(
                     () -> assertEquals(identifier, word.wordIdentifier(), "Word"),

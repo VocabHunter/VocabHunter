@@ -25,7 +25,7 @@ public class EnvironmentManagerImpl implements EnvironmentManager {
         ObservableList<Screen> screens = Screen.getScreensForRectangle(rectangle(placement));
 
         if (screens.size() == 1) {
-            Screen screen = screens.get(0);
+            Screen screen = screens.getFirst();
             Rectangle2D bounds = screen.getVisualBounds();
 
             if (placement.positioned()) {
