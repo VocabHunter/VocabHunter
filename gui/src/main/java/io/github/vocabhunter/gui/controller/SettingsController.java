@@ -109,13 +109,10 @@ public class SettingsController {
     }
 
     private BaseFilterHandler<?> getHandler(final FilterFileModel model) {
-        FilterFileMode mode = model.getMode();
-
-        if (mode == FilterFileMode.SESSION_KNOWN || mode == FilterFileMode.SESSION_SEEN) {
-            return filterSessionHandler;
-        } else {
-            return filterGridHandler;
-        }
+        return switch (model.getMode()) {
+            case SESSION_KNOWN, SESSION_SEEN -> filterSessionHandler;
+            case DOCUMENT, EXCEL -> filterGridHandler;
+        };
     }
 
     private void processAddGridFile() {
