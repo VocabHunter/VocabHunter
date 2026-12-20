@@ -23,7 +23,7 @@ public final class MarkTool<T extends MarkedWord> {
     private final int unseenFiltered;
 
     public MarkTool(final List<T> words) {
-        this(w -> true, words);
+        this(_ -> true, words);
     }
 
     public MarkTool(final WordFilter filter, final List<T> words) {

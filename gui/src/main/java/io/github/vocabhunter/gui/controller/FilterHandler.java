@@ -41,7 +41,7 @@ public class FilterHandler {
         FilterSettings settings = new FilterSettings(minimumLetters, minimumOccurrences, allowInitialCapitals, filterFiles);
 
         filterService.setFilterSettings(settings);
-        model.filterSettingsProperty().addListener((o, old, v) -> updateFilterSettings(v));
+        model.filterSettingsProperty().addListener((_, _, v) -> updateFilterSettings(v));
     }
 
     private void updateFilterSettings(final FilterSettings settings) {

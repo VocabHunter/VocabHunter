@@ -42,10 +42,10 @@ public class MainWordHandler {
     public void prepare() {
         SimpleObjectProperty<WordModel> currentWordProperty = sessionModel.currentWordProperty();
 
-        currentWordProperty.addListener((o, old, word) -> processWordUpdate(word));
+        currentWordProperty.addListener((_, _, word) -> processWordUpdate(word));
         mainWord.textProperty().bind(currentWordProperty.map(WordModel::wordIdentifier));
-        currentWordProperty.addListener(o -> updateMainWordStateClasses());
-        wordStateProperty.addListener((o, old, state) -> updateMainWordStateClasses());
+        currentWordProperty.addListener(_ -> updateMainWordStateClasses());
+        wordStateProperty.addListener((_, _, _) -> updateMainWordStateClasses());
         useCountLabel.textProperty().bind(i18nManager.textBinding(I18nKey.SESSION_WORD_USES, sessionModel.useCountProperty()));
         updateMainWordStateClasses();
     }

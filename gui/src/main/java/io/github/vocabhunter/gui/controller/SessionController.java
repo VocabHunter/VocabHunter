@@ -119,8 +119,8 @@ public class SessionController {
         wordStateProperty = sessionModel.currentWordProperty().flatMap(WordModel::stateProperty);
 
         useListView.setItems(sessionModel.getUseList());
-        useListView.setCellFactory(s -> new UseListCell(sessionModel.currentWordProperty()));
-        wordListView.getSelectionModel().selectedItemProperty().addListener((o, old, word) -> updateCurrentWordProperty(word));
+        useListView.setCellFactory(_ -> new UseListCell(sessionModel.currentWordProperty()));
+        wordListView.getSelectionModel().selectedItemProperty().addListener((_, _, word) -> updateCurrentWordProperty(word));
 
         prepareWordListHandler();
         wordStateHandler.initialise(buttonUnseen, buttonKnown, buttonUnknown, sessionModel, wordStateProperty, wordListHandler::selectNextWord);
@@ -133,9 +133,9 @@ public class SessionController {
 
         mainWordHandler.processWordUpdate(sessionModel.getCurrentWord());
 
-        sessionModel.editableProperty().addListener((p, o, v) -> updateWordList());
-        sessionModel.filterSettingsProperty().addListener((p, o, v) -> updateWordListIfFilterEnabled());
-        sessionModel.enableFiltersProperty().addListener((p, o, v) -> updateWordList());
+        sessionModel.editableProperty().addListener((_, _, _) -> updateWordList());
+        sessionModel.filterSettingsProperty().addListener((_, _, _) -> updateWordListIfFilterEnabled());
+        sessionModel.enableFiltersProperty().addListener((_, _, _) -> updateWordList());
 
         sessionActions = new SessionActions(
             combine(searchHandler::processKeyPress, wordStateHandler::processKeyPress, wordNoteHandler::processKeyPress),

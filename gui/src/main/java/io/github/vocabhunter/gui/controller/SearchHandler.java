@@ -47,22 +47,22 @@ public class SearchHandler {
     public void prepare() {
         searchModel = new SearchModel<>(controls.searchFieldTextProperty(), model.currentWordProperty(), model.getWordList());
         controls.bindMatchText(searchModel.matchDescriptionProperty());
-        controls.searchFieldTextProperty().addListener((o, old, v) -> processTextUpdate(v));
+        controls.searchFieldTextProperty().addListener((_, _, v) -> processTextUpdate(v));
         controls.setupButtons(
-            e -> closeSearch(),
-            e -> selectWord(searchModel.previousMatchProperty()),
-            e -> selectWord(searchModel.nextMatchProperty()));
+            _ -> closeSearch(),
+            _ -> selectWord(searchModel.previousMatchProperty()),
+            _ -> selectWord(searchModel.nextMatchProperty()));
         controls.bindSearchOpenProperty(model.searchOpenProperty());
 
-        searchModel.previousButtonDisabledProperty().addListener((o, n, v) -> controls.setButtonUpDisabled(v));
-        searchModel.nextButtonDisabledProperty().addListener((o, n, v) -> controls.setButtonDownDisabled(v));
+        searchModel.previousButtonDisabledProperty().addListener((_, _, v) -> controls.setButtonUpDisabled(v));
+        searchModel.nextButtonDisabledProperty().addListener((_, _, v) -> controls.setButtonDownDisabled(v));
 
-        searchModel.searchFailProperty().addListener((o, n, v) -> controls.setSearchFailStatus(v));
+        searchModel.searchFailProperty().addListener((_, _, v) -> controls.setSearchFailStatus(v));
 
-        controls.searchFieldTextProperty().addListener((o, n, v) -> updateIfRequired());
+        controls.searchFieldTextProperty().addListener((_, _, _) -> updateIfRequired());
         controls.setKeyPressHandler(this::processSearchKeyPress);
-        model.currentWordProperty().addListener((o, n, v) -> updateIfRequired());
-        model.getWordList().addListener((ListChangeListener<WordModel>) c -> updateIfRequired());
+        model.currentWordProperty().addListener((_, _, _) -> updateIfRequired());
+        model.getWordList().addListener((ListChangeListener<WordModel>) _ -> updateIfRequired());
 
         searchModel.resetValues();
     }

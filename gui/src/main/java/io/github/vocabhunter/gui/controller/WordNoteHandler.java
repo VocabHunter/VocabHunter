@@ -41,7 +41,7 @@ public class WordNoteHandler {
         this.sessionModel = sessionModel;
         this.buttonNote = buttonNote;
 
-        buttonNote.setOnAction(e -> show());
+        buttonNote.setOnAction(_ -> show());
         bindProperties(textAreaNotePreview, sessionModel);
     }
 

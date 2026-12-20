@@ -13,7 +13,7 @@ import jakarta.inject.Singleton;
 
 @Singleton
 public class FilterService {
-    private static final WordFilter NOP_FILTER = w -> true;
+    private static final WordFilter NOP_FILTER = _ -> true;
 
     private final MainModel model;
 

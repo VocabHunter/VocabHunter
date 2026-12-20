@@ -34,7 +34,7 @@ public class ErrorDialogue {
 
         expContent.getChildren().setAll(new Label(i18nManager.text(ERROR_DETAILS)), textArea);
         dialoguePane.setExpandableContent(expContent);
-        dialoguePane.expandedProperty().addListener(p -> Platform.runLater(this::resizeAlert));
+        dialoguePane.expandedProperty().addListener(_ -> Platform.runLater(this::resizeAlert));
         dialoguePane.setId("errorDialogue");
     }
 

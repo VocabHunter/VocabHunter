@@ -106,14 +106,14 @@ public class FilterSessionController extends AbstractFilterController<FilterSess
         tableWords.setSelectionModel(null);
 
         columnType.setCellValueFactory(WORD_SELF_FACTORY);
-        columnType.setCellFactory(c -> new FilterSessionStateTableCell(i18nManager));
+        columnType.setCellFactory(_ -> new FilterSessionStateTableCell(i18nManager));
         columnType.setSortable(false);
 
         columnWord.setCellValueFactory(WORD_SELF_FACTORY);
-        columnWord.setCellFactory(c -> new FilterSessionWordTableCell(filterModel.includeUnknownProperty()));
+        columnWord.setCellFactory(_ -> new FilterSessionWordTableCell(filterModel.includeUnknownProperty()));
         columnWord.setSortable(false);
 
-        filterModel.includeUnknownProperty().addListener((t, o, v) -> tableWords.refresh());
+        filterModel.includeUnknownProperty().addListener((_, _, _) -> tableWords.refresh());
     }
 
     @Override

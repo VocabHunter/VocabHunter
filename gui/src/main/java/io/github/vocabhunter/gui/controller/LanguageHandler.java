@@ -55,7 +55,7 @@ public class LanguageHandler {
     }
 
     public void setupControl(final MenuItem menuLanguage) {
-        menuLanguage.setOnAction(e -> openChangeLanguageDialogueAction());
+        menuLanguage.setOnAction(_ -> openChangeLanguageDialogueAction());
     }
 
     private void openChangeLanguageDialogueAction() {
@@ -68,7 +68,7 @@ public class LanguageHandler {
     }
 
     public void setupLanguageSelectionControl(final SupportedLocale locale, final Button button) {
-        button.setOnAction(e -> localeSelectionAction(locale));
+        button.setOnAction(_ -> localeSelectionAction(locale));
     }
 
     private void localeSelectionAction(final SupportedLocale locale) {

@@ -42,9 +42,9 @@ public class WordStateHandler {
         buttonKnown.visibleProperty().bind(editableProperty);
         buttonUnknown.visibleProperty().bind(editableProperty);
 
-        buttonUnseen.setOnAction(e -> processResponse(WordState.UNSEEN, false));
-        buttonKnown.setOnAction(e -> processResponse(WordState.KNOWN, true));
-        buttonUnknown.setOnAction(e -> processResponse(WordState.UNKNOWN, true));
+        buttonUnseen.setOnAction(_ -> processResponse(WordState.UNSEEN, false));
+        buttonKnown.setOnAction(_ -> processResponse(WordState.KNOWN, true));
+        buttonUnknown.setOnAction(_ -> processResponse(WordState.UNKNOWN, true));
     }
 
     public void processKeyPress(final KeyEvent event) {

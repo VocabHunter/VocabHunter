@@ -56,8 +56,8 @@ public class SessionModelTool {
         SessionWord sessionWord = orderedUses.get(index);
         WordModel wordModel = wordModels.get(index);
 
-        wordModel.stateProperty().addListener((o, old, s) -> sessionWord.setState(s));
-        wordModel.noteProperty().addListener((o, old, s) -> sessionWord.setNote(fromGuiNote(s)));
-        wordModel.stateProperty().addListener((o, old, s) -> progressModel.updateWord(old, s));
+        wordModel.stateProperty().addListener((_, _, s) -> sessionWord.setState(s));
+        wordModel.noteProperty().addListener((_, _, s) -> sessionWord.setNote(fromGuiNote(s)));
+        wordModel.stateProperty().addListener((_, old, s) -> progressModel.updateWord(old, s));
     }
 }
