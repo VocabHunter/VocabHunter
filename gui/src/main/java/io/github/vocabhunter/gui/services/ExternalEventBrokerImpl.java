@@ -40,14 +40,7 @@ public class ExternalEventBrokerImpl implements ExternalEventBroker {
     }
 
     private void transitionState(final BrokerStateComponent component) {
-        Set<BrokerStateComponent> oldState;
-        Set<BrokerStateComponent> newState;
-
-        do {
-            oldState = state.get();
-            newState = addStateComponent(oldState, component);
-        }
-        while (!state.compareAndSet(oldState, newState));
+        Set<BrokerStateComponent> newState = state.updateAndGet(oldState -> addStateComponent(oldState, component));
 
         if (newState.equals(EnumSet.allOf(BrokerStateComponent.class))) {
             Path file = fileReference.getAndSet(null);
