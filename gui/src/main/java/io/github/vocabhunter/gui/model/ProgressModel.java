@@ -10,10 +10,6 @@ import javafx.beans.binding.NumberBinding;
 import javafx.beans.binding.NumberExpression;
 import javafx.beans.property.SimpleIntegerProperty;
 
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Map;
-
 public class ProgressModel {
     private static final double PERCENT = 100;
 
@@ -24,8 +20,6 @@ public class ProgressModel {
     private final SimpleIntegerProperty unseenUnfiltered = new SimpleIntegerProperty();
 
     private final SimpleIntegerProperty unseenFiltered = new SimpleIntegerProperty();
-
-    private final Map<WordState, SimpleIntegerProperty> properties;
 
     private final NumberBinding marked = known.add(unknown);
 
@@ -97,15 +91,6 @@ public class ProgressModel {
         return markedPercentVisible;
     }
 
-    public ProgressModel() {
-        Map<WordState, SimpleIntegerProperty> map = new EnumMap<>(WordState.class);
-
-        map.put(WordState.KNOWN, known);
-        map.put(WordState.UNKNOWN, unknown);
-        map.put(WordState.UNSEEN, unseenUnfiltered);
-        this.properties = Collections.unmodifiableMap(map);
-    }
-
     public void updateProgress(final int known, final int unknown, final int unseenUnfiltered, final int unseenFiltered) {
         this.known.set(known);
         this.unknown.set(unknown);
@@ -114,11 +99,16 @@ public class ProgressModel {
     }
 
     public void updateWord(final WordState oldState, final WordState newState) {
-        SimpleIntegerProperty oldValue = properties.get(oldState);
-        SimpleIntegerProperty newValue = properties.get(newState);
+        updateValue(property(oldState), -1);
+        updateValue(property(newState), 1);
+    }
 
-        updateValue(oldValue, -1);
-        updateValue(newValue, 1);
+    private SimpleIntegerProperty property(final WordState state) {
+        return switch (state) {
+            case KNOWN -> known;
+            case UNKNOWN -> unknown;
+            case UNSEEN -> unseenUnfiltered;
+        };
     }
 
     private void updateValue(final SimpleIntegerProperty property, final int delta) {

@@ -15,21 +15,14 @@ import jakarta.inject.Singleton;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.function.Function;
-
 import static io.github.vocabhunter.gui.dialogues.FileDialogueType.*;
 import static io.github.vocabhunter.gui.dialogues.FileFormatType.*;
-import static java.util.Collections.unmodifiableMap;
 
 @Singleton
 public class FileDialogueFactoryImpl implements FileDialogueFactory {
     private final I18nManager i18nManager;
 
     private final SettingsManager settingsManager;
-
-    private final Map<FileDialogueType, Function<Window, FileDialogue>> creators = buildCreatorMap();
 
     @Inject
     public FileDialogueFactoryImpl(final I18nManager i18nManager, final SettingsManager settingsManager) {
@@ -39,9 +32,13 @@ public class FileDialogueFactoryImpl implements FileDialogueFactory {
 
     @Override
     public FileDialogue create(final FileDialogueType type, final Window window) {
-        Function<Window, FileDialogue> factory = creators.get(type);
-
-        return factory.apply(window);
+        return switch (type) {
+            case NEW_SESSION -> createNewSessionDialogue(window);
+            case OPEN_SESSION -> createOpenSessionDialogue(window);
+            case SAVE_SESSION -> createSaveSessionDialogue(window);
+            case EXPORT_SELECTION -> createExportSelectionDialogue(window);
+            case OPEN_WORD_LIST -> createOpenWordListDialogue(window);
+        };
     }
 
     private FileDialogue createNewSessionDialogue(final Window window) {
@@ -67,17 +64,5 @@ public class FileDialogueFactoryImpl implements FileDialogueFactory {
     private FileDialogue createOpenWordListDialogue(final Window window) {
         return new FileDialogueImpl(
             i18nManager, OPEN_WORD_LIST, window, settingsManager, TYPES_WORD_GRIDS, FileChooser::showOpenDialog, SettingsManager::getWordListPath, SettingsManager::setWordListPath);
-    }
-
-    private Map<FileDialogueType, Function<Window, FileDialogue>> buildCreatorMap() {
-        Map<FileDialogueType, Function<Window, FileDialogue>> map = new EnumMap<>(FileDialogueType.class);
-
-        map.put(NEW_SESSION, this::createNewSessionDialogue);
-        map.put(OPEN_SESSION, this::createOpenSessionDialogue);
-        map.put(SAVE_SESSION, this::createSaveSessionDialogue);
-        map.put(EXPORT_SELECTION, this::createExportSelectionDialogue);
-        map.put(OPEN_WORD_LIST, this::createOpenWordListDialogue);
-
-        return unmodifiableMap(map);
     }
 }
