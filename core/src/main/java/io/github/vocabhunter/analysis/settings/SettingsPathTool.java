@@ -9,7 +9,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public final class SettingsPathTool {
     private static final String VOCAB_HUNTER = "VocabHunter";
@@ -20,11 +19,11 @@ public final class SettingsPathTool {
 
     public static Path obtainSettingsFilePath(final String filename) {
         if (SystemUtils.IS_OS_WINDOWS && StringUtils.isNotBlank(getWindowsAppHome())) {
-            return Paths.get(getWindowsAppHome(), VOCAB_HUNTER, filename);
+            return Path.of(getWindowsAppHome(), VOCAB_HUNTER, filename);
         } else if (SystemUtils.IS_OS_MAC_OSX) {
-            return Paths.get(getUserHome(), "Library", VOCAB_HUNTER, filename);
+            return Path.of(getUserHome(), "Library", VOCAB_HUNTER, filename);
         } else {
-            return Paths.get(getUserHome(), ".VocabHunter", filename);
+            return Path.of(getUserHome(), ".VocabHunter", filename);
         }
     }
 

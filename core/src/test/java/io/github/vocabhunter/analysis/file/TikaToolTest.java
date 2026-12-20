@@ -9,7 +9,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,6 +35,6 @@ public class TikaToolTest {
     private Path getFile(final String fileName) throws Exception {
         URL resource = TikaToolTest.class.getResource("/" + fileName);
 
-        return Paths.get(resource.toURI());
+        return Path.of(resource.toURI());
     }
 }

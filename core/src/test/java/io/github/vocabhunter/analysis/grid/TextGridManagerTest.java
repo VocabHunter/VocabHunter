@@ -12,7 +12,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -21,7 +20,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class TextGridManagerTest {
-    private static final Path FILE = Paths.get("test");
+    private static final Path FILE = Path.of("test");
 
     private static final TextGrid GRID = new TextGrid(List.of(), List.of());
 

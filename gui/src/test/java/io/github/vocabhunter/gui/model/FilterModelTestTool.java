@@ -5,7 +5,6 @@
 package io.github.vocabhunter.gui.model;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,9 +14,9 @@ public final class FilterModelTestTool {
 
     public static final String FILENAME_2 = "file2";
 
-    public static final Path FILE_1 = Paths.get("directory", FILENAME_1);
+    public static final Path FILE_1 = Path.of("directory", FILENAME_1);
 
-    public static final Path FILE_2 = Paths.get("directory", FILENAME_2);
+    public static final Path FILE_2 = Path.of("directory", FILENAME_2);
 
     private FilterModelTestTool() {
         // Prevent instantiation - all members are static

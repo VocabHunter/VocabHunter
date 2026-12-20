@@ -25,7 +25,7 @@ import io.github.vocabhunter.gui.status.StatusManager;
 import io.github.vocabhunter.gui.status.StatusManagerImpl;
 import jakarta.inject.Singleton;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.List;
 
 public class CoreGuiModule extends AbstractModule {
@@ -60,7 +60,7 @@ public class CoreGuiModule extends AbstractModule {
         ExternalEventBroker broker = new ExternalEventBrokerImpl();
 
         if (!args.isEmpty()) {
-            broker.openFile(Paths.get(args.getFirst()));
+            broker.openFile(Path.of(args.getFirst()));
         }
 
         return broker;

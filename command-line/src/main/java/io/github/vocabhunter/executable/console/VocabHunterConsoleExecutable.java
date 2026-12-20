@@ -23,7 +23,6 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -53,7 +52,7 @@ public final class VocabHunterConsoleExecutable {
                 if (output == null) {
                     processInput(bean, new PrintWriter(new OutputStreamWriter(System.out, CoreConstants.CHARSET), true));
                 } else {
-                    try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(Paths.get(output)))) {
+                    try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(Path.of(output)))) {
                         processInput(bean, out);
                     }
                 }
@@ -70,7 +69,7 @@ public final class VocabHunterConsoleExecutable {
 
     private static void processInput(final VocabHunterConsoleArguments bean, final PrintWriter out) {
         for (String input : bean.getInput()) {
-            Path file = Paths.get(input);
+            Path file = Path.of(input);
             SimpleAnalyser analyser = new SimpleAnalyser();
             TextReader textReader = new TikaTool();
             FileStreamer streamer = new FileStreamer(textReader, analyser);

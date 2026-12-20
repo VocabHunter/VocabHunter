@@ -11,7 +11,6 @@ import io.github.vocabhunter.analysis.marked.MarkedWord;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.function.Function;
 
@@ -64,6 +63,6 @@ public class SessionWordsToolTest {
     }
 
     private Path getResourceFile(final String file) throws Exception {
-        return Paths.get(SessionWordsToolTest.class.getResource("/" + file).toURI());
+        return Path.of(SessionWordsToolTest.class.getResource("/" + file).toURI());
     }
 }
