@@ -9,7 +9,6 @@ import io.github.vocabhunter.analysis.session.SessionWord;
 import io.github.vocabhunter.gui.model.*;
 import io.github.vocabhunter.gui.settings.WindowSettings;
 import io.github.vocabhunter.gui.view.SessionTab;
-import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleObjectProperty;
 
 import java.util.List;
@@ -37,7 +36,7 @@ public class SessionModelTool {
         ProgressModel progressModel = new ProgressModel();
         PositionModel positionModel = new PositionModel();
 
-        positionModel.analysisModeProperty().bind(Bindings.createBooleanBinding(() -> tabProperty.get().equals(SessionTab.ANALYSIS), tabProperty));
+        positionModel.analysisModeProperty().bind(tabProperty.map(SessionTab.ANALYSIS::equals));
 
         return new SessionModel(state.getName(), state.getLines(), words(state, progressModel), filterSettings, progressModel, positionModel, windowSettings);
     }
