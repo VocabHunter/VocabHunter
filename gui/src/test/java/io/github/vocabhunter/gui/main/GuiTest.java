@@ -46,8 +46,6 @@ import java.util.concurrent.TimeUnit;
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_HEIGHT;
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_WIDTH;
 import static io.github.vocabhunter.gui.main.GuiWaitTool.readFx;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 import static org.testfx.api.FxToolkit.registerPrimaryStage;
@@ -156,7 +154,7 @@ public class GuiTest implements GuiTestValidator {
     public void validateExportFile(final Path file, final String... lines) {
         List<String> document = readFile(file);
 
-        assertThat("Export file content", document, is(List.of(lines)));
+        assertEquals(List.of(lines), document, "Export file content");
     }
 
     @Override
