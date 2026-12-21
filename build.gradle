@@ -61,6 +61,7 @@ subprojects {
     }
 
     dependencies {
+        testImplementation platform(rootProject.libs.junit.bom)
         testImplementation rootProject.libs.junit.jupiter
         testImplementation rootProject.libs.mockito.junit.jupiter
         testRuntimeOnly rootProject.libs.junit.platform.launcher

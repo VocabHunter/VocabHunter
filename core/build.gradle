@@ -20,6 +20,7 @@ dependencies {
     implementation libs.spotbugs.annotations
 
     testFixturesApi libs.spotbugs.annotations
+    testFixturesImplementation platform(libs.junit.bom)
     testFixturesImplementation libs.junit.jupiter
     testFixturesImplementation libs.commons.io
 }
