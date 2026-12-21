@@ -4,10 +4,9 @@
 
 package io.github.vocabhunter.analysis.core;
 
-import io.github.vocabhunter.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,9 +16,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class FileToolTest {
     private static final String ERROR_TEMPLATE = "Error %s";
-    private TestFileManager manager;
 
-    private Path base;
+    @TempDir
+    private Path directory;
 
     private Path existingFile;
 
@@ -29,25 +28,18 @@ public class FileToolTest {
 
     @BeforeEach
     public void setUp() throws Exception {
-        manager = new TestFileManager(getClass());
-        base = manager.getDirectory();
-        existingFile = manager.addFile("existingFile");
+        existingFile = directory.resolve("existingFile");
         Files.createFile(existingFile);
-        newFile = manager.addFile("newFile");
-        subDirectory = manager.addFile("directory");
+        newFile = directory.resolve("newFile");
+        subDirectory = directory.resolve("directory");
         Files.createDirectories(subDirectory);
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        manager.cleanup();
     }
 
     @Test
     public void testEnsureDirectoryExistsWithDirectory() {
         FileTool.ensureDirectoryExists(existingFile, ERROR_TEMPLATE);
 
-        assertTrue(Files.isDirectory(base));
+        assertTrue(Files.isDirectory(directory));
     }
 
     @Test

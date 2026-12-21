@@ -7,7 +7,6 @@ package io.github.vocabhunter.gui.main;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
 import io.github.vocabhunter.gui.dialogues.FileFormatType;
 import io.github.vocabhunter.gui.i18n.I18nKey;
-import io.github.vocabhunter.test.core.TestFileManager;
 import javafx.scene.Node;
 import javafx.scene.input.KeyCode;
 import org.slf4j.Logger;
@@ -39,12 +38,12 @@ public class GuiTestSteps {
 
     private int stepNo;
 
-    public GuiTestSteps(final FxRobot robot, final GuiTestValidator validator, final TestFileManager manager) {
+    public GuiTestSteps(final FxRobot robot, final GuiTestValidator validator, final Path directory) {
         this.robot = robot;
         this.validator = validator;
 
-        exportFile = manager.addFile("export.txt");
-        sessionFile = manager.addFile("session.wordy");
+        exportFile = directory.resolve("export.txt");
+        sessionFile = directory.resolve("session.wordy");
     }
 
     public void part1OpenApplication() {

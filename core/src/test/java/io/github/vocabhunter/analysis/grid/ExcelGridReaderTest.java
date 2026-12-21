@@ -5,33 +5,23 @@
 package io.github.vocabhunter.analysis.grid;
 
 import io.github.vocabhunter.test.analysis.grid.GridTestTool;
-import io.github.vocabhunter.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.nio.file.Path;
 import java.util.List;
 
+import static io.github.vocabhunter.test.core.TestResourceTool.copyResource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ExcelGridReaderTest {
     private static final List<GridLine> EXPECTED = GridTestTool.normalisedGridLines();
 
-    private TestFileManager files;
+    @TempDir
+    private Path directory;
 
     private final GridReader target = new ExcelGridReaderImpl();
-
-    @BeforeEach
-    public void setUp() throws Exception {
-        files = new TestFileManager(ExcelGridReaderTest.class);
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        files.cleanup();
-    }
 
     @ParameterizedTest
     @CsvSource({
@@ -39,7 +29,7 @@ public class ExcelGridReaderTest {
         "test.xlsx"
     })
     public void testReadGrid(final String name) throws Exception {
-        Path file = files.addCopy(name);
+        Path file = copyResource(directory, name);
 
         List<GridLine> result = target.readGrid(file, "B1"::equals);
 

@@ -4,7 +4,6 @@
 
 package io.github.vocabhunter.test.core;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
@@ -21,17 +20,14 @@ public abstract class AbstractBeanTest<T> {
         assertEquals(t, t, "Identical");
     }
 
-    @SuppressWarnings({"SimplifiableJUnitAssertion", "ConstantConditions"})
     @Test
-    @SuppressFBWarnings("EC_NULL_ARG")
     public void testNotEqualToNull() {
-        assertFalse(buildPrimary().equals(null), "Not equal to null");
+        assertNotEquals(buildPrimary(), null, "Not equal to null");
     }
 
-    @SuppressWarnings("SimplifiableJUnitAssertion")
     @Test
     public void testNotEqualToDifferentClass() {
-        assertFalse(buildPrimary().equals(new Object()), "Not equal to different class");
+        assertNotEquals(buildPrimary(), new Object(), "Not equal to different class");
     }
 
     @Test

@@ -8,10 +8,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.vocabhunter.analysis.core.VocabHunterException;
 import io.github.vocabhunter.analysis.marked.WordState;
-import io.github.vocabhunter.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -45,7 +44,8 @@ public class SessionSerialiserTest {
         }
         """;
 
-    private TestFileManager files;
+    @TempDir
+    private Path directory;
 
     private Path file;
 
@@ -54,14 +54,8 @@ public class SessionSerialiserTest {
     private final SessionState state2 = state("State 2");
 
     @BeforeEach
-    public void setUp() throws Exception {
-        files = new TestFileManager(getClass());
-        file = files.addFile("file.json");
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        files.cleanup();
+    public void setUp() {
+        file = directory.resolve("file.json");
     }
 
     @Test

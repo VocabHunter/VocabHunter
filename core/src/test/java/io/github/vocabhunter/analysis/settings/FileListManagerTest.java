@@ -7,10 +7,9 @@ package io.github.vocabhunter.analysis.settings;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-import io.github.vocabhunter.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -45,7 +44,8 @@ public class FileListManagerTest {
         }
         """;
 
-    private TestFileManager files;
+    @TempDir
+    private Path directory;
 
     private Path settingsFile;
 
@@ -58,24 +58,18 @@ public class FileListManagerTest {
     private FileListManager target;
 
     @BeforeEach
-    public void setUp() throws Exception {
-        files = new TestFileManager(getClass());
-        settingsFile = files.addFile(SETTINGS_JSON);
+    public void setUp() {
+        settingsFile = directory.resolve(SETTINGS_JSON);
         target = new FileListManagerImpl(settingsFile);
 
-        Path path1 = files.addFile("file1");
+        Path path1 = directory.resolve("file1");
         file1 = new SessionListedFile(path1, true);
 
-        Path path2 = files.addFile("file2");
+        Path path2 = directory.resolve("file2");
         file2 = new DocumentListedFile(path2);
 
-        Path path3 = files.addFile("file3");
+        Path path3 = directory.resolve("file3");
         file3 = new ExcelListedFile(path3, Set.of(3, 1, 2));
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        files.cleanup();
     }
 
     @Test
