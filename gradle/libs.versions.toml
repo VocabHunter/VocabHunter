@@ -14,12 +14,12 @@ controlsfx = { module = "org.controlsfx:controlsfx", version = "11.2.7" }
 guice = { module = "com.google.inject:guice", version = "7.0.0" }
 hamcrest = { module = "org.hamcrest:hamcrest", version = "3.0" }
 ignite-guice = { module = "com.gluonhq:ignite-guice", version = "1.2.2" }
-jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version = "2.23.0" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version = "2.23.1" }
 jcommander = { module = "com.beust:jcommander", version = "1.82" }
 jul-to-slf4j = { module = "org.slf4j:jul-to-slf4j", version.ref = "slf4j" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version = "5.14.5" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version = "1.14.5" }
-logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.6.8" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.6.10" }
 mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version = "5.25.0" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", version.ref = "spotbugs" }
