@@ -4,10 +4,9 @@
 
 package io.github.vocabhunter.gui.settings;
 
-import io.github.vocabhunter.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -27,23 +26,18 @@ public class SettingsManagerTest {
 
     private final WindowSettings windowSettings = buildWindowSettings();
 
-    private TestFileManager files;
+    @TempDir
+    private Path directory;
 
     private Path dummyPath;
 
     private SettingsManager target;
 
     @BeforeEach
-    public void setUp() throws Exception {
-        files = new TestFileManager(getClass());
-        Path settingsFile = files.addFile(SETTINGS_JSON);
-        dummyPath = files.addFile("dummy");
+    public void setUp() {
+        Path settingsFile = directory.resolve(SETTINGS_JSON);
+        dummyPath = directory.resolve("dummy");
         target = new SettingsManagerImpl(settingsFile);
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        files.cleanup();
     }
 
     @Test

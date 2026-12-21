@@ -17,7 +17,7 @@ import java.util.concurrent.Executors;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ExcludedWordsFilterTest {
     private static final String ERROR_MESSAGE = "ERROR_MESSAGE";
@@ -99,12 +99,11 @@ public class ExcludedWordsFilterTest {
             .addExcludedWordsSupplier(this::throwException)
             .build();
 
-        try {
-            filter.isShown(word("test"));
-            fail("No exception thrown");
-        } catch (final VocabHunterException e) {
-            assertEquals(ERROR_MESSAGE, e.getMessage());
-        }
+        AnalysisWord word = word("test");
+
+        VocabHunterException exception = assertThrows(VocabHunterException.class, () -> filter.isShown(word));
+
+        assertEquals(ERROR_MESSAGE, exception.getMessage());
     }
 
     private List<String> throwException() {

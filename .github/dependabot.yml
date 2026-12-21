@@ -6,9 +6,6 @@ updates:
       interval: "daily"
     open-pull-requests-limit: 10
     groups:
-      junit:
-        patterns:
-          - "org.junit*"
       minor-and-patch:
         update-types:
           - "minor"

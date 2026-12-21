@@ -25,11 +25,11 @@ import io.github.vocabhunter.gui.services.PlacementManager;
 import io.github.vocabhunter.gui.services.WebPageTool;
 import io.github.vocabhunter.gui.settings.SettingsManager;
 import io.github.vocabhunter.gui.settings.SettingsManagerImpl;
-import io.github.vocabhunter.test.core.TestFileManager;
 import javafx.scene.input.Clipboard;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
@@ -46,8 +46,7 @@ import java.util.concurrent.TimeUnit;
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_HEIGHT;
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_WIDTH;
 import static io.github.vocabhunter.gui.main.GuiWaitTool.readFx;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.MatcherAssert.assertThat;
+import static io.github.vocabhunter.test.core.TestResourceTool.copyResource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 import static org.testfx.api.FxToolkit.registerPrimaryStage;
@@ -56,7 +55,8 @@ import static org.testfx.api.FxToolkit.setupApplication;
 @ExtendWith(MockitoExtension.class)
 @Timeout(value = 5, unit = TimeUnit.MINUTES)
 public class GuiTest implements GuiTestValidator {
-    private TestFileManager manager;
+    @TempDir
+    private Path directory;
 
     @Mock
     private EnvironmentManager environmentManager;
@@ -87,11 +87,9 @@ public class GuiTest implements GuiTestValidator {
         when(environmentManager.isExitOptionShown()).thenReturn(true);
         when(placementManager.getMainWindow()).thenReturn(new Placement(WINDOW_WIDTH, WINDOW_HEIGHT));
 
-        manager = new TestFileManager(getClass());
-
-        Path settingsFile = manager.addFile(SettingsManagerImpl.SETTINGS_JSON);
+        Path settingsFile = directory.resolve(SettingsManagerImpl.SETTINGS_JSON);
         SettingsManager settingsManager = new SettingsManagerImpl(settingsFile);
-        Path fileListManagerFile = manager.addFile(FileListManagerImpl.SETTINGS_JSON);
+        Path fileListManagerFile = directory.resolve(FileListManagerImpl.SETTINGS_JSON);
         FileListManager fileListManager = new FileListManagerImpl(fileListManagerFile);
 
         CoreGuiModule coreModule = new CoreGuiModule();
@@ -116,7 +114,7 @@ public class GuiTest implements GuiTestValidator {
     @Override
     public void setUpFileDialogue(final FileDialogueType dialogueType, final FileFormatType fileType, final String file) {
         try {
-            setUpFileDialogue(dialogueType, fileType, manager.addCopy(file));
+            setUpFileDialogue(dialogueType, fileType, copyResource(directory, file));
         } catch (URISyntaxException | IOException e) {
             throw new VocabHunterException("Unable to open file " + file, e);
         }
@@ -130,14 +128,9 @@ public class GuiTest implements GuiTestValidator {
         lenient().when(fileDialogue.getFileFormatType()).thenReturn(fileType);
     }
 
-    @AfterEach
-    public void tearDown() throws Exception {
-        manager.cleanup();
-    }
-
     @Test
     public void testWalkThrough() {
-        GuiTestSteps steps = new GuiTestSteps(new FxRobot(), this, manager);
+        GuiTestSteps steps = new GuiTestSteps(new FxRobot(), this, directory);
 
         steps.part1OpenApplication();
         steps.part2BasicWalkThrough();
@@ -156,7 +149,7 @@ public class GuiTest implements GuiTestValidator {
     public void validateExportFile(final Path file, final String... lines) {
         List<String> document = readFile(file);
 
-        assertThat("Export file content", document, is(List.of(lines)));
+        assertEquals(List.of(lines), document, "Export file content");
     }
 
     @Override

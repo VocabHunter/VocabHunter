@@ -7,10 +7,9 @@ package io.github.vocabhunter.analysis.file;
 import io.github.vocabhunter.analysis.marked.WordState;
 import io.github.vocabhunter.analysis.session.SessionState;
 import io.github.vocabhunter.analysis.session.SessionWord;
-import io.github.vocabhunter.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,7 +18,8 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SelectionExportToolTest {
-    private TestFileManager files;
+    @TempDir
+    private Path directory;
 
     private Path file;
 
@@ -37,14 +37,8 @@ public class SelectionExportToolTest {
     );
 
     @BeforeEach
-    public void setUp() throws Exception {
-        files = new TestFileManager(getClass());
-        file = files.addFile("export.txt");
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        files.cleanup();
+    public void setUp() {
+        file = directory.resolve("export.txt");
     }
 
     @Test

@@ -8,6 +8,7 @@ import io.github.vocabhunter.analysis.core.CoreConstants;
 import javafx.beans.binding.StringExpression;
 import javafx.beans.property.SimpleDoubleProperty;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.util.DefaultLocale;
 
 import java.util.Locale;
 
@@ -17,6 +18,7 @@ import static io.github.vocabhunter.gui.i18n.SupportedLocale.SPANISH;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@DefaultLocale("en-GB")
 public class I18nManagerTest {
     private final I18nManager target = I18nManagerImpl.createForDefaultLocale();
 
