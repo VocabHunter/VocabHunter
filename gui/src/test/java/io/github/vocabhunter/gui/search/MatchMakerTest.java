@@ -6,80 +6,29 @@ package io.github.vocabhunter.gui.search;
 
 import io.github.vocabhunter.gui.common.SequencedWord;
 import io.github.vocabhunter.gui.common.TestSequencedWord;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.function.Predicate;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MatchMakerTest {
-    private static final String ACCENTED_MATCH = "\u00F3r";
+    @ParameterizedTest(name = "{0} matches {1}: {2}")
+    @CsvSource(delimiter = '|', textBlock = """
+    ''      | Word | true
+    and     | ''   | false
+    ''      | ''   | true
+    x       | Word | false
+    or      | Word | true
+    Word    | Word | true
+    \u00F3r | Word | true
+    WORD    | Word | true
+    ' or '  | Word | true
+    """)
+    public void testMatch(final String search, final String word, final boolean expected) {
+        Predicate<SequencedWord> target = SearchTool.matchMaker(search);
 
-    private static final SequencedWord WORD = new TestSequencedWord("Word");
-
-    private static final SequencedWord EMPTY = new TestSequencedWord("");
-
-    @Test
-    public void testEmptyMatcher() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("");
-
-        assertTrue(target.test(WORD), "Empty matcher");
-    }
-
-    @Test
-    public void testEmptyWord() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("and");
-
-        assertFalse(target.test(EMPTY), "Empty word");
-    }
-
-    @Test
-    public void testBothEmpty() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("");
-
-        assertTrue(target.test(EMPTY), "Both empty");
-    }
-
-    @Test
-    public void testNoMatch() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("x");
-
-        assertFalse(target.test(WORD), "No match");
-    }
-
-    @Test
-    public void testContainedMatch() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("or");
-
-        assertTrue(target.test(WORD), "Contained match");
-    }
-
-    @Test
-    public void testExactMatch() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("Word");
-
-        assertTrue(target.test(WORD), "Exact match");
-    }
-
-    @Test
-    public void testAccentedMatch() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker(ACCENTED_MATCH);
-
-        assertTrue(target.test(WORD), "Accented match");
-    }
-
-    @Test
-    public void testIgnoreCaseMatch() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker("WORD");
-
-        assertTrue(target.test(WORD), "Exact match");
-    }
-
-    @Test
-    public void testRemoveSpaceMatch() {
-        Predicate<SequencedWord> target = SearchTool.matchMaker(" or ");
-
-        assertTrue(target.test(WORD), "Remove space");
+        assertEquals(expected, target.test(new TestSequencedWord(word)));
     }
 }

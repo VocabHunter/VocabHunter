@@ -4,8 +4,6 @@
 
 package io.github.vocabhunter.analysis.session;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -13,51 +11,29 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SuppressFBWarnings("DMI_HARDCODED_ABSOLUTE_FILENAME")
 public class FileNameToolTest {
-    @Test
-    public void testEmpty() {
-        validate("", ".wordy");
+    @ParameterizedTest(name = "{0} becomes {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    ''                    | .wordy
+    test.wordy            | test.wordy
+    test                  | test.wordy
+    /root/next/test.wordy | /root/next/test.wordy
+    /root/next/test       | /root/next/test.wordy
+    """)
+    public void testEnsureSuffix(final String original, final String expected) {
+        Path actual = FileNameTool.ensureSessionFileHasSuffix(Path.of(original));
+
+        assertEquals(Path.of(expected), actual);
     }
 
-    @Test
-    public void testExtensionAtRoot() {
-        validate("test.wordy", "test.wordy");
-    }
-
-    @Test
-    public void testNoExtensionAtRoot() {
-        validate("test", "test.wordy");
-    }
-
-    @Test
-    public void testExtensionAtLeaf() {
-        validate("/root/next/test.wordy", "/root/next/test.wordy");
-    }
-
-    @Test
-    public void testNoExtensionAtLeaf() {
-        validate("/root/next/test", "/root/next/test.wordy");
-    }
-
-    private void validate(final String original, final String expected) {
-        Path originalPath = Path.of(original);
-        Path expectedPath = Path.of(expected);
-
-        Path actual = FileNameTool.ensureSessionFileHasSuffix(originalPath);
-        assertEquals(expectedPath, actual, "Path match");
-    }
-
-    @ParameterizedTest
-    @CsvSource({
-        "'test.wordy',       true",
-        "'/home/test.wordy', true",
-        "'/home/test',       false",
-        "'/home/test.txt',   false"
-    })
+    @ParameterizedTest(name = "{0} is a session file: {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    test.wordy       | true
+    /home/test.wordy | true
+    /home/test       | false
+    /home/test.txt   | false
+    """)
     public void testIsSessionFile(final String name, final boolean expected) {
-        Path file = Path.of(name);
-
-        assertEquals(expected, FileNameTool.isSessionFile(file));
+        assertEquals(expected, FileNameTool.isSessionFile(Path.of(name)));
     }
 }

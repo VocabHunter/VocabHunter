@@ -16,6 +16,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import static io.github.vocabhunter.analysis.session.TestSessionStateTool.buildSession;
+import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FormatHandlingTest {
@@ -37,13 +38,15 @@ public class FormatHandlingTest {
 
     @Test
     public void testUnsupportedVersion() {
-        assertThrows(VocabHunterException.class, () -> readState(FORMAT_UNSUPPORTED_VERSION));
+        Path file = resourcePath(FORMAT_UNSUPPORTED_VERSION);
+
+        assertThrows(VocabHunterException.class, () -> readState(file));
     }
 
     @ParameterizedTest
     @ValueSource(strings = {FORMAT_1, FORMAT_2, FORMAT_3, FORMAT_4, FORMAT_5, FORMAT_UNEXPECTED_FIELD})
-    public void testSupportedVersion(final String filename) throws Exception {
-        Path file = getResourceFile(filename);
+    public void testSupportedVersion(final String filename) {
+        Path file = resourcePath(filename);
         EnrichedSessionState expected = new EnrichedSessionState(EXPECTED_STATE, file);
 
         assertAll(
@@ -106,15 +109,7 @@ public class FormatHandlingTest {
         assertEquals(expectedValues, actualValues, "Values");
     }
 
-    private EnrichedSessionState readState(final String file) throws Exception {
-        return readState(getResourceFile(file));
-    }
-
     private EnrichedSessionState readState(final Path file) {
         return SessionSerialiser.read(file);
-    }
-
-    private Path getResourceFile(final String file) throws Exception {
-        return Path.of(FormatHandlingTest.class.getResource("/" + file).toURI());
     }
 }

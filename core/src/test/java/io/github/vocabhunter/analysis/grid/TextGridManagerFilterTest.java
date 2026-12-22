@@ -4,37 +4,21 @@
 
 package io.github.vocabhunter.analysis.grid;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TextGridManagerFilterTest {
-    @Test
-    public void testEmpty() {
-        validate("", false);
-    }
-
-    @Test
-    public void testBlank() {
-        validate(" ", false);
-    }
-
-    @Test
-    public void testWord() {
-        validate("Hello", false);
-    }
-
-    @Test
-    public void testApostrophe() {
-        validate("Don't", false);
-    }
-
-    @Test
-    public void testTwoWords() {
-        validate("Two Words", true);
-    }
-
-    private void validate(final String text, final boolean expected) {
+    @ParameterizedTest(name = "{0} is rejected: {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    ''        | false
+    ' '       | false
+    Hello     | false
+    Don't     | false
+    Two Words | true
+    """)
+    public void testFilter(final String text, final boolean expected) {
         assertEquals(expected, TextGridManagerImpl.FILTER.test(text));
     }
 }

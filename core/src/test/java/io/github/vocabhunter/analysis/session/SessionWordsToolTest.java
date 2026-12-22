@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Function;
 
+import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SessionWordsToolTest {
@@ -24,20 +25,20 @@ public class SessionWordsToolTest {
     private final SessionWordsTool target = new SessionWordsToolImpl();
 
     @Test
-    public void testKnown() throws Exception {
+    public void testKnown() {
         validate(target::knownWords, List.of(
             "is", "a", "aid", "all", "back", "brown", "come", "document", "dog's", "for", "fox", "good", "jumped", "lazy",
             "men", "Now", "of", "over", "party", "quick", "simple", "test", "This", "time"));
     }
 
     @Test
-    public void testSeen() throws Exception {
+    public void testSeen() {
         validate(target::seenWords, List.of(
             "aid", "all", "back", "brown", "come", "document", "dog's", "for", "fox", "good", "jumped", "lazy",
             "men", "Now", "of", "over", "party", "quick", "simple", "test", "This", "time"));
     }
 
-    private void validate(final Function<Path, List<String>> filterMethod, final List<String> expected) throws Exception {
+    private void validate(final Function<Path, List<String>> filterMethod, final List<String> expected) {
         WordFilter filter = buildFilter(filterMethod);
         List<? extends MarkedWord> words = read(SESSION_FILE);
         MarkTool<? extends MarkedWord> markTool = new MarkTool<>(filter, words);
@@ -49,20 +50,16 @@ public class SessionWordsToolTest {
         assertEquals(expected, actual, "Filtered words");
     }
 
-    private WordFilter buildFilter(final Function<Path, List<String>> filterMethod) throws Exception {
-        Path file = getResourceFile(FILTER_FILE);
+    private WordFilter buildFilter(final Function<Path, List<String>> filterMethod) {
+        Path file = resourcePath(FILTER_FILE);
         List<String> exclusions = filterMethod.apply(file);
 
         return new FilterBuilder().addExcludedWords(exclusions).build();
     }
 
-    private List<? extends MarkedWord> read(final String file) throws Exception {
-        Path path = getResourceFile(file);
+    private List<? extends MarkedWord> read(final String file) {
+        Path path = resourcePath(file);
 
         return SessionSerialiser.readMarkedWords(path);
-    }
-
-    private Path getResourceFile(final String file) throws Exception {
-        return Path.of(SessionWordsToolTest.class.getResource("/" + file).toURI());
     }
 }
