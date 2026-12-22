@@ -7,20 +7,14 @@ package io.github.vocabhunter.analysis.grid;
 import io.github.vocabhunter.analysis.core.CoreTool;
 
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 import java.util.stream.IntStream;
 
 public class TextGridBuilderImpl implements TextGridBuilder {
     @Override
     public TextGrid build(final List<GridLine> lines) {
         List<GridLine> normalised = normalise(lines);
-        Map<Integer, Integer> counts = countMap(normalised);
-        List<GridColumn> columns = counts.values().stream()
-            .map(GridColumn::new)
-            .toList();
 
-        return new TextGrid(normalised, columns);
+        return new TextGrid(normalised, columns(normalised));
     }
 
     private List<GridLine> normalise(final List<GridLine> lines) {
@@ -46,27 +40,23 @@ public class TextGridBuilderImpl implements TextGridBuilder {
         }
     }
 
-    private Map<Integer, Integer> countMap(final List<GridLine> lines) {
-        Map<Integer, Integer> counts = new TreeMap<>();
+    private List<GridColumn> columns(final List<GridLine> lines) {
+        int width = lines.stream()
+            .mapToInt(l -> l.cells().size())
+            .max()
+            .orElse(0);
 
-        for (GridLine line : lines) {
-            List<GridCell> cells = line.cells();
-
-            IntStream.range(0, cells.size()).forEach(i -> addToCounts(counts, i, cells.get(i)));
-        }
-
-        return counts;
+        return IntStream.range(0, width)
+            .mapToObj(i -> new GridColumn(includedCount(lines, i)))
+            .toList();
     }
 
-    private void addToCounts(final Map<Integer, Integer> counts, final int index, final GridCell cell) {
-        int inc;
+    private int includedCount(final List<GridLine> lines, final int column) {
+        long count = lines.stream()
+            .map(GridLine::cells)
+            .filter(cells -> column < cells.size() && cells.get(column).isIncluded())
+            .count();
 
-        if (cell.isIncluded()) {
-            inc = 1;
-        } else {
-            inc = 0;
-        }
-
-        counts.merge(index, inc, Integer::sum);
+        return Math.toIntExact(count);
     }
 }

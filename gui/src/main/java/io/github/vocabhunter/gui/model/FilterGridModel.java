@@ -92,7 +92,7 @@ public class FilterGridModel extends AbstractFilterModel {
         return columnIndexStream()
             .filter(this::isSelectedColumn)
             .boxed()
-            .collect(Collectors.toSet());
+            .collect(Collectors.toUnmodifiableSet());
     }
 
     private boolean isSelectedColumn(final int i) {

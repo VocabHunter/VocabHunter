@@ -8,8 +8,8 @@ import io.github.vocabhunter.analysis.core.VocabHunterException;
 import io.github.vocabhunter.analysis.marked.WordState;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import static io.github.vocabhunter.analysis.marked.WordState.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -64,15 +64,8 @@ public class InitialSelectionToolTest {
     }
 
     private List<WordModel> words(final WordState... states) {
-        List<WordModel> result = new ArrayList<>(states.length);
-        int index = 0;
-
-        for (WordState state : states) {
-            WordModel model = new WordModel(index, "word " + index, List.of(), 0, state, null);
-            result.add(model);
-            ++index;
-        }
-
-        return result;
+        return IntStream.range(0, states.length)
+            .mapToObj(i -> new WordModel(i, "word " + i, List.of(), 0, states[i], null))
+            .toList();
     }
 }

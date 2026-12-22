@@ -22,7 +22,10 @@ public final class FileFormatTypeTool {
         FilterFileMode mode = MAP.get(type);
 
         if (mode == null) {
-            throw new VocabHunterException("Unsupported type " + type);
+            String message = "Unsupported type %s"
+                .formatted(type);
+
+            throw new VocabHunterException(message);
         } else {
             return mode;
         }

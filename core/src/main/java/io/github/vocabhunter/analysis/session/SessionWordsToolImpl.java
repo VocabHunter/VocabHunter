@@ -46,7 +46,10 @@ public class SessionWordsToolImpl implements SessionWordsTool {
         try {
             return reader.apply(file);
         } catch (final RuntimeException e) {
-            throw new VocabHunterException(String.format("Unable to read filter file '%s'", filename(file)), e);
+            String message = "Unable to read filter file '%s'"
+                .formatted(filename(file));
+
+            throw new VocabHunterException(message, e);
         }
     }
 }

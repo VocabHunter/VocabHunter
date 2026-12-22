@@ -37,7 +37,10 @@ public class TikaTool implements TextReader {
 
             return "";
         } catch (IOException | TikaException e) {
-            throw new VocabHunterException(String.format("Unable to read file '%s'", filename(file)), e);
+            String message = "Unable to read file '%s'"
+                .formatted(filename(file));
+
+            throw new VocabHunterException(message, e);
         }
     }
 }

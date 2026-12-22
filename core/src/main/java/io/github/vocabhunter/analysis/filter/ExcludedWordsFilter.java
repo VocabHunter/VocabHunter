@@ -21,7 +21,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
-import static java.util.stream.Collectors.toSet;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 
 public class ExcludedWordsFilter implements WordFilter {
     private static final Logger LOG = LoggerFactory.getLogger(ExcludedWordsFilter.class);
@@ -63,7 +63,7 @@ public class ExcludedWordsFilter implements WordFilter {
             .map(this::waitForResults)
             .flatMap(Collection::stream)
             .map(CoreTool::toLowerCase)
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
         Instant end = Instant.now();
         Duration duration = Duration.between(start, end);
 

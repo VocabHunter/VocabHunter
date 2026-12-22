@@ -57,6 +57,9 @@ public final class FileTool {
     }
 
     private static VocabHunterException buildError(final Path file, final String errorTemplate, final Throwable e) {
-        return new VocabHunterException(String.format(errorTemplate, file), e);
+        String message = errorTemplate
+            .formatted(file);
+
+        return new VocabHunterException(message, e);
     }
 }

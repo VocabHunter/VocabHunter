@@ -67,7 +67,10 @@ public class FileStreamer {
         String fullText = textReader.read(file);
 
         if (StringUtils.isBlank(fullText)) {
-            throw new VocabHunterException(String.format("No text in file '%s'", file));
+            String message = "No text in file '%s'"
+                .formatted(file);
+
+            throw new VocabHunterException(message);
         } else {
             return fullText;
         }

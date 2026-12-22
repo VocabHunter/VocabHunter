@@ -4,6 +4,9 @@
 
 package io.github.vocabhunter.analysis.core;
 
+import java.util.function.IntPredicate;
+import java.util.stream.IntStream;
+
 public final class PreferredFormTool {
     private PreferredFormTool() {
         // Prevent instantiation - all methods are static
@@ -13,21 +16,11 @@ public final class PreferredFormTool {
         if (s1.equals(s2)) {
             return s1;
         } else {
-            int length = s1.length();
-            boolean isFirst = true;
-            boolean isSecond = true;
-
-            for (int i = 0; i < length; ++i) {
-                char c1 = s1.charAt(i);
-                char c2 = s2.charAt(i);
-
-                if (c1 != c2) {
-                    boolean isFirstLower = Character.isLowerCase(c1);
-
-                    isFirst &= isFirstLower;
-                    isSecond &= !isFirstLower;
-                }
-            }
+            IntPredicate lowerInFirst = i -> Character.isLowerCase(s1.charAt(i));
+            boolean isFirst = differences(s1, s2)
+                .allMatch(lowerInFirst);
+            boolean isSecond = differences(s1, s2)
+                .noneMatch(lowerInFirst);
 
             return preferredForm(s1, s2, isFirst, isSecond);
         }
@@ -41,5 +34,10 @@ public final class PreferredFormTool {
         } else {
             return CoreTool.toLowerCase(s1);
         }
+    }
+
+    private static IntStream differences(final String s1, final String s2) {
+        return IntStream.range(0, s1.length())
+            .filter(i -> s1.charAt(i) != s2.charAt(i));
     }
 }
