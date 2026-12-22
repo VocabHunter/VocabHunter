@@ -4,107 +4,44 @@
 
 package io.github.vocabhunter.analysis.simple;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.List;
+import java.util.stream.Stream;
 
+import static java.util.function.Predicate.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WordStreamToolTest {
-    @Test
-    public void testEmpty() {
-        validate("");
-    }
-
-    @Test
-    public void testOneQuote() {
-        validate("'");
-    }
-
-    @Test
-    public void testOneDot() {
-        validate(".");
-    }
-
-    @Test
-    public void testOneLetter() {
-        validate("a", "a");
-    }
-
-    @Test
-    public void testSimple() {
-        validate("This is a test.", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testExtraSpace() {
-        validate(" This  is  a  test. ", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testOuterDoubleQuote() {
-        validate("\"This is a test.\"", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testOuterSingleQuote() {
-        validate("'This is a test.'", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testInnerDoubleQuote() {
-        validate("This \"is a\" test.", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testInnerSingleQuote() {
-        validate("This 'is a' test.", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testCommaSpaceQuote() {
-        validate("This, 'is a' test.", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testDoubleDash() {
-        validate("This--is a--test.", "This", "is", "a", "test");
-    }
-
-    @Test
-    public void testDont() {
-        validate("Don't", "Don't");
-    }
-
-    @Test
-    public void testDontAtStart() {
-        validate("Don't wait", "Don't", "wait");
-    }
-
-    @Test
-    public void testDontAtEnd() {
-        validate("Wait don't", "Wait", "don't");
-    }
-
-    @Test
-    public void testDontInMiddle() {
-        validate("I don't wait", "I", "don't", "wait");
-    }
-
-    @Test
-    public void testSingleQuoteDont() {
-        validate("I 'don't' wait", "I", "don't", "wait");
-    }
-
-    @Test
-    public void testDoubleQuoteDont() {
-        validate("I \"don't\" wait", "I", "don't", "wait");
-    }
-
-    private void validate(final String line, final String... expected) {
+    @ParameterizedTest(name = "{0} gives {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    ''                     | ''
+    ''''                   | ''
+    .                      | ''
+    a                      | a
+    This is a test.        | This is a test
+    ' This  is  a  test. ' | This is a test
+    "This is a test."      | This is a test
+    '''This is a test.'''  | This is a test
+    This "is a" test.      | This is a test
+    This 'is a' test.      | This is a test
+    This, 'is a' test.     | This is a test
+    This--is a--test.      | This is a test
+    Don't                  | Don't
+    Don't wait             | Don't wait
+    Wait don't             | Wait don't
+    I don't wait           | I don't wait
+    I 'don't' wait         | I don't wait
+    I "don't" wait         | I don't wait
+    """)
+    public void testWords(final String line, final String words) {
+        List<String> expected = Stream.of(words.split(" "))
+            .filter(not(String::isEmpty))
+            .toList();
         List<String> actual = WordStreamTool.words(line)
             .toList();
 
-        assertEquals(List.of(expected), actual, "Words");
+        assertEquals(expected, actual);
     }
 }

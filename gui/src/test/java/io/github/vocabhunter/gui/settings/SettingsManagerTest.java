@@ -141,7 +141,7 @@ public class SettingsManagerTest {
 
     @Test
     public void testUpdateWindowSettings() {
-        validateOptional(target::getWindowSettings, target::setWindowSettings, windowSettings, windowSettings);
+        validateOptional(target::getWindowSettings, target::setWindowSettings, windowSettings);
     }
 
     @Test
@@ -151,7 +151,7 @@ public class SettingsManagerTest {
 
     @Test
     public void testUpdateLocale() {
-        validateOptional(target::getLocale, target::setLocale, SPANISH, SPANISH);
+        validateOptional(target::getLocale, target::setLocale, SPANISH);
     }
 
     private void validateGetDefaultPath(final Supplier<Path> getter) {
@@ -169,8 +169,10 @@ public class SettingsManagerTest {
         validate(getter, setter, home);
     }
 
-    private <T> void validateOptional(final Supplier<Optional<T>> getter, final Consumer<T> setter, final T expected, final T value) {
-        validate(() -> getter.get().get(), setter, expected, value);
+    private <T> void validateOptional(final Supplier<Optional<T>> getter, final Consumer<T> setter, final T value) {
+        setter.accept(value);
+
+        assertEquals(Optional.of(value), getter.get(), "Saved value");
     }
 
     private void validate(final Supplier<Path> getter, final Consumer<Path> setter, final Path expected) {
@@ -199,9 +201,7 @@ public class SettingsManagerTest {
     }
 
     private void validateEmpty(final Supplier<Optional<?>> getter) {
-        Optional<?> o = getter.get();
-
-        assertFalse(o.isPresent(), "Empty");
+        assertEquals(Optional.empty(), getter.get(), "Empty");
     }
 
     private WindowSettings buildWindowSettings() {

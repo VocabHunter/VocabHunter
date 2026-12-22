@@ -7,10 +7,9 @@ package io.github.vocabhunter.analysis.file;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.net.URL;
-import java.nio.file.Path;
 import java.util.regex.Pattern;
 
+import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TikaToolTest {
@@ -25,16 +24,10 @@ public class TikaToolTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"sample.txt", "sample.doc", "sample.odt", "sample.pdf"})
-    public void testRead(final String file) throws Exception {
-        String raw = target.read(getFile(file));
+    public void testRead(final String file) {
+        String raw = target.read(resourcePath(file));
         String result = SPACE_PATTERN.matcher(raw).replaceAll(" ").trim();
 
         assertEquals(TEXT, result, "Lines from file");
-    }
-
-    private Path getFile(final String fileName) throws Exception {
-        URL resource = TikaToolTest.class.getResource("/" + fileName);
-
-        return Path.of(resource.toURI());
     }
 }

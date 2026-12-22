@@ -11,11 +11,10 @@ import io.github.vocabhunter.analysis.simple.SimpleAnalyser;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.nio.file.Path;
 import java.util.function.Function;
 
+import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FileStreamerTest {
@@ -37,7 +36,9 @@ public class FileStreamerTest {
 
     @Test
     public void testStreamEmpty() {
-        assertThrows(VocabHunterException.class, () -> target.analyse(getFile(FILE_EMPTY)));
+        Path file = resourcePath(FILE_EMPTY);
+
+        assertThrows(VocabHunterException.class, () -> target.analyse(file));
     }
 
     @Test
@@ -93,20 +94,10 @@ public class FileStreamerTest {
     }
 
     private EnrichedSessionState createNewSession(final String file) {
-        return target.createNewSession(getFile(file));
+        return target.createNewSession(resourcePath(file));
     }
 
     private EnrichedSessionState createOrOpenSession(final String file) {
-        return target.createOrOpenSession(getFile(file));
-    }
-
-    private Path getFile(final String fileName) {
-        try {
-            URL resource = FileStreamerTest.class.getResource("/" + fileName);
-
-            return Path.of(resource.toURI());
-        } catch (final URISyntaxException e) {
-            throw new VocabHunterException("Filename error", e);
-        }
+        return target.createOrOpenSession(resourcePath(file));
     }
 }

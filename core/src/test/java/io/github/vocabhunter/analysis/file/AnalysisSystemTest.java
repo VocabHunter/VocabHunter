@@ -12,10 +12,9 @@ import io.github.vocabhunter.analysis.simple.SimpleAnalyser;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import java.net.URL;
-import java.nio.file.Path;
 import java.util.List;
 
+import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -25,13 +24,11 @@ public class AnalysisSystemTest {
     private static List<SessionWord> words;
 
     @BeforeAll
-    public static void setUpClass() throws Exception {
+    public static void setUpClass() {
         Analyser analyser = new SimpleAnalyser();
         TextReader textReader = new TikaTool();
         FileStreamer target = new FileStreamer(textReader, analyser);
-        URL resource = FileStreamerTest.class.getResource("/" + INPUT_DOCUMENT);
-        Path file = Path.of(resource.toURI());
-        EnrichedSessionState enrichedSession = target.createNewSession(file);
+        EnrichedSessionState enrichedSession = target.createNewSession(resourcePath(INPUT_DOCUMENT));
         SessionState sessionState = enrichedSession.getState();
 
         words = sessionState.getOrderedUses();

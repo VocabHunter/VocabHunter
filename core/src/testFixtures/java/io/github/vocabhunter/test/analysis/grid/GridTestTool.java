@@ -9,8 +9,6 @@ import io.github.vocabhunter.analysis.grid.GridColumn;
 import io.github.vocabhunter.analysis.grid.GridLine;
 import io.github.vocabhunter.analysis.grid.TextGrid;
 
-import java.net.URL;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -78,11 +76,5 @@ public final class GridTestTool {
 
     public static GridCell rejectedCell(final String content) {
         return new GridCell(content, true);
-    }
-
-    public static Path getFile(final String fileName) throws Exception {
-        URL resource = GridTestTool.class.getResource("/" + fileName);
-
-        return Path.of(resource.toURI());
     }
 }

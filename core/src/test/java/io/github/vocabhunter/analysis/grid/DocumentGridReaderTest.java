@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.nio.file.Path;
 import java.util.List;
 
+import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class DocumentGridReaderTest {
@@ -22,17 +23,17 @@ public class DocumentGridReaderTest {
     private final GridReader target = new DocumentGridReaderImpl(textReader);
 
     @Test
-    public void testEmpty() throws Exception {
+    public void testEmpty() {
         validate("empty.txt", List.of());
     }
 
     @Test
-    public void testTxt() throws Exception {
+    public void testTxt() {
         validate("test.txt", EXPECTED);
     }
 
-    private void validate(final String name, final List<GridLine> expected) throws Exception {
-        Path file = GridTestTool.getFile(name);
+    private void validate(final String name, final List<GridLine> expected) {
+        Path file = resourcePath(name);
 
         List<GridLine> result = target.readGrid(file, "Rejected1"::equals);
 

@@ -12,12 +12,22 @@ public final class TestResourceTool {
         // Prevent instantiation - all methods are static
     }
 
-    public static Path copyResource(final Path directory, final String name) throws URISyntaxException, IOException {
+    public static Path resourcePath(final String name) {
         URL resource = TestResourceTool.class.getResource("/" + name);
-        Path original = Path.of(resource.toURI());
+
+        try {
+            return Path.of(resource.toURI());
+        } catch (final URISyntaxException e) {
+            String message = "Test resource %s has no valid URI".formatted(name);
+
+            throw new IllegalArgumentException(message, e);
+        }
+    }
+
+    public static Path copyResource(final Path directory, final String name) throws IOException {
         Path copy = directory.resolve(name);
 
-        Files.copy(original, copy, StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(resourcePath(name), copy, StandardCopyOption.REPLACE_EXISTING);
 
         return copy;
     }
