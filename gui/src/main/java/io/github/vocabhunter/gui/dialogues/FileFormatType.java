@@ -66,7 +66,10 @@ public enum FileFormatType {
         FileFormatType result = TYPES.get(filter.getExtensions());
 
         if (result == null) {
-            throw new VocabHunterException("Unknown type " + filter.getDescription());
+            String message = "Unknown type %s"
+                .formatted(filter.getDescription());
+
+            throw new VocabHunterException(message);
         } else {
             return result;
         }

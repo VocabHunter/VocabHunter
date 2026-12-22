@@ -176,7 +176,10 @@ public class GuiTest implements GuiTestValidator {
         try {
             return Files.readAllLines(file, CoreConstants.CHARSET);
         } catch (final IOException e) {
-            throw new VocabHunterException(String.format("Unable to read file %s", file), e);
+            String message = "Unable to read file %s"
+                .formatted(file);
+
+            throw new VocabHunterException(message, e);
         }
     }
 

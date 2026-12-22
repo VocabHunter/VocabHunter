@@ -15,10 +15,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class TikaToolTest {
     private static final Pattern SPACE_PATTERN = Pattern.compile("\\s+");
 
-    private static final String TEXT =
-        "The quick brown fox jumped over the lazy dog's back. "
-        + "Now is the time for all good men to come to the aid of the party. "
-        + "This is a simple test document.";
+    private static final String TEXT = """
+        The quick brown fox jumped over the lazy dog's back. \
+        Now is the time for all good men to come to the aid of the party. \
+        This is a simple test document.""";
 
     private final TextReader target = new TikaTool();
 

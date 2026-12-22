@@ -82,7 +82,8 @@ public class VocabHunterGui {
 
     private void logStartup(final long startupTimestampNanos) {
         long startupMillis = Duration.ofNanos(System.nanoTime() - startupTimestampNanos).toMillis();
-        String startupTimeText = String.format("%,d", startupMillis);
+        String startupTimeText = "%,d"
+            .formatted(startupMillis);
 
         LOG.info("User interface started ({} ms)", startupTimeText);
     }

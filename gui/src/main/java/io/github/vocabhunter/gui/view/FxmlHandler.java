@@ -50,7 +50,10 @@ public class FxmlHandler {
 
             return loader.load();
         } catch (final IOException e) {
-            throw new VocabHunterException(String.format("Unable to load FXML '%s'", name), e);
+            String message = "Unable to load FXML '%s'"
+                .formatted(name);
+
+            throw new VocabHunterException(message, e);
         }
     }
 }

@@ -110,7 +110,7 @@ public class StatusManagerImpl implements StatusManager {
     @Override
     public void performAction(final Path file) {
         LOG.debug("Perform: {}", currentAction);
-        actionDescription.setValue(String.format("%s: '%s'...", i18nManager.text(currentAction), FileNameTool.filename(file)));
+        actionDescription.setValue("%s: '%s'...".formatted(i18nManager.text(currentAction), FileNameTool.filename(file)));
     }
 
     @Override

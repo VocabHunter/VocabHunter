@@ -12,10 +12,10 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class SessionState {
@@ -107,25 +107,11 @@ public class SessionState {
     }
 
     private static boolean isEquivalentUses(final List<SessionWord> lhs, final List<SessionWord> rhs, final List<String> lhsLines, final List<String> rhsLines) {
-        if (lhs.size() != rhs.size()) {
-            return false;
-        }
-        Iterator<SessionWord> lhsI = lhs.iterator();
-        Iterator<SessionWord> rhsI = rhs.iterator();
+        Function<SessionWord, List<?>> lhsF = extractor(lhsLines);
+        Function<SessionWord, List<?>> rhsF = extractor(rhsLines);
 
-        while (lhsI.hasNext()) {
-            SessionWord lhsWord = lhsI.next();
-            SessionWord rhsWord = rhsI.next();
-
-            Function<SessionWord, List<?>> lhsF = extractor(lhsLines);
-            Function<SessionWord, List<?>> rhsF = extractor(rhsLines);
-
-            if (!lhsWord.isEquivalent(rhsWord, lhsF, rhsF)) {
-                return false;
-            }
-        }
-
-        return true;
+        return lhs.size() == rhs.size()
+            && IntStream.range(0, lhs.size()).allMatch(i -> lhs.get(i).isEquivalent(rhs.get(i), lhsF, rhsF));
     }
 
     private static Function<SessionWord, List<?>> extractor(final List<String> lhsLines) {

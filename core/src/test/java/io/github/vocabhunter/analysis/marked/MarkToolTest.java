@@ -109,7 +109,8 @@ public class MarkToolTest {
     }
 
     private MarkedWord word(final WordState state, final int number) {
-        String word = String.format("%s %s", state, number);
+        String word = "%s %s"
+            .formatted(state, number);
 
         return new TestMarkedWord(word, number, state);
     }

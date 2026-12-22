@@ -33,7 +33,10 @@ public final class SelectionExportTool {
 
             Files.write(file, words);
         } catch (final IOException e) {
-            throw new VocabHunterException(String.format("Unable to export to file '%s", file), e);
+            String message = "Unable to export to file '%s'"
+                .formatted(file);
+
+            throw new VocabHunterException(message, e);
         }
     }
 

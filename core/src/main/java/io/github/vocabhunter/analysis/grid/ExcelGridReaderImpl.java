@@ -29,7 +29,10 @@ public class ExcelGridReaderImpl implements ExcelGridReader {
                 .map(r -> row(r, filter, dataFormatter))
                 .toList();
         } catch (final IOException e) {
-            throw new VocabHunterException("Unable to read spreadsheet " + file, e);
+            String message = "Unable to read spreadsheet %s"
+                .formatted(file);
+
+            throw new VocabHunterException(message, e);
         }
     }
 
