@@ -14,10 +14,16 @@ dependencies {
     api libs.jul.to.slf4j
     api libs.guice
 
+    implementation libs.apache.poi
     implementation libs.commons.io
     implementation libs.tika.core
-    implementation libs.tika.parsers
+    implementation(libs.tika.parsers) {
+        exclude group: 'commons-logging', module: 'commons-logging'
+    }
     implementation libs.spotbugs.annotations
+
+    runtimeOnly libs.apache.poi.ooxml
+    runtimeOnly libs.apache.poi.ooxml.lite
 
     testFixturesApi libs.spotbugs.annotations
     testFixturesImplementation platform(libs.junit.bom)
