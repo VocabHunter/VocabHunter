@@ -3,10 +3,10 @@ checkstyle = "14.5.0"
 jacoco = "0.8.16"
 javafx = "27.0.1.1"
 pmd = "7.30.0"
-poi = "5.4.1"
+poi = "6.0.0"
 slf4j = "2.0.20"
 spotbugs = "4.10.5"
-tika = "2.9.4"
+tika = "4.3.0"
 
 [libraries]
 apache-poi = { module = "org.apache.poi:poi", version.ref = "poi" }
