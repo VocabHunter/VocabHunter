@@ -23,7 +23,7 @@ public class TikaToolTest {
     private final TextReader target = new TikaTool();
 
     @ParameterizedTest
-    @ValueSource(strings = {"sample.txt", "sample.doc", "sample.odt", "sample.pdf"})
+    @ValueSource(strings = {"sample.txt", "sample.rtf", "sample.pdf", "sample.doc", "sample.docx", "sample.odt", "sample.epub"})
     public void testRead(final String file) {
         String raw = target.read(resourcePath(file));
         String result = SPACE_PATTERN.matcher(raw).replaceAll(" ").trim();
