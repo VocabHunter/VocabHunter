@@ -16,7 +16,13 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.PieChart.Data;
 import javafx.scene.control.Label;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_SLICE_FILTERED;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_SLICE_KNOWN;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_SLICE_MARKED;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_SLICE_UNKNOWN;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_SLICE_UNMARKED;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_WORD_COUNT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.PROGRESS_WORD_PERCENTAGE;
 
 public class ProgressController {
     @FXML

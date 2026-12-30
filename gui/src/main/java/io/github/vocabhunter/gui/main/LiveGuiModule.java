@@ -10,7 +10,12 @@ import io.github.vocabhunter.analysis.settings.FileListManagerImpl;
 import io.github.vocabhunter.gui.common.GuiTaskHandler;
 import io.github.vocabhunter.gui.common.GuiTaskHandlerImpl;
 import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
-import io.github.vocabhunter.gui.services.*;
+import io.github.vocabhunter.gui.services.EnvironmentManager;
+import io.github.vocabhunter.gui.services.EnvironmentManagerImpl;
+import io.github.vocabhunter.gui.services.PlacementManager;
+import io.github.vocabhunter.gui.services.PlacementManagerImpl;
+import io.github.vocabhunter.gui.services.WebPageTool;
+import io.github.vocabhunter.gui.services.WebPageToolImpl;
 import io.github.vocabhunter.gui.settings.SettingsManager;
 import io.github.vocabhunter.gui.settings.SettingsManagerImpl;
 

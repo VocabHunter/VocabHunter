@@ -12,7 +12,6 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
 public class UseListCell extends TextFieldListCell<String> {
-
     private final SimpleObjectProperty<WordModel> currentWord;
 
     public UseListCell(final SimpleObjectProperty<WordModel> currentWord) {

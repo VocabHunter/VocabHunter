@@ -13,7 +13,9 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.SEARCH_MATCH_NONE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.SEARCH_MATCH_SELECTION_OFF;
+import static io.github.vocabhunter.gui.i18n.I18nKey.SEARCH_MATCH_SELECTION_ON;
 
 public class Searcher<T extends SequencedWord> {
     private final I18nManager i18nManager;

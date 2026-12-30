@@ -6,7 +6,11 @@ package io.github.vocabhunter.gui.model;
 
 import io.github.vocabhunter.analysis.session.FileNameTool;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.*;
+import javafx.beans.property.ReadOnlyBooleanProperty;
+import javafx.beans.property.ReadOnlyStringProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableNumberValue;
 
 import java.nio.file.Path;

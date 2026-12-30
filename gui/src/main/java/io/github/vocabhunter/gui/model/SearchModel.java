@@ -7,7 +7,12 @@ package io.github.vocabhunter.gui.model;
 import io.github.vocabhunter.gui.common.SequencedWord;
 import io.github.vocabhunter.gui.search.SearchResult;
 import io.github.vocabhunter.gui.search.Searcher;
-import javafx.beans.property.*;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
 
 public class SearchModel<T extends SequencedWord> {

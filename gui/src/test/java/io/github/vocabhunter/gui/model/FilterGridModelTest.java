@@ -14,7 +14,11 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.IntStream;
 
-import static io.github.vocabhunter.gui.model.FilterModelTestTool.*;
+import static io.github.vocabhunter.gui.model.FilterModelTestTool.FILENAME_1;
+import static io.github.vocabhunter.gui.model.FilterModelTestTool.FILENAME_2;
+import static io.github.vocabhunter.gui.model.FilterModelTestTool.FILE_1;
+import static io.github.vocabhunter.gui.model.FilterModelTestTool.FILE_2;
+import static io.github.vocabhunter.gui.model.FilterModelTestTool.validateCommon;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

@@ -11,7 +11,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static io.github.vocabhunter.analysis.session.TestSessionStateTool.*;
+import static io.github.vocabhunter.analysis.session.TestSessionStateTool.LINE_1;
+import static io.github.vocabhunter.analysis.session.TestSessionStateTool.LINE_2;
+import static io.github.vocabhunter.analysis.session.TestSessionStateTool.LINE_3;
+import static io.github.vocabhunter.analysis.session.TestSessionStateTool.buildSession;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

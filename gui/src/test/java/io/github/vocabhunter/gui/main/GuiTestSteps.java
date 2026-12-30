@@ -16,9 +16,17 @@ import org.testfx.service.query.NodeQuery;
 
 import java.nio.file.Path;
 
-import static io.github.vocabhunter.gui.main.GuiTestConstants.*;
+import static io.github.vocabhunter.gui.main.GuiTestConstants.BOOK_1;
+import static io.github.vocabhunter.gui.main.GuiTestConstants.BOOK_2;
+import static io.github.vocabhunter.gui.main.GuiTestConstants.EMPTY_FILE;
+import static io.github.vocabhunter.gui.main.GuiTestConstants.FILTER_SPREADSHEET;
+import static io.github.vocabhunter.gui.main.GuiTestConstants.SESSION_1;
+import static io.github.vocabhunter.gui.main.GuiTestConstants.SESSION_NO_MARKED_WORDS;
 import static org.testfx.api.FxAssert.verifyThat;
-import static org.testfx.matcher.base.NodeMatchers.*;
+import static org.testfx.matcher.base.NodeMatchers.isDisabled;
+import static org.testfx.matcher.base.NodeMatchers.isEnabled;
+import static org.testfx.matcher.base.NodeMatchers.isInvisible;
+import static org.testfx.matcher.base.NodeMatchers.isVisible;
 import static org.testfx.util.NodeQueryUtils.hasText;
 
 public class GuiTestSteps {

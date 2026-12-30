@@ -10,7 +10,12 @@ import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
 import io.github.vocabhunter.gui.dialogues.FileFormatType;
 import io.github.vocabhunter.gui.i18n.I18nManager;
-import io.github.vocabhunter.gui.model.*;
+import io.github.vocabhunter.gui.model.FilterFileListModel;
+import io.github.vocabhunter.gui.model.FilterFileMode;
+import io.github.vocabhunter.gui.model.FilterFileModel;
+import io.github.vocabhunter.gui.model.FilterGridModel;
+import io.github.vocabhunter.gui.model.FilterSettings;
+import io.github.vocabhunter.gui.model.MainModel;
 import io.github.vocabhunter.gui.services.FilterFileModelTranslator;
 import io.github.vocabhunter.gui.services.FilterService;
 import io.github.vocabhunter.gui.view.FilterFileCell;
@@ -28,7 +33,9 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-import static io.github.vocabhunter.gui.common.FieldValueTool.*;
+import static io.github.vocabhunter.gui.common.FieldValueTool.applyDefaultIfEmpty;
+import static io.github.vocabhunter.gui.common.FieldValueTool.cleanNonNegativeInteger;
+import static io.github.vocabhunter.gui.common.FieldValueTool.getAsInteger;
 
 public class SettingsController {
     @FXML

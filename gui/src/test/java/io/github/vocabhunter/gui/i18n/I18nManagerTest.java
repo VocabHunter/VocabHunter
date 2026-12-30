@@ -12,7 +12,10 @@ import org.junit.jupiter.api.util.DefaultLocale;
 
 import java.util.Locale;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_COLUMN;
+import static io.github.vocabhunter.gui.i18n.I18nKey.SESSION_TAB_ANALYSIS;
+import static io.github.vocabhunter.gui.i18n.I18nKey.SESSION_TAB_PROGRESS;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_MARKED_PERCENTAGE;
 import static io.github.vocabhunter.gui.i18n.SupportedLocale.ENGLISH;
 import static io.github.vocabhunter.gui.i18n.SupportedLocale.SPANISH;
 import static org.junit.jupiter.api.Assertions.assertAll;

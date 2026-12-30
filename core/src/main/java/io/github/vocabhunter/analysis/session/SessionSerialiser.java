@@ -14,7 +14,12 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Predicate;
 
-import static io.github.vocabhunter.analysis.session.SessionFormatVersion.*;
+import static io.github.vocabhunter.analysis.session.SessionFormatVersion.FORMAT_1;
+import static io.github.vocabhunter.analysis.session.SessionFormatVersion.FORMAT_2;
+import static io.github.vocabhunter.analysis.session.SessionFormatVersion.FORMAT_3;
+import static io.github.vocabhunter.analysis.session.SessionFormatVersion.FORMAT_4;
+import static io.github.vocabhunter.analysis.session.SessionFormatVersion.FORMAT_5;
+import static io.github.vocabhunter.analysis.session.SessionFormatVersion.LATEST_VERSION;
 
 public final class SessionSerialiser {
     private SessionSerialiser() {

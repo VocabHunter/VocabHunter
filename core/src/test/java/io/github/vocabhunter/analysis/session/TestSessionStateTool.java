@@ -10,7 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static io.github.vocabhunter.analysis.marked.WordState.*;
+import static io.github.vocabhunter.analysis.marked.WordState.KNOWN;
+import static io.github.vocabhunter.analysis.marked.WordState.UNKNOWN;
+import static io.github.vocabhunter.analysis.marked.WordState.UNSEEN;
 
 public final class TestSessionStateTool {
     private static final String DOCUMENT_NAME = "test-sample.txt";

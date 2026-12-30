@@ -14,8 +14,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.*;
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
+import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.EXTENSIONS_ANY_TEXT;
+import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.EXTENSIONS_DOCUMENT;
+import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.EXTENSIONS_EBOOK;
+import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.EXTENSIONS_OFFICE;
+import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.EXTENSIONS_PDF;
+import static io.github.vocabhunter.gui.dialogues.FileFormatExtensions.EXTENSIONS_SPREADSHEET;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_ALL;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_ANY_TEXT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_DOCUMENT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_EBOOK;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_OFFICE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_PDF;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_SESSION;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_SPREADSHEET;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_TYPE_TEXT;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toMap;
 
