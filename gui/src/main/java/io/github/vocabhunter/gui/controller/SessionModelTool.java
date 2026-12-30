@@ -6,7 +6,11 @@ package io.github.vocabhunter.gui.controller;
 
 import io.github.vocabhunter.analysis.session.SessionState;
 import io.github.vocabhunter.analysis.session.SessionWord;
-import io.github.vocabhunter.gui.model.*;
+import io.github.vocabhunter.gui.model.FilterSettings;
+import io.github.vocabhunter.gui.model.PositionModel;
+import io.github.vocabhunter.gui.model.ProgressModel;
+import io.github.vocabhunter.gui.model.SessionModel;
+import io.github.vocabhunter.gui.model.WordModel;
 import io.github.vocabhunter.gui.settings.WindowSettings;
 import io.github.vocabhunter.gui.view.SessionTab;
 import javafx.beans.property.SimpleObjectProperty;

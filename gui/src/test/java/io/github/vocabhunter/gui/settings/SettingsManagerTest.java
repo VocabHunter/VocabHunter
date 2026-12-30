@@ -16,8 +16,12 @@ import java.util.function.Supplier;
 
 import static io.github.vocabhunter.gui.i18n.SupportedLocale.SPANISH;
 import static io.github.vocabhunter.gui.settings.SettingsManagerImpl.SETTINGS_JSON;
-import static io.github.vocabhunter.gui.settings.VocabHunterSettings.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static io.github.vocabhunter.gui.settings.VocabHunterSettings.DEFAULT_ALLOW_INITIAL_CAPITALS;
+import static io.github.vocabhunter.gui.settings.VocabHunterSettings.DEFAULT_MINIMUM_LETTERS;
+import static io.github.vocabhunter.gui.settings.VocabHunterSettings.DEFAULT_MINIMUM_OCCURRENCES;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SettingsManagerTest {
     private static final int UPDATE_INT_VALUE = 12_345;

@@ -4,7 +4,12 @@
 
 package io.github.vocabhunter.gui.main;
 
-import io.github.vocabhunter.gui.controller.*;
+import io.github.vocabhunter.gui.controller.ExitRequestHandler;
+import io.github.vocabhunter.gui.controller.FilterHandler;
+import io.github.vocabhunter.gui.controller.GuiFileHandler;
+import io.github.vocabhunter.gui.controller.LanguageHandler;
+import io.github.vocabhunter.gui.controller.MainStageHandler;
+import io.github.vocabhunter.gui.controller.TitleHandler;
 import io.github.vocabhunter.gui.model.FilterSettingsTool;
 import io.github.vocabhunter.gui.model.MainModel;
 import io.github.vocabhunter.gui.services.ExternalEventBroker;

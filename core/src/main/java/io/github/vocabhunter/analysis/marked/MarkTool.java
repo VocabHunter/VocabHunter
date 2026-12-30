@@ -9,7 +9,8 @@ import io.github.vocabhunter.analysis.filter.WordFilter;
 import java.util.List;
 import java.util.Map;
 
-import static java.util.stream.Collectors.*;
+import static java.util.stream.Collectors.counting;
+import static java.util.stream.Collectors.groupingBy;
 
 public final class MarkTool<T extends MarkedWord> {
     private final List<T> shownWords;

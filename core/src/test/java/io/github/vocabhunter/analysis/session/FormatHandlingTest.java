@@ -17,7 +17,10 @@ import java.util.function.Function;
 
 import static io.github.vocabhunter.analysis.session.TestSessionStateTool.buildSession;
 import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class FormatHandlingTest {
     private static final String FORMAT_UNSUPPORTED_VERSION = "format-unsupported-version.wordy";

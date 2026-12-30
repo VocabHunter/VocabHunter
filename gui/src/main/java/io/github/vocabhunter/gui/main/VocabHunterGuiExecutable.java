@@ -16,7 +16,10 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static io.github.vocabhunter.gui.main.ExecutableLogTool.*;
+import static io.github.vocabhunter.gui.main.ExecutableLogTool.logError;
+import static io.github.vocabhunter.gui.main.ExecutableLogTool.logShutdown;
+import static io.github.vocabhunter.gui.main.ExecutableLogTool.logStartup;
+import static io.github.vocabhunter.gui.main.ExecutableLogTool.logSystemDetails;
 
 public class VocabHunterGuiExecutable extends Application {
     private static final long STARTUP_NANOS = System.nanoTime();

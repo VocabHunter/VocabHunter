@@ -11,7 +11,9 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import static io.github.vocabhunter.analysis.marked.WordState.*;
+import static io.github.vocabhunter.analysis.marked.WordState.KNOWN;
+import static io.github.vocabhunter.analysis.marked.WordState.UNKNOWN;
+import static io.github.vocabhunter.analysis.marked.WordState.UNSEEN;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 

@@ -21,8 +21,17 @@ import org.slf4j.LoggerFactory;
 import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
-import static javafx.beans.binding.Bindings.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_ACTION_ABOUT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_ACTION_EXIT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_ACTION_EXPORT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_ACTION_NEW;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_ACTION_OPEN;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_ACTION_SAVE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.STATUS_MARKED_PERCENTAGE;
+import static javafx.beans.binding.Bindings.and;
+import static javafx.beans.binding.Bindings.divide;
+import static javafx.beans.binding.Bindings.not;
+import static javafx.beans.binding.Bindings.when;
 
 @Singleton
 public class StatusManagerImpl implements StatusManager {

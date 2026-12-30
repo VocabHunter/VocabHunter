@@ -10,8 +10,12 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import org.controlsfx.glyphfont.FontAwesome.Glyph;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
-import static org.controlsfx.glyphfont.FontAwesome.Glyph.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_MAIN_LISTS_TYPE_BOTH;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_MAIN_LISTS_TYPE_KNOWN;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_MAIN_LISTS_TYPE_LIST;
+import static org.controlsfx.glyphfont.FontAwesome.Glyph.CHECK_CIRCLE;
+import static org.controlsfx.glyphfont.FontAwesome.Glyph.TABLE;
+import static org.controlsfx.glyphfont.FontAwesome.Glyph.TIMES_CIRCLE;
 
 public enum FilterFileModeView {
     SESSION_KNOWN(FILTER_MAIN_LISTS_TYPE_KNOWN, null, CHECK_CIRCLE, null, "filterKnownIcon"),

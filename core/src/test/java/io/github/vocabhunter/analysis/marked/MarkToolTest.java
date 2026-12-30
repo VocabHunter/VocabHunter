@@ -12,8 +12,12 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Set;
 
-import static io.github.vocabhunter.analysis.marked.WordState.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static io.github.vocabhunter.analysis.marked.WordState.KNOWN;
+import static io.github.vocabhunter.analysis.marked.WordState.UNKNOWN;
+import static io.github.vocabhunter.analysis.marked.WordState.UNSEEN;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class MarkToolTest {
     private final List<MarkedWord> allWords = List.of(

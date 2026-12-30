@@ -15,7 +15,10 @@ import java.nio.file.Path;
 import java.util.function.Function;
 
 import static io.github.vocabhunter.test.core.TestResourceTool.resourcePath;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class FileStreamerTest {
     private static final String FILE_EMPTY = "empty.txt";

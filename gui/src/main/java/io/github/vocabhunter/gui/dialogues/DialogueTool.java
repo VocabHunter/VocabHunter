@@ -19,7 +19,15 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_EXPORT_DETAILS;
+import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_EXPORT_TITLE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_OPEN_DETAILS;
+import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_OPEN_TITLE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_SAVE_DETAILS;
+import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_SAVE_TITLE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_ERROR_ALL;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_ERROR_DISABLED;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_ERROR_TITLE;
 
 @Singleton
 public class DialogueTool {

@@ -6,7 +6,11 @@ package io.github.vocabhunter.gui.dialogues;
 
 import io.github.vocabhunter.gui.i18n.I18nKey;
 
-import static io.github.vocabhunter.gui.i18n.I18nKey.*;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_EXCLUDE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_EXPORT;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_NEW;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_OPEN;
+import static io.github.vocabhunter.gui.i18n.I18nKey.FILE_SAVE;
 
 public enum FileDialogueType {
     NEW_SESSION(FILE_NEW),

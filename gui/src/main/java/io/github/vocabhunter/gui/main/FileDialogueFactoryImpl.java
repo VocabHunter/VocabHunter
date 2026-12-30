@@ -15,8 +15,14 @@ import jakarta.inject.Singleton;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
-import static io.github.vocabhunter.gui.dialogues.FileDialogueType.*;
-import static io.github.vocabhunter.gui.dialogues.FileFormatType.*;
+import static io.github.vocabhunter.gui.dialogues.FileDialogueType.EXPORT_SELECTION;
+import static io.github.vocabhunter.gui.dialogues.FileDialogueType.OPEN_SESSION;
+import static io.github.vocabhunter.gui.dialogues.FileDialogueType.OPEN_WORD_LIST;
+import static io.github.vocabhunter.gui.dialogues.FileDialogueType.SAVE_SESSION;
+import static io.github.vocabhunter.gui.dialogues.FileFormatType.TYPES_EXPORTS;
+import static io.github.vocabhunter.gui.dialogues.FileFormatType.TYPES_INPUT_DOCUMENTS;
+import static io.github.vocabhunter.gui.dialogues.FileFormatType.TYPES_SESSIONS;
+import static io.github.vocabhunter.gui.dialogues.FileFormatType.TYPES_WORD_GRIDS;
 
 @Singleton
 public class FileDialogueFactoryImpl implements FileDialogueFactory {
