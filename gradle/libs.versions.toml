@@ -9,7 +9,7 @@ spotbugs = "4.10.5"
 tika = "4.3.0"
 
 [libraries]
-# No module uses checkstyle or pmd-java. They let Dependabot see the versions of the tools.
+# No module uses checkstyle, pmd-java or spotbugs-annotations. They let Dependabot see the versions of the tools.
 apache-poi = { module = "org.apache.poi:poi", version.ref = "poi" }
 apache-poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
 apache-poi-ooxml-lite = { module = "org.apache.poi:poi-ooxml-lite", version.ref = "poi" }

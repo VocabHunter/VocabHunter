@@ -66,6 +66,7 @@ subprojects {
         testImplementation rootProject.libs.mockito.junit.jupiter
         testRuntimeOnly rootProject.libs.junit.platform.launcher
         runtimeOnly rootProject.libs.logback.classic
+        pmdAux files(javaToolchains.launcherFor(java.toolchain).map { it.metadata.installationPath.file('lib/jrt-fs.jar') })
     }
 
     tasks.withType(Test).configureEach {
@@ -76,6 +77,7 @@ subprojects {
         toolVersion = rootProject.libs.versions.pmd.get()
         ruleSetFiles = files("$rootProject.projectDir/config/pmd/ruleset.xml")
         ruleSets = []
+        consoleOutput = true
     }
 
     checkstyle {
@@ -91,6 +93,7 @@ subprojects {
     }
 
     tasks.withType(SpotBugsTask).configureEach {
+        extraArgs.addAll('-longBugCodes', '-sortByClass')
         reports {
             create('html') {
                 required = true

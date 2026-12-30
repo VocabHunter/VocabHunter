@@ -26,7 +26,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - run: ./gradlew clean build jacocoTestReport installerTest
+      - run: ./gradlew clean build jacocoTestReport installerTest --continue
 
       - name: Upload test results
         if: ${{ !cancelled() }}
@@ -35,6 +35,18 @@ jobs:
           name: test-results
           path: '**/build/test-results/**/*.xml'
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload analysis reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: analysis-reports
+          path: |
+            **/build/reports/pmd/
+            **/build/reports/spotbugs/
+            **/build/reports/checkstyle/
+          if-no-files-found: ignore
           retention-days: 30
 
       - name: SonarCloud authentication
