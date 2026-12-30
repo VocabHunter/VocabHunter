@@ -34,10 +34,9 @@ public class UseListCell extends TextFieldListCell<String> {
     }
 
     private TextFlow flow(final String word, final String use) {
-        Text[] texts = new WordUseTool(word, use)
-                .stream()
-                .map(s -> text(word, s))
-                .toArray(Text[]::new);
+        Text[] texts = WordUseTool.split(word, use).stream()
+            .map(s -> text(word, s))
+            .toArray(Text[]::new);
 
         return new TextFlow(texts);
     }
