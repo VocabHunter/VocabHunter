@@ -9,10 +9,9 @@ import io.github.vocabhunter.analysis.grid.GridLine;
 import io.github.vocabhunter.analysis.grid.TextGrid;
 import io.github.vocabhunter.analysis.grid.TextGridManager;
 import io.github.vocabhunter.gui.common.ColumnNameTool;
-import io.github.vocabhunter.gui.dialogues.FileDialogue;
+import io.github.vocabhunter.gui.dialogues.FileChoice;
 import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
-import io.github.vocabhunter.gui.dialogues.FileFormatType;
 import io.github.vocabhunter.gui.i18n.I18nManager;
 import io.github.vocabhunter.gui.model.FilterFileMode;
 import io.github.vocabhunter.gui.model.FilterFileModel;
@@ -113,20 +112,19 @@ public class FilterGridController extends AbstractFilterController<FilterGridMod
 
     @Override
     protected void changeFile(final Stage stage, final FileDialogueFactory factory, final FilterGridModel filterModel) {
-        FileDialogue dialogue = factory.create(FileDialogueType.OPEN_WORD_LIST, stage);
+        factory.create(FileDialogueType.OPEN_WORD_LIST, stage)
+            .chooseFile()
+            .ifPresent(choice -> replaceFile(choice, filterModel));
+    }
 
-        dialogue.showChooser();
+    private void replaceFile(final FileChoice choice, final FilterGridModel filterModel) {
+        Path file = choice.file();
+        FilterFileMode mode = FileFormatTypeTool.getMode(choice.type());
+        TextGrid grid = readGrid(file, mode);
 
-        if (dialogue.isFileSelected()) {
-            Path file = dialogue.getSelectedFile();
-            FileFormatType format = dialogue.getFileFormatType();
-            FilterFileMode mode = FileFormatTypeTool.getMode(format);
-            TextGrid grid = readGrid(file, mode);
-
-            unbindCheckboxes(filterModel);
-            filterModel.replaceContent(file, grid, mode, FilterGridModel.DEFAULT_COLUMNS);
-            setupColumnsAndCheckBoxes(filterModel);
-        }
+        unbindCheckboxes(filterModel);
+        filterModel.replaceContent(file, grid, mode, FilterGridModel.DEFAULT_COLUMNS);
+        setupColumnsAndCheckBoxes(filterModel);
     }
 
     private TextGrid readGrid(final Path file, final FilterFileMode mode) {

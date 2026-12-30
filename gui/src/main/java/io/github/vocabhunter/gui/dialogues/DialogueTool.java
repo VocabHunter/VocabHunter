@@ -4,6 +4,7 @@
 
 package io.github.vocabhunter.gui.dialogues;
 
+import io.github.vocabhunter.analysis.session.FileNameTool;
 import io.github.vocabhunter.gui.i18n.I18nKey;
 import io.github.vocabhunter.gui.i18n.I18nManager;
 import jakarta.inject.Inject;
@@ -28,6 +29,7 @@ import static io.github.vocabhunter.gui.i18n.I18nKey.ERROR_SESSION_SAVE_TITLE;
 import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_ERROR_ALL;
 import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_ERROR_DISABLED;
 import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_ERROR_TITLE;
+import static io.github.vocabhunter.gui.i18n.I18nKey.MAIN_WINDOW_UNTITLED;
 
 @Singleton
 public class DialogueTool {
@@ -87,6 +89,10 @@ public class DialogueTool {
     }
 
     public UnsavedChangesDialogue unsavedChangesDialogue(final Path file) {
-        return new UnsavedChangesDialogue(file, i18nManager);
+        return new UnsavedChangesDialogue(FileNameTool.filename(file), i18nManager);
+    }
+
+    public UnsavedChangesDialogue untitledUnsavedChangesDialogue() {
+        return new UnsavedChangesDialogue(i18nManager.text(MAIN_WINDOW_UNTITLED), i18nManager);
     }
 }

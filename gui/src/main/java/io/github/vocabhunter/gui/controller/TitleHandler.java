@@ -4,6 +4,7 @@
 
 package io.github.vocabhunter.gui.controller;
 
+import io.github.vocabhunter.analysis.session.FileNameTool;
 import io.github.vocabhunter.gui.i18n.I18nKey;
 import io.github.vocabhunter.gui.i18n.I18nManager;
 import io.github.vocabhunter.gui.model.MainModel;
@@ -40,11 +41,11 @@ public class TitleHandler {
         StringBuilder title = new StringBuilder(TITLE_BUFFER_SIZE);
 
         if (model.isSessionOpen()) {
-            if (model.hasSessionFile()) {
-                title.append(model.getSessionFile().getFileName());
-            } else {
-                title.append(i18nManager.text(I18nKey.MAIN_WINDOW_UNTITLED));
-            }
+            String filename = model.getSessionFile()
+                .map(FileNameTool::filename)
+                .orElseGet(() -> i18nManager.text(I18nKey.MAIN_WINDOW_UNTITLED));
+
+            title.append(filename);
 
             String documentName = model.getDocumentName();
 

@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 public class BaseSettingsManager<T> {
     private static final Logger LOG = LoggerFactory.getLogger(BaseSettingsManager.class);
@@ -29,27 +30,31 @@ public class BaseSettingsManager<T> {
     }
 
     protected T readSettings() {
-        T result = readSettingsIfAvailable();
-
-        if (result == null) {
-            FileTool.writeMinimalJson(settingsFile, "Unable to save settings file '%s'");
-            result = readSettingsIfAvailable();
-        }
-
-        return result;
+        return readSettingsIfAvailable()
+            .orElseGet(this::createSettings);
     }
 
-    private T readSettingsIfAvailable() {
+    private T createSettings() {
+        FileTool.writeMinimalJson(settingsFile, "Unable to save settings file '%s'");
+
+        return readSettingsFile();
+    }
+
+    private T readSettingsFile() {
+        return FileTool.readFromJson(beanClass, settingsFile, "Unable to load settings file '%s'");
+    }
+
+    private Optional<T> readSettingsIfAvailable() {
         try {
             if (Files.isRegularFile(settingsFile)) {
-                return FileTool.readFromJson(beanClass, settingsFile, "Unable to load settings file '%s'");
+                return Optional.ofNullable(readSettingsFile());
             } else {
-                return null;
+                return Optional.empty();
             }
         } catch (final Exception e) {
             LOG.error("Discarding unreadable settings file '{}'", settingsFile, e);
 
-            return null;
+            return Optional.empty();
         }
     }
 

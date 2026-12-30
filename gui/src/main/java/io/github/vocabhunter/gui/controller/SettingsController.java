@@ -5,10 +5,9 @@
 package io.github.vocabhunter.gui.controller;
 
 import io.github.vocabhunter.analysis.settings.ListedFile;
-import io.github.vocabhunter.gui.dialogues.FileDialogue;
+import io.github.vocabhunter.gui.dialogues.FileChoice;
 import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
-import io.github.vocabhunter.gui.dialogues.FileFormatType;
 import io.github.vocabhunter.gui.i18n.I18nManager;
 import io.github.vocabhunter.gui.model.FilterFileListModel;
 import io.github.vocabhunter.gui.model.FilterFileMode;
@@ -123,29 +122,28 @@ public class SettingsController {
     }
 
     private void processAddGridFile() {
-        FileDialogue dialogue = factory.create(FileDialogueType.OPEN_WORD_LIST, stage);
+        factory.create(FileDialogueType.OPEN_WORD_LIST, stage)
+            .chooseFile()
+            .ifPresent(this::addGridFile);
+    }
 
-        dialogue.showChooser();
+    private void addGridFile(final FileChoice choice) {
+        FilterFileMode mode = FileFormatTypeTool.getMode(choice.type());
+        FilterFileModel fileModel = new FilterFileModel(choice.file(), mode, FilterGridModel.DEFAULT_COLUMNS);
 
-        if (dialogue.isFileSelected()) {
-            FileFormatType format = dialogue.getFileFormatType();
-            FilterFileMode mode = FileFormatTypeTool.getMode(format);
-            FilterFileModel fileModel = new FilterFileModel(dialogue.getSelectedFile(), mode, FilterGridModel.DEFAULT_COLUMNS);
-
-            showHandler(filterGridHandler, fileModel);
-        }
+        showHandler(filterGridHandler, fileModel);
     }
 
     private void processAddSessionFile() {
-        FileDialogue dialogue = factory.create(FileDialogueType.OPEN_SESSION, stage);
+        factory.create(FileDialogueType.OPEN_SESSION, stage)
+            .chooseFile()
+            .ifPresent(this::addSessionFile);
+    }
 
-        dialogue.showChooser();
+    private void addSessionFile(final FileChoice choice) {
+        FilterFileModel fileModel = new FilterFileModel(choice.file(), FilterFileMode.SESSION_KNOWN);
 
-        if (dialogue.isFileSelected()) {
-            FilterFileModel fileModel = new FilterFileModel(dialogue.getSelectedFile(), FilterFileMode.SESSION_KNOWN);
-
-            showHandler(filterSessionHandler, fileModel);
-        }
+        showHandler(filterSessionHandler, fileModel);
     }
 
     private void showHandler(final BaseFilterHandler<?> handler, final FilterFileModel fileModel) {

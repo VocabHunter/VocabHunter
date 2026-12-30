@@ -6,7 +6,7 @@ package io.github.vocabhunter.gui.controller;
 
 import io.github.vocabhunter.analysis.marked.MarkedWord;
 import io.github.vocabhunter.analysis.session.SessionWordsTool;
-import io.github.vocabhunter.gui.dialogues.FileDialogue;
+import io.github.vocabhunter.gui.dialogues.FileChoice;
 import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
 import io.github.vocabhunter.gui.i18n.I18nManager;
@@ -118,16 +118,16 @@ public class FilterSessionController extends AbstractFilterController<FilterSess
 
     @Override
     protected void changeFile(final Stage stage, final FileDialogueFactory factory, final FilterSessionModel filterModel) {
-        FileDialogue dialogue = factory.create(FileDialogueType.OPEN_SESSION, stage);
+        factory.create(FileDialogueType.OPEN_SESSION, stage)
+            .chooseFile()
+            .ifPresent(choice -> replaceFile(choice, filterModel));
+    }
 
-        dialogue.showChooser();
+    private void replaceFile(final FileChoice choice, final FilterSessionModel filterModel) {
+        Path file = choice.file();
+        List<? extends MarkedWord> words = sessionWordsTool.readMarkedWords(file);
 
-        if (dialogue.isFileSelected()) {
-            Path file = dialogue.getSelectedFile();
-            List<? extends MarkedWord> words = sessionWordsTool.readMarkedWords(file);
-
-            filterModel.replaceContent(file, words);
-            buttonKnown.setSelected(true);
-        }
+        filterModel.replaceContent(file, words);
+        buttonKnown.setSelected(true);
     }
 }

@@ -15,6 +15,7 @@ import io.github.vocabhunter.analysis.settings.FileListManagerImpl;
 import io.github.vocabhunter.gui.common.GuiTaskHandler;
 import io.github.vocabhunter.gui.common.GuiTaskHandlerForTesting;
 import io.github.vocabhunter.gui.common.Placement;
+import io.github.vocabhunter.gui.dialogues.FileChoice;
 import io.github.vocabhunter.gui.dialogues.FileDialogue;
 import io.github.vocabhunter.gui.dialogues.FileDialogueFactory;
 import io.github.vocabhunter.gui.dialogues.FileDialogueType;
@@ -43,6 +44,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 import static io.github.vocabhunter.gui.main.GuiTestConstants.WINDOW_HEIGHT;
@@ -53,7 +55,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.eq;
-import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.testfx.api.FxToolkit.registerPrimaryStage;
@@ -132,9 +133,7 @@ public class GuiTest implements GuiTestValidator {
     @Override
     public void setUpFileDialogue(final FileDialogueType dialogueType, final FileFormatType fileType, final Path file) {
         when(fileDialogueFactory.create(eq(dialogueType), any(Stage.class))).thenReturn(fileDialogue);
-        when(fileDialogue.isFileSelected()).thenReturn(true);
-        when(fileDialogue.getSelectedFile()).thenReturn(file);
-        lenient().when(fileDialogue.getFileFormatType()).thenReturn(fileType);
+        when(fileDialogue.chooseFile()).thenReturn(Optional.of(new FileChoice(file, fileType)));
     }
 
     @Test

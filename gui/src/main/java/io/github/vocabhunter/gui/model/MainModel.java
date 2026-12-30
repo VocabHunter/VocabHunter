@@ -46,15 +46,15 @@ public class MainModel {
     private WordFilter filter;
 
     public void clearSessionModel() {
-        resetSessionModel(null, null, null, false);
+        resetSessionModel(null, null, false);
         selectionAvailable.setValue(false);
         editMode.setValue(true);
         documentName.setValue(null);
         changesSaved.setValue(true);
     }
 
-    public void replaceSessionModel(final SessionState sessionState, final SessionModel sessionModel, final Path sessionFile) {
-        resetSessionModel(sessionState, sessionModel, sessionFile, true);
+    public void replaceSessionModel(final SessionState sessionState, final SessionModel sessionModel) {
+        resetSessionModel(sessionState, sessionModel, true);
         selectionAvailable.bind(isNotEmpty(sessionModel.getSelectedWords()));
         editMode.bindBidirectional(sessionModel.editableProperty());
         sessionModel.filterSettingsProperty().bindBidirectional(filterSettings);
@@ -63,12 +63,12 @@ public class MainModel {
         changesSaved.bindBidirectional(sessionModel.changesSavedProperty());
     }
 
-    private void resetSessionModel(final SessionState sessionState, final SessionModel sessionModel, final Path sessionFile, final boolean isSessionOpen) {
+    private void resetSessionModel(final SessionState sessionState, final SessionModel sessionModel, final boolean isSessionOpen) {
         unbindOldSession();
 
         this.sessionState = sessionState;
         this.sessionModel = sessionModel;
-        this.sessionFile.set(sessionFile);
+        sessionFile.set(null);
         sessionOpen.set(isSessionOpen);
     }
 
@@ -167,12 +167,8 @@ public class MainModel {
         this.sessionFile.set(sessionFile);
     }
 
-    public boolean hasSessionFile() {
-        return sessionFile.getValue() != null;
-    }
-
-    public Path getSessionFile() {
-        return sessionFile.get();
+    public Optional<Path> getSessionFile() {
+        return Optional.ofNullable(sessionFile.get());
     }
 
     public Optional<SessionState> getSessionState() {

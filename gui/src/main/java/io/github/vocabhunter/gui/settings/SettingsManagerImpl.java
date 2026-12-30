@@ -33,7 +33,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<VocabHunterSettings
 
     @Override
     public void setDocumentsPath(final Path path) {
-        setPath(VocabHunterSettings::setDocumentsPath, path);
+        setValue(VocabHunterSettings::setDocumentsPath, path);
     }
 
     @Override
@@ -43,7 +43,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<VocabHunterSettings
 
     @Override
     public void setSessionsPath(final Path path) {
-        setPath(VocabHunterSettings::setSessionsPath, path);
+        setValue(VocabHunterSettings::setSessionsPath, path);
     }
 
     @Override
@@ -53,7 +53,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<VocabHunterSettings
 
     @Override
     public void setExportPath(final Path path) {
-        setPath(VocabHunterSettings::setExportPath, path);
+        setValue(VocabHunterSettings::setExportPath, path);
     }
 
     @Override
@@ -63,7 +63,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<VocabHunterSettings
 
     @Override
     public void setWordListPath(final Path path) {
-        setPath(VocabHunterSettings::setWordListPath, path);
+        setValue(VocabHunterSettings::setWordListPath, path);
     }
 
     @Override
@@ -134,20 +134,12 @@ public class SettingsManagerImpl extends BaseSettingsManager<VocabHunterSettings
     }
 
     private Path getPath(final Function<VocabHunterSettings, Path> getter) {
-        VocabHunterSettings settings = readSettings();
-        Path path = getter.apply(settings);
+        Path path = getValue(getter);
 
         if (path != null && Files.isDirectory(path)) {
             return path;
+        } else {
+            return Path.of(System.getProperty("user.home"));
         }
-
-        return Path.of(System.getProperty("user.home"));
-    }
-
-    private void setPath(final BiConsumer<VocabHunterSettings, Path> setter, final Path path) {
-        VocabHunterSettings settings = readSettings();
-
-        setter.accept(settings, path);
-        writeSettings(settings);
     }
 }
