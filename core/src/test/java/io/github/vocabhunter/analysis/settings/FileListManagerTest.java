@@ -6,7 +6,6 @@ package io.github.vocabhunter.analysis.settings;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -91,7 +90,6 @@ public class FileListManagerTest {
     }
 
     @Test
-    @SuppressFBWarnings("VA_FORMAT_STRING_USES_NEWLINE")
     public void testSavedFormat() throws Exception {
         String json = JSON_TEMPLATE.formatted(file1.file().toUri(), file2.file().toUri(), file3.file().toUri());
         JsonNode expected = MAPPER.readTree(json);

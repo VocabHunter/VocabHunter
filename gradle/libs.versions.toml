@@ -1,5 +1,5 @@
 [versions]
-checkstyle = "14.5.0"
+checkstyle = "14.6.0"
 jacoco = "0.8.16"
 javafx = "27.0.1.1"
 pmd = "7.30.0"
@@ -9,9 +9,11 @@ spotbugs = "4.10.5"
 tika = "4.3.0"
 
 [libraries]
+# No module uses checkstyle, pmd-java or spotbugs-annotations. They let Dependabot see the versions of the tools.
 apache-poi = { module = "org.apache.poi:poi", version.ref = "poi" }
 apache-poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
 apache-poi-ooxml-lite = { module = "org.apache.poi:poi-ooxml-lite", version.ref = "poi" }
+checkstyle = { module = "com.puppycrawl.tools:checkstyle", version.ref = "checkstyle" }
 commons-io = { module = "commons-io:commons-io", version = "2.22.0" }
 commons-lang3 = { module = "org.apache.commons:commons-lang3", version = "3.22.0" }
 controlsfx = { module = "org.controlsfx:controlsfx", version = "11.2.7" }
@@ -26,6 +28,7 @@ junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.6.10" }
 mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version = "5.25.0" }
+pmd-java = { module = "net.sourceforge.pmd:pmd-java", version.ref = "pmd" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", version.ref = "spotbugs" }
 testfx-core = { module = "org.testfx:testfx-core", version = "4.0.18" }

@@ -5,11 +5,28 @@ updates:
     schedule:
       interval: "daily"
     open-pull-requests-limit: 10
+    ignore:
+      # Gradle cannot tell PMD 7.31 which Java version to check:
+      # https://github.com/gradle/gradle/issues/37158
+      - dependency-name: "net.sourceforge.pmd:pmd-java"
     groups:
+      # Use exact names here, and repeat them under exclude-patterns below.
+      # Dependabot prefers a group with no patterns to one with a wildcard.
+      analysis-tools:
+        patterns:
+          - "com.github.spotbugs"
+          - "com.github.spotbugs:spotbugs-annotations"
+          - "com.puppycrawl.tools:checkstyle"
+          - "net.sourceforge.pmd:pmd-java"
       minor-and-patch:
         update-types:
           - "minor"
           - "patch"
+        exclude-patterns:
+          - "com.github.spotbugs"
+          - "com.github.spotbugs:spotbugs-annotations"
+          - "com.puppycrawl.tools:checkstyle"
+          - "net.sourceforge.pmd:pmd-java"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

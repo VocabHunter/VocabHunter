@@ -20,12 +20,10 @@ dependencies {
     implementation(libs.tika.parsers) {
         exclude group: 'commons-logging', module: 'commons-logging'
     }
-    implementation libs.spotbugs.annotations
 
     runtimeOnly libs.apache.poi.ooxml
     runtimeOnly libs.apache.poi.ooxml.lite
 
-    testFixturesApi libs.spotbugs.annotations
     testFixturesImplementation platform(libs.junit.bom)
     testFixturesImplementation libs.junit.jupiter
 }

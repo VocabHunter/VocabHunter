@@ -7,5 +7,9 @@
     <Bug pattern="EI_EXPOSE_REP"/>
     <Bug pattern="EI_EXPOSE_REP2"/>
     <Bug pattern="CT_CONSTRUCTOR_THROW"/>
-    <Bug pattern="US_USELESS_SUPPRESSION_ON_METHOD"/>
+    <!-- SpotBugs cannot tell a text block from \n, and the test templates need \n on every platform. -->
+    <Match>
+        <Class name="~.*\.FileListManagerTest"/>
+        <Bug pattern="VA_FORMAT_STRING_USES_NEWLINE"/>
+    </Match>
 </FindBugsFilter>
