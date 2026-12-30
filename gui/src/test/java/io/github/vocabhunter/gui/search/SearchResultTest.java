@@ -8,7 +8,6 @@ import io.github.vocabhunter.gui.common.TestSequencedWord;
 import io.github.vocabhunter.test.core.AbstractBeanTest;
 
 public class SearchResultTest extends AbstractBeanTest<SearchResult<TestSequencedWord>> {
-
     @Override
     protected SearchResult<TestSequencedWord> buildPrimary() {
         return new SearchResult<>("", null, null, null, true);

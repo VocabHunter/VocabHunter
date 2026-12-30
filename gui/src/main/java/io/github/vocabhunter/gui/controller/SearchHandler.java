@@ -43,7 +43,6 @@ public class SearchHandler {
         this.searcher = new Searcher<>(i18nManager, SearchTool::matchMaker);
     }
 
-
     public void prepare() {
         searchModel = new SearchModel<>(controls.searchFieldTextProperty(), model.currentWordProperty(), model.getWordList());
         controls.bindMatchText(searchModel.matchDescriptionProperty());

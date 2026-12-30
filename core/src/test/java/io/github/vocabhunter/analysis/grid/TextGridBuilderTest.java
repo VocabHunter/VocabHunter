@@ -17,7 +17,6 @@ import static io.github.vocabhunter.test.analysis.grid.GridTestTool.unnormalised
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TextGridBuilderTest {
-
     private final TextGridBuilder target = new TextGridBuilderImpl();
 
     @Test

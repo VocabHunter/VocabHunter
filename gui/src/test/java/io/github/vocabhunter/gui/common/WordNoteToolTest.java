@@ -10,7 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class WordNoteToolTest {
+public class WordNoteToolTest {
     @ParameterizedTest
     @CsvSource({
         // Empties and nulls

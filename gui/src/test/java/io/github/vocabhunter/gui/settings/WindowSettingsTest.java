@@ -7,7 +7,6 @@ package io.github.vocabhunter.gui.settings;
 import io.github.vocabhunter.test.core.AbstractBeanTest;
 
 public class WindowSettingsTest extends AbstractBeanTest<WindowSettings> {
-
     @Override
     protected WindowSettings buildPrimary() {
         return new WindowSettings();
