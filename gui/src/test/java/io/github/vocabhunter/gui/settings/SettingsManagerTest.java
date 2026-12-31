@@ -7,6 +7,8 @@ package io.github.vocabhunter.gui.settings;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,13 +35,15 @@ public class SettingsManagerTest {
     @TempDir
     private Path directory;
 
+    private Path settingsFile;
+
     private Path dummyPath;
 
     private SettingsManager target;
 
     @BeforeEach
     public void setUp() {
-        Path settingsFile = directory.resolve(SETTINGS_JSON);
+        settingsFile = directory.resolve(SETTINGS_JSON);
         dummyPath = directory.resolve("dummy");
         target = new SettingsManagerImpl(settingsFile);
     }
@@ -156,6 +160,14 @@ public class SettingsManagerTest {
     @Test
     public void testUpdateLocale() {
         validateOptional(target::getLocale, target::setLocale, SPANISH);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "{", "null"})
+    public void testUnreadableSettings(final String json) throws Exception {
+        Files.writeString(settingsFile, json);
+
+        validateGetDefaultPath(target::getSessionsPath);
     }
 
     private void validateGetDefaultPath(final Supplier<Path> getter) {

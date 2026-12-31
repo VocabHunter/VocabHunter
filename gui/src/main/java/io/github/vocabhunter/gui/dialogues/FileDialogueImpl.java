@@ -13,6 +13,7 @@ import javafx.stage.Window;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -34,8 +35,6 @@ public class FileDialogueImpl implements FileDialogue {
 
     private final BiConsumer<SettingsManager, Path> pathSetter;
 
-    private FileChoice selected;
-
     public FileDialogueImpl(final I18nManager i18nManager, final FileDialogueType type, final Window window, final SettingsManager settingsManager,
                             final List<FileFormatType> formats, final BiFunction<FileChooser, Window, File> openFunction, final Function<SettingsManager, Path> pathGetter,
                             final BiConsumer<SettingsManager, Path> pathSetter) {
@@ -52,7 +51,7 @@ public class FileDialogueImpl implements FileDialogue {
     }
 
     @Override
-    public void showChooser() {
+    public Optional<FileChoice> chooseFile() {
         FileChooser chooser = new FileChooser();
 
         chooser.setTitle(i18nManager.text(type.getTitleKey()));
@@ -60,14 +59,14 @@ public class FileDialogueImpl implements FileDialogue {
         File initialDirectory = pathGetter.apply(this.settingsManager).toFile();
         chooser.setInitialDirectory(initialDirectory);
 
-        selected = showChooser(chooser);
+        return showChooser(chooser);
     }
 
-    private FileChoice showChooser(final FileChooser chooser) {
+    private Optional<FileChoice> showChooser(final FileChooser chooser) {
         File result = openFunction.apply(chooser, window);
 
         if (result == null) {
-            return null;
+            return Optional.empty();
         } else {
             Path file = result.toPath();
             ExtensionFilter extensionFilter = chooser.getSelectedExtensionFilter();
@@ -75,22 +74,7 @@ public class FileDialogueImpl implements FileDialogue {
 
             pathSetter.accept(this.settingsManager, file.getParent());
 
-            return new FileChoice(file, chosenType);
+            return Optional.of(new FileChoice(file, chosenType));
         }
-    }
-
-    @Override
-    public boolean isFileSelected() {
-        return selected != null;
-    }
-
-    @Override
-    public Path getSelectedFile() {
-        return selected.file();
-    }
-
-    @Override
-    public FileFormatType getFileFormatType() {
-        return selected.type();
     }
 }
