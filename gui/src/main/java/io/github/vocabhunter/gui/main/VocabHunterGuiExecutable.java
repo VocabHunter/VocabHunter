@@ -21,7 +21,7 @@ import static io.github.vocabhunter.gui.main.ExecutableLogTool.logShutdown;
 import static io.github.vocabhunter.gui.main.ExecutableLogTool.logStartup;
 import static io.github.vocabhunter.gui.main.ExecutableLogTool.logSystemDetails;
 
-public class VocabHunterGuiExecutable extends Application {
+public final class VocabHunterGuiExecutable extends Application {
     private static final long STARTUP_NANOS = System.nanoTime();
 
     private static Collection<Module> modules;
@@ -57,7 +57,7 @@ public class VocabHunterGuiExecutable extends Application {
         SLF4JBridgeHandler.install();
     }
 
-    protected static void runApp(final String[] args, final Consumer<String[]> launcher, final Module... modules) {
+    static void runApp(final String[] args, final Consumer<String[]> launcher, final Module... modules) {
         logStartup();
         try {
             logSystemDetails();

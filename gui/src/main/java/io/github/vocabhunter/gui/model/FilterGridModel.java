@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class FilterGridModel extends AbstractFilterModel {
+public final class FilterGridModel extends AbstractFilterModel {
     public static final Set<Integer> DEFAULT_COLUMNS = Set.of(0);
 
     private final ObservableList<GridLine> lines = FXCollections.observableArrayList();

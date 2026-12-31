@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -38,10 +39,17 @@ public class FileToolTest {
     }
 
     @Test
-    public void testEnsureDirectoryExistsWithDirectory() {
-        FileTool.ensureDirectoryExists(existingFile, ERROR_TEMPLATE);
+    public void testEnsureDirectoryExists() {
+        Path newDirectory = directory.resolve("parent").resolve("child");
 
-        assertTrue(Files.isDirectory(directory));
+        FileTool.ensureDirectoryExists(newDirectory.resolve("file"), ERROR_TEMPLATE);
+
+        assertTrue(Files.isDirectory(newDirectory));
+    }
+
+    @Test
+    public void testEnsureDirectoryExistsWithDirectory() {
+        assertDoesNotThrow(() -> FileTool.ensureDirectoryExists(existingFile, ERROR_TEMPLATE));
     }
 
     @Test
@@ -54,7 +62,8 @@ public class FileToolTest {
     @Test
     public void testEnsureDirectoryExistsWithoutBase() {
         Path file = Path.of("file");
-        FileTool.ensureDirectoryExists(file, ERROR_TEMPLATE);
+
+        assertDoesNotThrow(() -> FileTool.ensureDirectoryExists(file, ERROR_TEMPLATE));
     }
 
     @Test

@@ -59,8 +59,13 @@ public class GuiTaskHandlerTest {
     @Test
     public void testPauseThenExecuteOnGuiThread() {
         target.pauseThenExecuteOnGuiThread(task);
-        verify(executorService).execute(captor.capture());
-        captor.getValue().run();
+        captureBackgroundTask().run();
         verify(guiThreadRunner).accept(task);
+    }
+
+    private Runnable captureBackgroundTask() {
+        verify(executorService).execute(captor.capture());
+
+        return captor.getValue();
     }
 }

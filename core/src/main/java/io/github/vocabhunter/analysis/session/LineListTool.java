@@ -12,7 +12,7 @@ import java.util.stream.IntStream;
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.toUnmodifiableMap;
 
-public class LineListTool<T> {
+public final class LineListTool<T> {
     private final List<String> lines;
 
     private final Map<String, Integer> indices;

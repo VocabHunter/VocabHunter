@@ -4,6 +4,8 @@
 
 package io.github.vocabhunter.gui.common;
 
+import org.apache.commons.lang3.StringUtils;
+
 import java.util.Objects;
 
 public final class GuiNoteTool {
@@ -16,7 +18,7 @@ public final class GuiNoteTool {
     }
 
     public static String fromGuiNote(final String note) {
-        if ("".equals(note)) {
+        if (StringUtils.isEmpty(note)) {
             return null;
         } else {
             return note;

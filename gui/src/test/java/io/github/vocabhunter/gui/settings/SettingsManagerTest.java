@@ -10,6 +10,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
@@ -22,8 +23,6 @@ import static io.github.vocabhunter.gui.settings.VocabHunterSettings.DEFAULT_ALL
 import static io.github.vocabhunter.gui.settings.VocabHunterSettings.DEFAULT_MINIMUM_LETTERS;
 import static io.github.vocabhunter.gui.settings.VocabHunterSettings.DEFAULT_MINIMUM_OCCURRENCES;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SettingsManagerTest {
     private static final int UPDATE_INT_VALUE = 12_345;
@@ -130,11 +129,8 @@ public class SettingsManagerTest {
 
     @Test
     public void testUpdateAllowInitialCapitals() {
-        target.setAllowInitialCapitals(false);
-        assertFalse(target.isAllowInitialCapitals(), "Disallow initial capital");
-
-        target.setAllowInitialCapitals(true);
-        assertTrue(target.isAllowInitialCapitals(), "Allow initial capital");
+        validate(target::isAllowInitialCapitals, target::setAllowInitialCapitals, false, false);
+        validate(target::isAllowInitialCapitals, target::setAllowInitialCapitals, true, true);
     }
 
     @Test
@@ -176,7 +172,7 @@ public class SettingsManagerTest {
         assertEquals(home, path, "Default path");
     }
 
-    private void validateUpdatePath(final Supplier<Path> getter, final Consumer<Path> setter) throws Exception {
+    private void validateUpdatePath(final Supplier<Path> getter, final Consumer<Path> setter) throws IOException {
         Files.createDirectories(dummyPath);
         validate(getter, setter, dummyPath);
     }

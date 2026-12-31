@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -56,7 +57,7 @@ public class SelectionExportToolTest {
         validate(state, true, "In1\tSimple Note", "In2\tLine 1", "\tLine 2", "In3", "In4\tSpaced Note", "In5\tLine 1", "", "\tLine 3", "In6");
     }
 
-    private void validate(final SessionState state, final boolean isNoteIncluded, final String... expected) throws Exception {
+    private void validate(final SessionState state, final boolean isNoteIncluded, final String... expected) throws IOException {
         SelectionExportTool.exportSelection(state, file, isNoteIncluded);
 
         List<String> actual = Files.readAllLines(file);

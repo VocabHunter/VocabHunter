@@ -6,11 +6,14 @@ package io.github.vocabhunter.analysis.session;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.github.vocabhunter.analysis.core.VocabHunterException;
 import io.github.vocabhunter.analysis.marked.WordState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,6 +46,18 @@ public class SessionSerialiserTest {
             }
           ],
           "lines": ["Use 1", "Use 2", "Use 3", "Use 4"]
+        }
+        """;
+
+    private static final String MISSING_USES_JSON = """
+        {
+          "name": "Missing uses",
+          "orderedUses": [
+            {
+              "wordIdentifier": "Word1",
+              "state": "KNOWN"
+            }
+          ]
         }
         """;
 
@@ -104,6 +119,20 @@ public class SessionSerialiserTest {
         JsonNode actual = MAPPER.readTree(file.toFile());
 
         assertEquals(expected, actual, "Saved format");
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 3})
+    public void testMissingUses(final int formatVersion) throws Exception {
+        ObjectNode json = (ObjectNode) MAPPER.readTree(MISSING_USES_JSON);
+
+        json.put("formatVersion", formatVersion);
+        MAPPER.writeValue(file.toFile(), json);
+
+        SessionState read = SessionSerialiser.read(file).getState();
+        SessionWord expected = word("Word1", WordState.KNOWN, 0, null);
+
+        assertEquals(List.of(expected), read.getOrderedUses(), "Words");
     }
 
     private SessionState writeAndReadBackState1() {

@@ -3,10 +3,38 @@
   ~ Open Source Software published under the Apache Licence, Version 2.0.
   -->
 
-<FindBugsFilter>
-    <Bug pattern="EI_EXPOSE_REP"/>
-    <Bug pattern="EI_EXPOSE_REP2"/>
-    <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+<FindBugsFilter
+    xmlns="https://github.com/spotbugs/filter/4.10.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://github.com/spotbugs/filter/4.10.0 https://raw.githubusercontent.com/spotbugs/spotbugs/4.10.0/spotbugs/etc/findbugsfilter.xsd">
+    <!-- Properties, models and injected services are shared on purpose. Only collections and common arrays are checked. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+        <Not>
+            <Or>
+                <Field type="java.util.Collection"/>
+                <Field type="java.util.List"/>
+                <Field type="java.util.Map"/>
+                <Field type="java.util.Set"/>
+                <Field type="java.util.SortedMap"/>
+                <Field type="java.util.SortedSet"/>
+                <Field type="byte[]"/>
+                <Field type="char[]"/>
+                <Field type="int[]"/>
+                <Field type="java.lang.String[]"/>
+            </Or>
+        </Not>
+    </Match>
+    <!-- SpotBugs does not know that Stream.toList() is unmodifiable: https://github.com/spotbugs/spotbugs/pull/4532 -->
+    <Match>
+        <Class name="~.*\.(LineListTool|MarkTool|WordUse)"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <!-- ParticipantTableTool edits the caller's live list on purpose. -->
+    <Match>
+        <Class name="~.*\.ParticipantTableTool"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
     <!-- SpotBugs cannot tell a text block from \n, and the test templates need \n on every platform. -->
     <Match>
         <Class name="~.*\.FileListManagerTest"/>

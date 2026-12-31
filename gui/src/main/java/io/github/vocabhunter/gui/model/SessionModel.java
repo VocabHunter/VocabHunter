@@ -68,7 +68,7 @@ public final class SessionModel {
         this.position = position;
         allWords = List.copyOf(words);
         selectedWords.addAll(words.stream()
-            .filter(w -> w.state().equals(WordState.UNKNOWN))
+            .filter(w -> w.state() == WordState.UNKNOWN)
             .toList());
 
         updateWordList(true, new MarkTool<>(words));

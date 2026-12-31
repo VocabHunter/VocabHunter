@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class ExternalEventBrokerTest {
+public final class ExternalEventBrokerTest {
     private static final Path FILE_1 = Path.of("FILE_1");
 
     private static final Path FILE_2 = Path.of("FILE_2");

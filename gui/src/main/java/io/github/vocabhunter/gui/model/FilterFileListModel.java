@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 
 import java.util.List;
 
+@SuppressWarnings("PMD.CompareObjectsWithEquals") // The same instance is meant
 public class FilterFileListModel {
     private final ObservableList<FilterFileModel> files;
 

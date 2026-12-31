@@ -21,7 +21,7 @@ import java.util.function.Function;
 public class SessionWord implements MarkedWord {
     private String wordIdentifier;
 
-    private List<String> uses;
+    private List<String> uses = List.of();
 
     private List<Integer> lineNos;
 
@@ -51,12 +51,9 @@ public class SessionWord implements MarkedWord {
         this.wordIdentifier = wordIdentifier;
     }
 
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public List<String> getUses() {
-        if (uses == null) {
-            return null;
-        } else {
-            return List.copyOf(uses);
-        }
+        return List.copyOf(uses);
     }
 
     public List<Integer> getLineNos() {

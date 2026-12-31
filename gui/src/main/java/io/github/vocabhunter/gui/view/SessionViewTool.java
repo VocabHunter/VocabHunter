@@ -15,7 +15,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
-public class SessionViewTool {
+public final class SessionViewTool {
     private final TabPane tabPane = new TabPane();
 
     private final Map<SessionTab, Tab> tabMap = new EnumMap<>(SessionTab.class);
