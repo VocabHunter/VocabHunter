@@ -80,6 +80,10 @@ subprojects {
         consoleOutput = true
     }
 
+    tasks.named('pmdMain') {
+        ruleSetFiles = files("$rootProject.projectDir/config/pmd/ruleset.xml", "$rootProject.projectDir/config/pmd/main.xml")
+    }
+
     checkstyle {
         toolVersion = rootProject.libs.versions.checkstyle.get()
         configFile = file("$rootProject.projectDir/config/checkstyle/checkstyle.xml")
@@ -113,7 +117,7 @@ subprojects {
     }
 
     tasks.withType(JavaCompile).configureEach {
-        options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Werror"
+        options.compilerArgs << "-Xlint:all,-serial" << "-Werror"
     }
 }
 

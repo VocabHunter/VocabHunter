@@ -38,7 +38,7 @@ public class LanguageController {
 
     private final SupportedLocale[] allLocales = SupportedLocale.values();
 
-    private int currentTitleIndex = 0;
+    private int currentTitleIndex;
 
     private final FadeTransition titleTransition = new FadeTransition(FADE_DURATION);
 

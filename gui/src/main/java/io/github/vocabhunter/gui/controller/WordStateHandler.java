@@ -14,7 +14,7 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Button;
 import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.DataFormat;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
@@ -82,10 +82,8 @@ public class WordStateHandler {
     }
 
     public void copyCurrentWord() {
-        ClipboardContent content = new ClipboardContent();
         String currentWord = sessionModel.getCurrentWord().wordIdentifier();
-        content.putString(currentWord);
 
-        Clipboard.getSystemClipboard().setContent(content);
+        Clipboard.getSystemClipboard().setContent(Map.of(DataFormat.PLAIN_TEXT, currentWord));
     }
 }

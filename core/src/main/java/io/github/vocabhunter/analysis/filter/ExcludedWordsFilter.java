@@ -23,6 +23,7 @@ import java.util.function.Supplier;
 
 import static java.util.stream.Collectors.toUnmodifiableSet;
 
+@SuppressWarnings("PMD.PreserveStackTrace") // The cause is the real error, and the wrapper adds nothing
 public class ExcludedWordsFilter implements WordFilter {
     private static final Logger LOG = LoggerFactory.getLogger(ExcludedWordsFilter.class);
 

@@ -44,8 +44,7 @@ public class FxmlHandler {
         String name = fxml.getName();
 
         try {
-
-            loader.setLocation(getClass().getResource("/" + name));
+            loader.setLocation(FxmlHandler.class.getResource("/" + name));
             loader.setResources(i18nManager.bundle());
 
             return loader.load();

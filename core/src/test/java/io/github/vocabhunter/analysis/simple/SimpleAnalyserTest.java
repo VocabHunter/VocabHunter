@@ -25,7 +25,7 @@ public class SimpleAnalyserTest {
             this.lineNo = lineNo;
         }
 
-        public int getLineNo() {
+        int getLineNo() {
             return lineNo;
         }
     }

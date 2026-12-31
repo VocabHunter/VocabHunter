@@ -84,6 +84,6 @@ public final class MarkTool<T extends MarkedWord> {
     }
 
     public static <W extends MarkedWord> boolean isShown(final WordFilter filter, final W w) {
-        return !w.state().equals(WordState.UNSEEN) || filter.isShown(w);
+        return w.state() != WordState.UNSEEN || filter.isShown(w);
     }
 }

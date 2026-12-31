@@ -3,96 +3,154 @@
   ~ Open Source Software published under the Apache Licence, Version 2.0.
   -->
 
-<ruleset name="VocabHunter PMD Configuration"
-         xmlns="http://pmd.sf.net/ruleset/1.0.0"
+<ruleset name="PMD Configuration"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://pmd.sf.net/ruleset/1.0.0 http://pmd.sf.net/ruleset_xml_schema.xsd"
-         xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
 
-    <description>VocabHunter PMD Configuration</description>
+    <description>PMD Configuration</description>
 
     <rule ref="category/java/bestpractices.xml">
+        <!-- Test names already say what is checked -->
         <exclude name="UnitTestAssertionsShouldIncludeMessage"/>
-        <exclude name="UnitTestShouldIncludeAssert"/>
-        <exclude name="UnitTestContainsTooManyAsserts"/>
+        <!-- House rule: test classes and methods are public -->
         <exclude name="JUnitJupiterTestShouldBePackagePrivate"/>
-        <exclude name="OnDemandImport"/>
+        <!-- Single-method interfaces are Guice services, not lambda targets -->
         <exclude name="ImplicitFunctionalInterface"/>
-        <exclude name="LooseCoupling"/>
-        <exclude name="EnumComparison"/>
-        <exclude name="PreserveStackTrace"/>
+        <!-- Checkstyle's AvoidStarImport owns this, and covers static imports -->
+        <exclude name="OnDemandImport"/>
+        <!-- Configured below -->
+        <exclude name="UnitTestShouldIncludeAssert"/>
+        <exclude name="GuardLogStatement"/>
     </rule>
-
+    <!-- The validate methods in the test tools make assertions -->
+    <rule ref="category/java/bestpractices.xml/UnitTestShouldIncludeAssert">
+        <properties>
+            <property name="violationSuppressXPath" value=".[.//MethodCall[starts-with(@MethodName, 'validate')]]"/>
+        </properties>
+    </rule>
     <rule ref="category/java/bestpractices.xml/GuardLogStatement">
         <properties>
-            <property name="logLevels" value="trace,debug" />
-            <property name="guardsMethods" value="isTraceEnabled,isDebugEnabled" />
+            <property name="logLevels" value="trace,debug"/>
+            <property name="guardsMethods" value="isTraceEnabled,isDebugEnabled"/>
         </properties>
     </rule>
 
     <rule ref="category/java/codestyle.xml">
+        <!-- Length does not make a name good or bad -->
         <exclude name="ShortVariable"/>
-        <exclude name="LocalVariableCouldBeFinal"/>
-        <exclude name="OnlyOneReturn"/>
-        <exclude name="AtLeastOneConstructor"/>
         <exclude name="LongVariable"/>
-        <exclude name="NoPackage"/>
-        <exclude name="CommentDefaultAccessModifier"/>
+        <!-- Not a house rule -->
+        <exclude name="LocalVariableCouldBeFinal"/>
+        <!-- Early returns read better -->
+        <exclude name="OnlyOneReturn"/>
+        <!-- These ask for code that does nothing -->
+        <exclude name="AtLeastOneConstructor"/>
         <exclude name="CallSuperInConstructor"/>
+        <!-- Package access is used on purpose -->
+        <exclude name="CommentDefaultAccessModifier"/>
+        <!-- Single static imports are the house style -->
         <exclude name="TooManyStaticImports"/>
-        <exclude name="ClassNamingConventions"/>
-        <exclude name="PrematureDeclaration"/>
+        <!-- Clashes with Checkstyle's VariableDeclarationUsageDistance -->
         <exclude name="LocalVariableDeclarationShouldBeAtStartOfBlock"/>
+        <!-- Configured below -->
         <exclude name="UseExplicitTypes"/>
-        <exclude name="UnnecessaryFullyQualifiedName"/>
+    </rule>
+    <!-- Allow var only for long type names -->
+    <rule ref="category/java/codestyle.xml/UseExplicitTypes">
+        <properties>
+            <property name="allowLongTypeNames" value="25"/>
+        </properties>
     </rule>
 
     <rule ref="category/java/design.xml">
+        <!-- Flags streams, builders and JavaFX properties -->
         <exclude name="LawOfDemeter"/>
-        <exclude name="NcssCount"/>
+        <!-- Flags models that are meant to hold data -->
         <exclude name="DataClass"/>
+        <!-- At limits loose enough for this code, these catch nothing -->
         <exclude name="TooManyMethods"/>
-        <exclude name="SignatureDeclareThrowsException"/>
         <exclude name="ExcessiveImports"/>
-        <exclude name="TooManyFields"/>
         <exclude name="CouplingBetweenObjects"/>
+        <!-- Needs a package list -->
         <exclude name="LoosePackageCoupling"/>
+        <!-- Configured below -->
+        <exclude name="TooManyFields"/>
         <exclude name="ExcessivePublicCount"/>
-        <exclude name="PublicMemberInNonPublicType"/>
+    </rule>
+    <!-- FXML fields and constants do not count -->
+    <rule ref="category/java/design.xml/TooManyFields">
+        <properties>
+            <property name="violationSuppressXPath" value="self::ClassDeclaration[count(ClassBody/FieldDeclaration[not(pmd-java:hasAnnotation('javafx.fxml.FXML')) and not(pmd-java:modifiers() = ('static', 'final'))]) &lt;= 15]"/>
+        </properties>
+    </rule>
+    <!-- Enum constants count as public members -->
+    <rule ref="category/java/design.xml/ExcessivePublicCount">
+        <properties>
+            <property name="violationSuppressXPath" value="self::EnumDeclaration"/>
+        </properties>
     </rule>
 
     <rule ref="category/java/documentation.xml">
+        <!-- Javadoc is not asked for -->
         <exclude name="CommentRequired"/>
     </rule>
 
     <rule ref="category/java/errorprone.xml">
-        <exclude name="AvoidCatchingGenericException"/>
+        <!-- Fluent and JavaFX property names match on purpose -->
         <exclude name="AvoidFieldNameMatchingMethodName"/>
+        <!-- In main.xml, for production code only -->
         <exclude name="AvoidDuplicateLiterals"/>
+        <!-- Configured below -->
+        <exclude name="AvoidCatchingGenericException"/>
         <exclude name="AvoidLiteralsInIfCondition"/>
-        <exclude name="NullAssignment"/>
         <exclude name="MissingSerialVersionUID"/>
         <exclude name="TestClassWithoutTestCases"/>
-        <exclude name="ReturnEmptyCollectionRatherThanNull"/>
-        <exclude name="CloseResource"/>
-        <exclude name="CompareObjectsWithEquals"/>
-        <exclude name="ConstructorCallsOverridableMethod"/>
+    </rule>
+    <!-- Exception and RuntimeException may be caught -->
+    <rule ref="category/java/errorprone.xml/AvoidCatchingGenericException">
+        <properties>
+            <property name="typesThatShouldNotBeCaught" value="java.lang.NullPointerException,java.lang.Throwable,java.lang.Error"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/errorprone.xml/AvoidLiteralsInIfCondition">
+        <properties>
+            <property name="ignoreMagicNumbers" value="-1,0,1,2"/>
+        </properties>
+    </rule>
+    <!-- Exceptions are never serialised -->
+    <rule ref="category/java/errorprone.xml/MissingSerialVersionUID">
+        <properties>
+            <property name="violationSuppressXPath" value=".[pmd-java:typeIs('java.lang.Throwable')]"/>
+        </properties>
+    </rule>
+    <rule ref="category/java/errorprone.xml/TestClassWithoutTestCases">
+        <properties>
+            <property name="testClassPattern" value="^(?:.*\.)?.*(?:Tests?|TestCase)$"/>
+        </properties>
     </rule>
 
     <rule ref="category/java/multithreading.xml">
+        <!-- Written for server code -->
         <exclude name="DoNotUseThreads"/>
-        <exclude name="AvoidUsingVolatile"/>
+        <!-- Flags maps used by one thread -->
         <exclude name="UseConcurrentHashMap"/>
     </rule>
 
     <rule ref="category/java/performance.xml">
+        <!-- Creating objects in a loop is normal here -->
         <exclude name="AvoidInstantiatingObjectsInLoops"/>
-        <exclude name="RedundantFieldInitializer"/>
     </rule>
 
     <rule ref="category/java/security.xml"/>
 
-    <exclude-pattern>.*/*AbstractBeanTest.java</exclude-pattern>
-    <exclude-pattern>.*/*ExecutableLogToolTest.java</exclude-pattern>
-
+    <rule name="RecordComponentPerLine" language="java" message="Put each record component on its own line" class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>Each record component goes on its own line.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[//RecordComponentList/RecordComponent[@BeginLine = preceding-sibling::RecordComponent[1]/@EndLine]]]></value>
+            </property>
+        </properties>
+    </rule>
 </ruleset>

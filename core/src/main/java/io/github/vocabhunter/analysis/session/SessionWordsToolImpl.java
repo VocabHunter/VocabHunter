@@ -28,13 +28,13 @@ public class SessionWordsToolImpl implements SessionWordsTool {
     }
 
     private static boolean isKnown(final MarkedWord w) {
-        return w.state().equals(WordState.KNOWN);
+        return w.state() == WordState.KNOWN;
     }
 
     private static boolean isSeen(final MarkedWord w) {
         WordState state = w.state();
 
-        return state.equals(WordState.KNOWN) || state.equals(WordState.UNKNOWN);
+        return state == WordState.KNOWN || state == WordState.UNKNOWN;
     }
 
     @Override

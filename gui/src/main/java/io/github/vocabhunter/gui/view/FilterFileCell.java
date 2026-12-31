@@ -23,7 +23,7 @@ import static io.github.vocabhunter.gui.i18n.I18nKey.FILTER_MAIN_LISTS_BUTTON_ED
 import static org.controlsfx.glyphfont.FontAwesome.Glyph.PENCIL;
 import static org.controlsfx.glyphfont.FontAwesome.Glyph.TRASH;
 
-public class FilterFileCell extends ListCell<FilterFileModel> {
+public final class FilterFileCell extends ListCell<FilterFileModel> {
     private static final int SPACING = 5;
 
     private final I18nManager i18nManager;
@@ -50,8 +50,6 @@ public class FilterFileCell extends ListCell<FilterFileModel> {
 
     private final HBox hbox = new HBox(SPACING, labelName, spacer, labelType, iconBox, buttonEdit, buttonRemoveList);
 
-    private FilterFileModel lastItem;
-
     public FilterFileCell(final I18nManager i18nManager, final Consumer<FilterFileModel> removalHandler, final Consumer<FilterFileModel> editHandler) {
         this.i18nManager = i18nManager;
 
@@ -60,12 +58,12 @@ public class FilterFileCell extends ListCell<FilterFileModel> {
         iconBox.setAlignment(Pos.CENTER_LEFT);
         iconBox.getStyleClass().add("iconBox");
 
-        buttonEdit.setOnAction(_ -> editHandler.accept(lastItem));
+        buttonEdit.setOnAction(_ -> editHandler.accept(getItem()));
         buttonEdit.setId("buttonEdit");
         buttonEdit.setTooltip(new Tooltip(i18nManager.text(FILTER_MAIN_LISTS_BUTTON_EDIT)));
         editIcon.getStyleClass().add("buttonEditIcon");
 
-        buttonRemoveList.setOnAction(_ -> removalHandler.accept(lastItem));
+        buttonRemoveList.setOnAction(_ -> removalHandler.accept(getItem()));
         buttonRemoveList.setTooltip(new Tooltip(i18nManager.text(FILTER_MAIN_LISTS_BUTTON_DELETE)));
         removeListIcon.getStyleClass().add("buttonDeleteIcon");
     }
@@ -77,9 +75,7 @@ public class FilterFileCell extends ListCell<FilterFileModel> {
 
         if (empty || item == null) {
             setGraphic(null);
-            lastItem = null;
         } else {
-            lastItem = item;
             labelName.setText(item.getName());
             labelName.setTooltip(new Tooltip(item.getFile().toString()));
             FilterFileModeView modeView = FilterFileModeView.getView(item.getMode());

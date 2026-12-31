@@ -26,22 +26,22 @@ public class ThreadPoolToolTest {
     private final ThreadPoolTool target = new ThreadPoolToolImpl();
 
     @Test
-    public void testGuiThreadPool() throws Exception {
+    public void testGuiThreadPool() {
         validateExecution(target.guiThreadPool());
     }
 
     @Test
-    public void testGuiThreadPoolThread() throws Exception {
+    public void testGuiThreadPoolThread() {
         validateThread(target.guiThreadPool(), "gui-background-worker-1");
     }
 
     @Test
-    public void testFilterThreadPool() throws Exception {
+    public void testFilterThreadPool() {
         validateExecution(startedFilterThreadPool());
     }
 
     @Test
-    public void testFilterThreadPoolThread() throws Exception {
+    public void testFilterThreadPoolThread() {
         validateThread(startedFilterThreadPool(), "filter-file-reader-1");
     }
 
@@ -53,13 +53,13 @@ public class ThreadPoolToolTest {
         return service;
     }
 
-    private void validateExecution(final Executor service) throws Exception {
+    private void validateExecution(final Executor service) {
         int result = runOn(service, () -> EXPECTED_RESULT);
 
         assertEquals(EXPECTED_RESULT, result, "Result");
     }
 
-    private void validateThread(final Executor service, final String expectedName) throws Exception {
+    private void validateThread(final Executor service, final String expectedName) {
         Thread worker = runOn(service, Thread::currentThread);
 
         assertAll(
@@ -68,8 +68,10 @@ public class ThreadPoolToolTest {
         );
     }
 
-    private <T> T runOn(final Executor service, final Supplier<T> supplier) throws Exception {
-        return CompletableFuture.supplyAsync(supplier, service).get(WAIT_SECONDS, TimeUnit.SECONDS);
+    private <T> T runOn(final Executor service, final Supplier<T> supplier) {
+        return CompletableFuture.supplyAsync(supplier, service)
+            .orTimeout(WAIT_SECONDS, TimeUnit.SECONDS)
+            .join();
     }
 
     @AfterEach

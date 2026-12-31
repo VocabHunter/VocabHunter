@@ -19,6 +19,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+@SuppressWarnings("PMD.UnitTestContainsTooManyAsserts") // The assertions check one exception
 public class ExcludedWordsFilterTest {
     private static final String ERROR_MESSAGE = "ERROR_MESSAGE";
 

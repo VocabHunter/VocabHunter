@@ -26,10 +26,10 @@ public class VocabHunterConsoleArguments {
     private int minOccurrences = 3;
 
     @Parameter(names = "-ignoreinitialcapitals", description = "Ignore words that begin with a capital letter")
-    private boolean isIgnoreInitialCapitals = false;
+    private boolean isIgnoreInitialCapitals;
 
     @Parameter(names = "-hideuses", description = "Hide the lists of uses of each word")
-    private boolean isHideUses = false;
+    private boolean isHideUses;
 
     @Parameter(names = "-filterknown", description = "Words marked as known are filtered from these session files")
     private List<Path> filterKnown = List.of();
@@ -38,7 +38,7 @@ public class VocabHunterConsoleArguments {
     private List<Path> filterSeen = List.of();
 
     @Parameter(names = "-help", help = true, description = "Show command help")
-    private boolean isHelpRequested = false;
+    private boolean isHelpRequested;
 
     public List<String> getInput() {
         return unmodifiableList(input);

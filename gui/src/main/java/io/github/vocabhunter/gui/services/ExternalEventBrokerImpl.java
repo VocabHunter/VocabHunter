@@ -20,7 +20,7 @@ public class ExternalEventBrokerImpl implements ExternalEventBroker {
 
     private final AtomicReference<Path> fileReference = new AtomicReference<>();
 
-    private volatile Consumer<Path> fileProcessor;
+    private final AtomicReference<Consumer<Path>> processorReference = new AtomicReference<>();
 
     @Override
     public void openFile(final Path file) {
@@ -35,7 +35,7 @@ public class ExternalEventBrokerImpl implements ExternalEventBroker {
 
     @Override
     public void markGuiOpen(final Consumer<Path> fileProcessor) {
-        this.fileProcessor = fileProcessor;
+        processorReference.set(fileProcessor);
         transitionState(BrokerStateComponent.GUI_OPEN);
     }
 
@@ -46,7 +46,7 @@ public class ExternalEventBrokerImpl implements ExternalEventBroker {
             Path file = fileReference.getAndSet(null);
 
             if (file != null) {
-                fileProcessor.accept(file);
+                processorReference.get().accept(file);
             }
         }
     }

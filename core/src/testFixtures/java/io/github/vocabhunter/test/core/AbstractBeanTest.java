@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@SuppressWarnings("PMD.SimplifiableTestAssertion") // The tests call equals() on purpose
 public abstract class AbstractBeanTest<T> {
     protected abstract T buildPrimary();
 

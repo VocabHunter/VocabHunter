@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class FilterSessionModel extends AbstractFilterModel {
+public final class FilterSessionModel extends AbstractFilterModel {
     private final SimpleLongProperty knownCount = new SimpleLongProperty();
 
     private final SimpleLongProperty seenCount = new SimpleLongProperty();

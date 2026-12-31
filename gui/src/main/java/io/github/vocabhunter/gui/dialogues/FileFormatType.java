@@ -51,7 +51,7 @@ public enum FileFormatType {
 
     public static final List<FileFormatType> TYPES_WORD_GRIDS = List.of(DOCUMENT, SPREADSHEET);
 
-    private static final Map<List<String>, FileFormatType> TYPES = Stream.of(FileFormatType.values())
+    private static final Map<List<String>, FileFormatType> TYPES = Stream.of(values())
         .collect(toMap(FileFormatType::getExtensions, identity()));
 
     private final I18nKey descriptionKey;

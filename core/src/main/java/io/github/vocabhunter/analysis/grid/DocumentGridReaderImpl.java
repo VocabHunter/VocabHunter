@@ -28,7 +28,7 @@ public class DocumentGridReaderImpl implements DocumentGridReader {
     public List<GridLine> readGrid(final Path file, final Predicate<String> filter) {
         String fullText = textReader.read(file);
 
-        if ("".equals(fullText)) {
+        if (fullText.isEmpty()) {
             return List.of();
         } else {
             return SPLITTER.splitAsStream(fullText)

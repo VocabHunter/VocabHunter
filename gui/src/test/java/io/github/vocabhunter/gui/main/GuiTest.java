@@ -62,6 +62,7 @@ import static org.testfx.api.FxToolkit.setupApplication;
 
 @ExtendWith(MockitoExtension.class)
 @Timeout(value = 5, unit = TimeUnit.MINUTES)
+@SuppressWarnings("PMD.UnitTestShouldIncludeAssert") // The steps make the assertions
 public class GuiTest implements GuiTestValidator {
     @TempDir
     private Path directory;
